@@ -6,7 +6,7 @@ The goal of this package is to provide a "navigation as a library" capability to
 
 This was built by [Steve Macenski](https://www.linkedin.com/in/steve-macenski-41a985101/) at [Samsung Research](https://www.sra.samsung.com/), with initial prototypes being prepared for the Keynote at the [2021 ROS Developers Day](https://www.theconstructsim.com/ros-developers-day-2021/) conference (code can be found [here](https://github.com/SteveMacenski/nav2_rosdevday_2021)).
 
-![](media/readme.gif)
+The upstream workspace includes a 22 MiB demonstration GIF here. It is omitted from the browsable source because it exceeds the portfolio's per-file source limit; the complete workspace package is linked from the project page.
 
 ## API
 
