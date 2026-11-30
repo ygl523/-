@@ -1,0 +1,63 @@
+非必需文件检查（2026-11-06）
+范围：当前工作区；只检查，未删除、移动文件，未修改运行参数。
+统计按磁盘占用估算；运行中的日志大小可能继续变化。
+
+一、可优先清理的临时产物（对应测试浏览器退出后）
+63.45 MiB  app/reports/arm-safety-validation/firefox-profile
+89.54 MiB  app/reports/motion-modes-20261106/firefox-profile
+52.00 MiB  app/reports/read-all-targets-20261106/firefox-profile
+90.67 MiB  app/reports/safe-return-preview-20261106/firefox-profile
+52.00 MiB  app/reports/task-archive-20261106/firefox-profile
+88.70 MiB  app/reports/teaching-current-step-20261106/firefox-profile
+88.80 MiB  app/reports/teaching-motion-guide-20261106/firefox-profile
+48.61 MiB  app/reports/teaching-preview-20261106/firefox-profile
+测试浏览器配置与缓存合计：573.77 MiB
+0.07 MiB  .pytest_cache：测试/字节码缓存，可再生成。
+0.99 MiB  app/scripts/__pycache__：测试/字节码缓存，可再生成。
+1.37 MiB  app/tests/__pycache__：测试/字节码缓存，可再生成。
+
+二、不是运行代码，但需要先归档或确认不再需要
+4.15 GiB  app/reports/arm-control.jsonl：机械臂审计日志，含历史异常排查依据。先留存事故时段与近期记录，再在停机后轮转或归档；不直接删除正在写入的文件。
+46.81 MiB  app/Log/：日志目录；确认日志写入已停止并保留需要的历史记录后再清理。
+52.18 MiB  app/deploy/continuous-teaching/backups/：示教历史版本，删除会失去回退能力，不是当前步骤本体。
+2.22 MiB  app/deploy/ 下 *.before-*：配置、手势、步骤、速度修改前备份；不是当前生效文件，但有恢复价值。
+app/reports/ 下各次验收的截图、测试日志、before/源码副本：非运行依赖；建议保留最近验收及关键故障证据。
+保留碰撞/异常证据：collision-review-20261105-153739、safe-return-review-20261106-114730、motion-history-20261101 等。
+
+三、当前运行通常不用，但重装、开发或回归需要
+424.30 MiB  app/.tools/wheels：安装.sh/离线环境安装依赖。
+427.07 MiB  依赖/perception-wheels：安装.sh/感知环境离线依赖。
+86.40 MiB  app/components/cup-detector/wheels：bootstrap_local.sh 安装依赖。
+2.08 MiB  app/tests：回归测试，不是生产启动入口；体积很小，建议保留。
+37.00 MiB  linker-sim-assets-main：独立模型源素材；当前运动学用 app/repos/linker-sim-assets，网页使用已生成模型；模型来源记录仍引用本目录，更新素材时需要。
+安装包合计（上述三个 wheels 目录，不含运行环境）：937.77 MiB
+老感知版本不能只按版本号删除：当前发布器为 v9，但 dashboard.json 仍引用 cup-perception-v2 与 cup-detector；v9 也继续写 cup-perception-v7-state.json。v4/v5/v6 及历史 checks/integration 可列为进一步归档候选，不将整个 components 判为无用。
+
+四、需要保留，不能当作垃圾目录
+app/.venv、app/.perception-venv：现有运行环境；删掉会影响启动。
+app/scripts、app/web（包括 vendor、模型、页面脚本）：应用代码与前端资源。
+app/repos/linker-sim-assets：关节限位、运动学和模型资源被运行代码直接引用。
+app/repos/linkerbot-python-sdk：设备 SDK 源码及离线安装来源。
+app/components 中现用模型/算法权重：v9、task2-cup-target、task2-cup-covered-v2、task3-printer-button 等。
+app/deploy 中当前配置与数据，尤其 arm-safety.json、continuous-teaching/*.json、task-modules.json、step-modules.json、hand-gestures.json、completed-tasks.json、标定与路线配置。
+continuous-teaching/*.raw.jsonl：原始示教录制与中断恢复资料，不按普通日志清理。
+reports 不可整目录删除：local-pipeline.json、local-device-map.json、arm-feedback.json、joint-state.json、*-active.json、各类 .lock 与 teaching-plans/ 涉及当前状态、恢复与互斥。
+
+五、跨目录运行依赖已修复（2026-11-06更新）
+SDK与模型已离线重装到当前app/repos，两个虚拟环境入口和安装位置标记已修正，系统CAN助手锁目录也已迁移并安装。离线检查和路径检查通过；当前工程运行已不依赖旧“可视化界面11.1”。旧工程未删除，其自身任务/数据仍需按保留需求处理。
+迁移记录：app/reports/local-sdk-migration-20261106/迁移说明.txt。历史报告中的旧路径仅作为证据保留。
+
+判定依据：启动.sh、安装.sh、local_pipeline.py、arm_coordinates.py、arm_speed_limits.py、dashboard.json、teaching_steps.py、continuous_teaching.py，以及当前虚拟环境 .pth。
+建议顺序：先清测试浏览器缓存与可再生缓存（约0.56 GiB）；再归档大日志；离线安装包和历史备份按是否仍需重装/回退决定。
+
+复核更新：依赖迁移后路径检查通过，系统CAN助手使用当前工程目录。8个firefox-profile目录未发现引用它们的活动进程，可优先删除，合计573.77 MiB；加项目缓存约576 MiB。旧工程的示教序列ID均在当前工程有对应项，但这不证明旧版内容、日志、标定及其他文件没有独立保留价值，旧工程仍按“确认历史资料不再需要后可删除”处理。此次仍未删除任何文件。
+
+
+删除执行记录（2026-11-06，用户明确授权后）：
+已删除上述 8 个 firefox-profile 目录、.pytest_cache、app/scripts/__pycache__、app/tests/__pycache__，以及 /home/linkerbot/可视化界面11.1 旧工程。以上内容取代前文“尚未删除”的历史状态。
+实际释放空间约 5.62 GiB。删除后当前工程 SDK 与模型路径检查通过；未发送硬件命令，当前工程任务、配置、日志与其他报告保留。
+逐项记录：app/reports/cleanup-20261106/deleted-files.json。
+
+第二次清理（用户授权）：已删除脚本缓存、63张验收截图、旧模型备份及SDK迁移前备份，共约 50.79 MiB；当前依赖路径检查通过。任务、参数、运行日志和示教历史版本保留。逐项清单：app/reports/cleanup-20261106/deleted-review-files.json。
+
+第三次清理：用户表示已保存机械臂日志并授权删除。检查未发现占用后，已删除 app/reports/arm-control.jsonl，原占用约 4.18 GiB；碰撞排查报告及其他日志保留。记录：app/reports/cleanup-20261106/deleted-arm-log.json。

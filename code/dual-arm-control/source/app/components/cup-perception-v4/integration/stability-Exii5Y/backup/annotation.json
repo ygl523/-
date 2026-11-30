@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "camera_serial": "CP2L863000KV",
+  "image_size_wh": [640, 480],
+  "annotation_source": "User red-box screenshot of camera-8771.jpg, 2026-09-29. Displayed image origin approximately (52,96), scale 1.0; mapped red-box interior to original image pixels.",
+  "scope": "User-confirmed bottom exposed cup region in this fixed workstation view; not a general cup detector or complete cup segmentation",
+  "objects": {
+    "dispenser": {
+      "polygon": [[1,0],[139,0],[183,162],[204,220],[218,235],[227,251],[215,273],[190,283],[139,274],[94,274],[80,260],[88,235],[62,181]],
+      "min_inliers": 10,
+      "min_ncc": 0.80
+    },
+    "exposed_cup": {
+      "polygon": [[148,285],[207,285],[207,310],[148,310]],
+      "bbox_xyxy_px": [148,285,207,310],
+      "semantic_review": {
+        "status": "confirmed",
+        "reviewed_by": "user",
+        "reviewed_on": "2026-09-29",
+        "confirmed_bbox_xyxy_px": [148,285,207,310],
+        "evidence": "User explicitly identified the red-boxed bottom cup region in the supplied screenshot; excludes the upper printed area and holder.",
+        "reference_sha256": "dbfc6154356192c6b0fd09666128a64f0f73d575adfa3696d34804a52746588a"
+      },
+      "min_ncc": 0.90,
+      "min_edge_ncc": 0.70,
+      "max_local_shift_px": 6
+    }
+  },
+  "visible_cup_center_uv": [177.5,297.5],
+  "visible_lower_rim_anchor_uv": [176,302],
+  "anchor_semantics": "Approximate visible lower cup edge inside user-confirmed box; not a hidden cup-bottom center or grasp pose",
+  "anchor_annotation_uncertainty_px": 5.0,
+  "anchor_verification_polygon": [[153,294],[160,295],[177,300],[188,295],[196,289],[201,291],[193,301],[180,308],[158,305]],
+  "min_anchor_ncc": 0.83
+}

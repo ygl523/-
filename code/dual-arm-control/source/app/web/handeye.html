@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gemini 335L · 右臂手眼标定</title><link rel="stylesheet" href="/dashboard.css"><link rel="stylesheet" href="/handeye.css"></head>
+<body>
+<nav class="client-nav" aria-label="工作站导航"><a href="http://127.0.0.1:8765/index.html">学术竞赛工作站 · 首页</a><a href="http://127.0.0.1:8765/teaching.html">机器人示教</a><a href="http://127.0.0.1:8765/tasks.html">全部任务</a><a href="http://127.0.0.1:8765/launch.html?module=scene">空间与感知</a><a href="http://127.0.0.1:8765/launch.html?module=arms">双臂工作台</a><a href="http://127.0.0.1:8765/launch.html?module=hands">灵巧手工作台</a><a href="http://127.0.0.1:8765/launch.html?module=waypoints">路线配置</a><a href="http://127.0.0.1:8765/launch.html?module=handeye">手眼标定</a><a href="http://127.0.0.1:8765/launch.html?module=dataset">数据采集</a></nav>
+<header><div><p class="eyebrow">GEMINI 335L · P7 右臂 · EYE-TO-HAND</p><h1>ChArUco 手眼标定</h1></div><nav class="header-status"><a href="http://127.0.0.1:8765/index.html">返回总界面</a><a href="http://127.0.0.1:8765/launch.html?module=arms" target="_blank" rel="noopener">右臂关节控制台 ↗</a><span id="connection" class="pill warning">连接中</span></nav></header>
+<main>
+  <div id="message" class="cal-message" role="status" aria-live="polite">正在连接相机与右臂…</div>
+  <div class="cal-layout">
+    <section class="panel">
+      <div class="panel-heading"><div><h2>相机与标定板</h2><p>相机保持固定，板刚性固定在右臂末端。</p></div><span id="board-badge" class="pill warning">等待画面</span></div>
+      <div class="cal-view"><img id="preview" alt="ChArUco 标记、角点与板坐标轴"><div id="preview-message">等待当前相机帧…</div></div>
+      <div class="cal-content">
+        <div class="metrics"><div><small>ChArUco 角点</small><strong id="corner-count">—</strong></div><div><small>ArUco 标记</small><strong id="marker-count">—</strong></div><div><small>重投影 RMS</small><strong id="reprojection">—</strong></div><div><small>图像与关节时间差</small><strong id="sync">—</strong></div></div>
+        <p id="frame-meta" class="cal-meta"></p>
+        <label>本组备注<input id="capture-note" placeholder="例如：右倾、较高、靠近工作区左侧"></label>
+        <button id="capture" class="primary" type="button">采集一组 · 空格 / S</button>
+        <p class="cal-meta">调整右臂后停稳采集。建议15–20组，绕不同轴旋转，并改变位置和高度。未检出板的原图也会保存，求解时会说明未使用原因。</p>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="panel-heading"><div><h2>右臂姿态与板参数</h2><p>肩心坐标系 · X前 / Y左 / Z上</p></div><span id="robot-badge" class="pill warning">反馈连接中</span></div>
+      <div class="cal-content">
+        <div id="joint-values" class="joint-values"></div>
+        <p id="robot-pose" class="cal-meta">右臂末端坐标 —</p><p id="robot-meta" class="cal-meta"></p>
+        <form id="settings-form">
+          <div class="settings-grid"><label>方格列数<input id="squares-x" type="number" min="2" step="1" required></label><label>方格行数<input id="squares-y" type="number" min="2" step="1" required></label><label>黑格边长 · mm<input id="square-mm" type="number" min="0.1" step="any" required></label><label>ArUco 边长 · mm<input id="marker-mm" type="number" min="0.1" step="any" required></label></div>
+          <label>标记字典<select id="dictionary"><option>DICT_5X5_100</option><option>DICT_5X5_50</option><option>DICT_5X5_250</option><option>DICT_4X4_50</option><option>DICT_6X6_250</option></select></label>
+          <label class="check-label"><input id="legacy" type="checkbox"> OpenCV 4.6 以前的旧板型排列</label>
+          <p class="cal-meta">默认沿用比赛的4×5板型与5×5字典。尺寸为本次粗测值，可按实测修改；求解会用当前尺寸重新计算所有原图。</p>
+          <details><summary>相机位置先验与求解选项</summary><div class="prior-grid"><label>X前 · cm<input id="prior-x" type="number" step="any" required></label><label>Y左 · cm<input id="prior-y" type="number" step="any" required></label><label>Z上 · cm<input id="prior-z" type="number" step="any" required></label></div><p class="cal-meta">当前先验：上方约20cm，前方几cm暂取3cm。默认仅作结果对照，不强迫解贴合先验。</p><div class="settings-grid"><label>先验选法权重<input id="prior-weight" type="number" step="any" required></label><label>离群旋转偏差 · °<input id="reject-deg" type="number" min="0" step="any" required></label></div><label class="check-label"><input id="auto-reject" type="checkbox"> 求解时自动剔除明显旋转离群组</label></details>
+          <button id="save-settings" type="submit">保存板参数与求解设置</button>
+        </form>
+        <details class="board-check"><summary>查看参考板型</summary><img id="board-pattern" src="/board.png" alt="4×5 ChArUco 参考板型"></details>
+      </div>
+    </aside>
+  </div>
+  <section class="panel samples-panel"><div class="panel-heading"><div><h2>采集样本 <small id="sample-count">0组</small></h2><p id="session-path">保存目录 —</p></div><div class="actions"><a class="button-link" href="/dataset.zip" download>下载数据集 ZIP ↓</a><button id="new-session" type="button">新建采集批次</button><button id="solve" class="primary" type="button">求解标定</button></div></div><div class="table-scroll"><table><thead><tr><th>参与求解</th><th>原图</th><th>编号 / 时间</th><th>角点</th><th>重投影</th><th>末端位置 · cm</th><th>时间差</th><th>备注</th></tr></thead><tbody id="samples"></tbody></table></div><p id="empty-samples" class="empty-samples">摆好右臂与标定板后，点击“采集一组”或按空格。</p></section>
+  <section class="panel result-panel"><div class="panel-heading"><div><h2>标定结果 · 相机坐标 → 肩心坐标</h2><p id="result-status">尚未求解</p></div><div class="actions"><a id="download-json" class="button-link" href="/result.json" download hidden>JSON ↓</a><a id="download-yaml" class="button-link" href="/result.yaml" download hidden>YAML ↓</a><button id="activate" type="button" disabled>保存为当前相机标定</button></div></div><div class="cal-content"><div class="metrics result-metrics"><div><small>相机位置 · cm</small><strong id="camera-position">—</strong></div><div><small>平移标准差</small><strong id="trans-residual">—</strong></div><div><small>旋转偏差均值 / 最大</small><strong id="rot-residual">—</strong></div><div><small>与先验距离</small><strong id="prior-distance">—</strong></div></div><p id="result-quality" class="cal-meta">四种方法会比较固定的“末端到板”变换是否一致，并显示各组残差。</p><div class="table-scroll"><table><thead><tr><th>方法</th><th>X / Y / Z · cm</th><th>平移σ · mm</th><th>旋转均值 · °</th><th>旋转最大 · °</th><th>与先验 · cm</th></tr></thead><tbody id="methods"></tbody></table></div><details><summary>变换矩阵与每组诊断</summary><pre id="result-detail">暂无结果</pre></details></div></section>
+  <footer><span>RGB 标定使用当前相机内参及真实畸变；深度与彩色配准另行处理。</span><span>页面采集与求解不改变电机使能、不下发运动。</span></footer>
+</main><script type="module" src="/handeye.js"></script>
+</body></html>

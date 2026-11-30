@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "camera_serial": "CP2L863000KL",
+  "image_size_wh": [640, 480],
+  "annotation_source": "assistant visual inspection of the current remote camera image; not surveyed ground truth",
+  "scope": "Same cup print, dispenser and approximately the same viewpoint; not a general cup detector",
+  "objects": {
+    "dispenser": {
+      "polygon": [[2,0],[174,0],[213,154],[229,185],[238,225],[225,248],[197,253],[112,246],[78,229],[74,214],[86,187],[66,153]],
+      "min_inliers": 10,
+      "min_ncc": 0.80
+    },
+    "exposed_cup": {
+      "polygon": [[122,246],[147,249],[169,248],[210,243],[211,254],[197,266],[179,275],[161,271],[140,264],[127,255]],
+      "min_inliers": 6,
+      "min_ncc": 0.82
+    }
+  },
+  "visible_lower_rim_anchor_uv": [178, 272],
+  "anchor_semantics": "Approximate midpoint on visible lower cup rim, NOT the hidden cup-bottom center, grasp center, or TCP",
+  "anchor_annotation_uncertainty_px": 5.0,
+  "anchor_verification_polygon": [[153,259],[181,260],[204,250],[211,255],[196,270],[177,281],[157,277]],
+  "min_anchor_ncc": 0.78
+}

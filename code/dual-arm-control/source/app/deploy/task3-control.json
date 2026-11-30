@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "revision": 30,
+  "side": "right",
+  "coordinate_frame": "motor_rad",
+  "scheme_intent": "B",
+  "poses": {
+    "capture_40026b95fbcb": {
+      "name": "上桌位",
+      "targets": {
+        "arm_right_R1_Joint": -0.3641047179698944,
+        "arm_right_R2_Joint": -0.025310683995485306,
+        "arm_right_R3_Joint": 0.03148921579122543,
+        "arm_right_R4_Joint": -1.9647740125656128,
+        "arm_right_R5_Joint": -0.023499734699726105,
+        "arm_right_R6_Joint": 0.033379110399023304,
+        "arm_right_R7_Joint": -0.08793011367971282
+      }
+    },
+    "capture_ea133334d976": {
+      "name": "按钮靠近位",
+      "targets": {
+        "arm_right_R1_Joint": 0.15936622023582458,
+        "arm_right_R2_Joint": -0.06689594686031342,
+        "arm_right_R3_Joint": 0.2485688328742981,
+        "arm_right_R4_Joint": -1.3613762855529785,
+        "arm_right_R5_Joint": -1.5858805179595947,
+        "arm_right_R6_Joint": -0.08030060273136463,
+        "arm_right_R7_Joint": -0.012397955291065799
+      }
+    },
+    "capture_ae3abcf3ddf8": {
+      "name": "按钮按压位",
+      "targets": {
+        "arm_right_R1_Joint": 0.29164808988571167,
+        "arm_right_R2_Joint": -0.06792658567428589,
+        "arm_right_R3_Joint": 0.23725570738315582,
+        "arm_right_R4_Joint": -0.9723310470581055,
+        "arm_right_R5_Joint": -1.6438628435134888,
+        "arm_right_R6_Joint": -0.03681239032577999,
+        "arm_right_R7_Joint": -0.36068513008316216
+      }
+    },
+    "capture_213f852ed185": {
+      "name": "按钮退让位",
+      "targets": {
+        "arm_right_R1_Joint": 0.17360347509384155,
+        "arm_right_R2_Joint": -0.13453491032123566,
+        "arm_right_R3_Joint": 0.4448757767677307,
+        "arm_right_R4_Joint": -1.4266771078109741,
+        "arm_right_R5_Joint": -0.7963491082191467,
+        "arm_right_R6_Joint": -0.19245441367208294,
+        "arm_right_R7_Joint": 0.2203021286335538
+      }
+    },
+    "capture_dd449e75cb59": {
+      "name": "取标位",
+      "targets": {
+        "arm_right_R1_Joint": 0.12264656275510788,
+        "arm_right_R2_Joint": -0.11945875734090805,
+        "arm_right_R3_Joint": 0.18069015443325043,
+        "arm_right_R4_Joint": -1.0533870458602905,
+        "arm_right_R5_Joint": -1.3220571279525757,
+        "arm_right_R6_Joint": -0.12760357061112337,
+        "arm_right_R7_Joint": -0.11882963302052296
+      }
+    },
+    "capture_2f3090c70a38": {
+      "name": "标签脱离位",
+      "targets": {
+        "arm_right_R1_Joint": 0.12914201617240906,
+        "arm_right_R2_Joint": -0.11725366115570068,
+        "arm_right_R3_Joint": 0.19457054138183594,
+        "arm_right_R4_Joint": -1.2292195558547974,
+        "arm_right_R5_Joint": -1.2696141004562378,
+        "arm_right_R6_Joint": -0.15926604104676834,
+        "arm_right_R7_Joint": -0.28133821622034105
+      }
+    },
+    "capture_3b27a18aff5a": {
+      "name": "贴签位",
+      "targets": {
+        "arm_right_R1_Joint": 0.07991081476211548,
+        "arm_right_R2_Joint": 0.043358925729990005,
+        "arm_right_R3_Joint": 0.06896521896123886,
+        "arm_right_R4_Joint": -1.1159393787384033,
+        "arm_right_R5_Joint": -0.30478280782699585,
+        "arm_right_R6_Joint": -0.015449759670405072,
+        "arm_right_R7_Joint": -0.04825665674830226
+      }
+    },
+    "capture_9eabbcc3f53b": {
+      "name": "贴签退让位",
+      "targets": {
+        "arm_right_R1_Joint": -0.13043630123138428,
+        "arm_right_R2_Joint": -0.2466832846403122,
+        "arm_right_R3_Joint": 0.17476730048656464,
+        "arm_right_R4_Joint": -1.515988826751709,
+        "arm_right_R5_Joint": 0.18396052718162537,
+        "arm_right_R6_Joint": -0.0539787899595634,
+        "arm_right_R7_Joint": 0.1951247425040048
+      }
+    },
+    "capture_0050e228d0e2": {
+      "name": "按钮按压位",
+      "targets": {
+        "arm_right_R1_Joint": 0.28982651233673096,
+        "arm_right_R2_Joint": -0.04844024032354355,
+        "arm_right_R3_Joint": 0.21922078728675842,
+        "arm_right_R4_Joint": -1.0300145149230957,
+        "arm_right_R5_Joint": -1.4789172410964966,
+        "arm_right_R6_Joint": -0.009727626459143934,
+        "arm_right_R7_Joint": -0.32253757534142125
+      }
+    },
+    "capture_01f03c4dd47d": {
+      "name": "按钮按压位",
+      "targets": {
+        "arm_right_R1_Joint": 0.28977856040000916,
+        "arm_right_R2_Joint": -0.038061898201704025,
+        "arm_right_R3_Joint": 0.21928469836711884,
+        "arm_right_R4_Joint": -1.0300252437591553,
+        "arm_right_R5_Joint": -1.4789918661117554,
+        "arm_right_R6_Joint": -0.009346150911726525,
+        "arm_right_R7_Joint": -0.32253757534142125
+      }
+    },
+    "capture_5e7127340635": {
+      "name": "任务3后撤位",
+      "targets": {
+        "arm_right_R1_Joint": -0.36607012152671814,
+        "arm_right_R2_Joint": 0.012775183655321598,
+        "arm_right_R3_Joint": 0.04385693743824959,
+        "arm_right_R4_Joint": -0.045113712549209595,
+        "arm_right_R5_Joint": 0.018738001585006714,
+        "arm_right_R6_Joint": -0.338178072785535,
+        "arm_right_R7_Joint": -0.09746700236514805
+      }
+    },
+    "capture_6e57af04007d": {
+      "name": "任务3上桌中间",
+      "targets": {
+        "arm_right_R1_Joint": -0.3525279760360718,
+        "arm_right_R2_Joint": -0.16622120141983032,
+        "arm_right_R3_Joint": -0.008351673372089863,
+        "arm_right_R4_Joint": -0.5610105991363525,
+        "arm_right_R5_Joint": 0.01756621152162552,
+        "arm_right_R6_Joint": -1.5329594872968642,
+        "arm_right_R7_Joint": -0.09670405127031323
+      }
+    }
+  },
+  "initial_pose": null,
+  "keypoints": {
+    "on_table": {
+      "reference_pose": "capture_40026b95fbcb",
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": null,
+      "after_hand": null,
+      "apply_adjustment_in_reference": false
+    },
+    "button_approach": {
+      "reference_pose": "capture_ea133334d976",
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": null,
+      "after_hand": null,
+      "apply_adjustment_in_reference": false
+    },
+    "button_press": {
+      "reference_pose": "capture_01f03c4dd47d",
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": null,
+      "after_hand": "press_prepare",
+      "apply_adjustment_in_reference": true
+    },
+    "button_retreat": {
+      "reference_pose": "capture_213f852ed185",
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": "action_1791615042816",
+      "after_hand": null,
+      "apply_adjustment_in_reference": false
+    },
+    "label_pickup": {
+      "reference_pose": "capture_dd449e75cb59",
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": "label_prepare",
+      "after_hand": "grasp",
+      "apply_adjustment_in_reference": false
+    },
+    "label_clearance": {
+      "reference_pose": "capture_2f3090c70a38",
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": null,
+      "after_hand": null,
+      "apply_adjustment_in_reference": false
+    },
+    "label_apply": {
+      "reference_pose": "capture_3b27a18aff5a",
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": null,
+      "after_hand": "release",
+      "apply_adjustment_in_reference": false
+    },
+    "label_smooth": {
+      "reference_pose": "capture_9eabbcc3f53b",
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": null,
+      "after_hand": null,
+      "apply_adjustment_in_reference": false
+    }
+  },
+  "routes": {
+    "to_table": [
+      {
+        "pose_id": "capture_5e7127340635",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      },
+      {
+        "pose_id": "capture_6e57af04007d",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      }
+    ],
+    "to_button": [],
+    "press": [],
+    "retreat": [],
+    "to_label": [],
+    "clearance": [],
+    "to_cup": [],
+    "after_apply": [],
+    "return": []
+  },
+  "hand_actions": {
+    "press_prepare": {
+      "name": "按压手姿",
+      "raw": [
+        254,
+        18,
+        205,
+        254,
+        254,
+        254
+      ],
+      "completion": "target_reached"
+    },
+    "label_prepare": {
+      "name": "取标准备",
+      "raw": [
+        16,
+        18,
+        254,
+        254,
+        254,
+        254
+      ],
+      "completion": "target_reached"
+    },
+    "grasp": {
+      "name": "夹取标签",
+      "raw": null,
+      "completion": "target_reached"
+    },
+    "release": {
+      "name": "贴签松手",
+      "raw": null,
+      "completion": "target_reached"
+    },
+    "action_1791615042816": {
+      "name": "松弛",
+      "raw": [
+        254,
+        18,
+        254,
+        254,
+        254,
+        254
+      ],
+      "completion": "target_reached"
+    }
+  },
+  "press_tcp_in_flange_m": null,
+  "grasp_tcp_in_flange_m": null,
+  "printer_reference_base_m": null,
+  "max_press_distance_m": 0.05,
+  "max_shift_m": 0.15,
+  "joint_max_delta_deg": [
+    30,
+    30,
+    25,
+    20,
+    30,
+    30,
+    30
+  ],
+  "arm_speed_percent": 10,
+  "arm_acceleration_percent": 10,
+  "hand_speed_percent": 30,
+  "arm_timeout_s": 30,
+  "hand_timeout_s": 10,
+  "perception_timeout_s": 5,
+  "press_wait_s": 0.3,
+  "print_wait_s": 2,
+  "grasp_stable_s": 0.3
+}

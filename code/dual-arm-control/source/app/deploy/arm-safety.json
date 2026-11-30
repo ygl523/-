@@ -1,0 +1,129 @@
+{
+  "schema_version": 4,
+  "motion_mode": "developer",
+  "enable_speed_deg_s": 2.0,
+  "enable_acceleration_deg_s2": 5.0,
+  "settle_seconds": 1.0,
+  "enable_drift_deg": 0.5,
+  "start_tolerance_deg": 0.2,
+  "return_poses": {
+    "zero": {
+      "arm_left_L1_Joint": 0.13321,
+      "arm_left_L2_Joint": 0.19089,
+      "arm_left_L3_Joint": -0.49376,
+      "arm_left_L4_Joint": -0.02441,
+      "arm_left_L5_Joint": -0.01038,
+      "arm_left_L6_Joint": 2.26219,
+      "arm_left_L7_Joint": -0.14207,
+      "arm_right_R1_Joint": -0.01099,
+      "arm_right_R2_Joint": -0.5452,
+      "arm_right_R3_Joint": 0.09033,
+      "arm_right_R4_Joint": -5.60609,
+      "arm_right_R5_Joint": -2.18079,
+      "arm_right_R6_Joint": -2.13105,
+      "arm_right_R7_Joint": 0.73221
+    },
+    "safe": {
+      "arm_left_L1_Joint": 50.56458,
+      "arm_left_L2_Joint": 0.18951,
+      "arm_left_L3_Joint": -0.49132,
+      "arm_left_L4_Joint": -90.32959,
+      "arm_left_L5_Joint": -0.01099,
+      "arm_left_L6_Joint": -41.95439,
+      "arm_left_L7_Joint": -0.14207,
+      "arm_right_R1_Joint": -48.43048,
+      "arm_right_R2_Joint": -0.54657,
+      "arm_right_R3_Joint": 0.09094,
+      "arm_right_R4_Joint": -89.75649,
+      "arm_right_R5_Joint": -2.18018,
+      "arm_right_R6_Joint": -46.0635,
+      "arm_right_R7_Joint": 0.75406
+    }
+  },
+  "joints": {
+    "arm_left_L1_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -166.73071838306956,
+      "soft_max_deg": 166.73071838306956
+    },
+    "arm_left_L2_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -4.010704565915763,
+      "soft_max_deg": 183.34649444186346
+    },
+    "arm_left_L3_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -154.12564689019143,
+      "soft_max_deg": 154.12564689019143
+    },
+    "arm_left_L4_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -118.02930579694959,
+      "soft_max_deg": 117.45634800181875
+    },
+    "arm_left_L5_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -154.12564689019143,
+      "soft_max_deg": 154.12564689019143
+    },
+    "arm_left_L6_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -91.1002894258009,
+      "soft_max_deg": 91.1002894258009
+    },
+    "arm_left_L7_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -91.1002894258009,
+      "soft_max_deg": 91.1002894258009
+    },
+    "arm_right_R1_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -166.73071838306956,
+      "soft_max_deg": 166.73071838306956
+    },
+    "arm_right_R2_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -183.34649444186346,
+      "soft_max_deg": 4.010704565915763
+    },
+    "arm_right_R3_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -154.12564689019143,
+      "soft_max_deg": 154.12564689019143
+    },
+    "arm_right_R4_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -117.45634800181875,
+      "soft_max_deg": 117.45634800181875
+    },
+    "arm_right_R5_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -154.12564689019143,
+      "soft_max_deg": 154.12564689019143
+    },
+    "arm_right_R6_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -91.1002894258009,
+      "soft_max_deg": 91.1002894258009
+    },
+    "arm_right_R7_Joint": {
+      "speed_deg_s": 42.0,
+      "acceleration_deg_s2": 86.0,
+      "soft_min_deg": -91.1002894258009,
+      "soft_max_deg": 91.1002894258009
+    }
+  }
+}

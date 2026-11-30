@@ -1,0 +1,99 @@
+{
+  "l20_repository": "https://github.com/linker-bot/linkerhand-urdf",
+  "l20_commit": "49f26021b0a91ff5c33150df22970c07bb548672",
+  "o6_repository": "https://github.com/linker-bot/linker-sim-assets",
+  "models": {
+    "o6/left": {
+      "source": "linker-sim-assets-main/src/linker_robot_assets/assets/units/o6_l/workstation.urdf",
+      "meshes_sha256": {
+        "lh_hand_base_link_vis.glb": "4d8e0fefa1fe35d1c036f3189a8127c6015a7107f3239c873af62cfe23c07a85",
+        "lh_thumb_metacarpals_base2_vis.glb": "125e3b02bc266a3e85681a8f24e8f26f53011df2626b63ed708ac4d6ebe27488",
+        "lh_thumb_metacarpals_vis.glb": "fa031401f23b4d0dd6bfc5e4a2a83328c8a83f602e29abefa8d54c5266b657ea",
+        "lh_thumb_distal_vis.glb": "e02f6bc9defd645d1fc3098a92dfcb17df37aa296e59abdcab6f52db408bd0c7",
+        "lh_index_proximal_vis.glb": "12e7159635a03cc01beca984544b1d2dbda2b607f5a3ea7abdf48214690b6f57",
+        "lh_index_distal_vis.glb": "4c9a324fa0c6d6e5c4a5093e61899b7da07f4aadbe6743b1ba6c1060608feaba",
+        "lh_middle_proximal_vis.glb": "12e7159635a03cc01beca984544b1d2dbda2b607f5a3ea7abdf48214690b6f57",
+        "lh_middle_distal_vis.glb": "4c9a324fa0c6d6e5c4a5093e61899b7da07f4aadbe6743b1ba6c1060608feaba",
+        "lh_ring_proximal_vis.glb": "12e7159635a03cc01beca984544b1d2dbda2b607f5a3ea7abdf48214690b6f57",
+        "lh_ring_distal_vis.glb": "4c9a324fa0c6d6e5c4a5093e61899b7da07f4aadbe6743b1ba6c1060608feaba",
+        "lh_pinky_proximal_vis.glb": "12e7159635a03cc01beca984544b1d2dbda2b607f5a3ea7abdf48214690b6f57",
+        "lh_pinky_distal_vis.glb": "4c9a324fa0c6d6e5c4a5093e61899b7da07f4aadbe6743b1ba6c1060608feaba"
+      },
+      "joint_count": 6
+    },
+    "o6/right": {
+      "source": "linker-sim-assets-main/src/linker_robot_assets/assets/units/o6_r/workstation.urdf",
+      "meshes_sha256": {
+        "rh_hand_base_link_vis.glb": "fc65466cd58247561f6dfdcee0e0e956264f723861dc1a6a773bd6f2d2000a20",
+        "rh_thumb_metacarpals_base2_vis.glb": "a801733855cc0528e0640c60a79f7a069499aca23111dff78a7b4a1a05e64707",
+        "rh_thumb_metacarpals_vis.glb": "c3124987c9321711c9f18758dda363a7cb1698a84da62e8dbe84b620ad361cce",
+        "rh_thumb_distal_vis.glb": "7d050d973a80c100ae0348166fde360f916878e33c5bf479cd6013d7d747bb3d",
+        "rh_index_proximal_vis.glb": "017f0fc83b53b4feaad815ee91739236857ace6c796145be629043962b0594dc",
+        "rh_index_distal_vis.glb": "7b14078a59a09b0d548263884d7f758b56eb248ac0265e39bc926e6df049056b",
+        "rh_middle_proximal_vis.glb": "017f0fc83b53b4feaad815ee91739236857ace6c796145be629043962b0594dc",
+        "rh_middle_distal_vis.glb": "7b14078a59a09b0d548263884d7f758b56eb248ac0265e39bc926e6df049056b",
+        "rh_ring_proximal_vis.glb": "017f0fc83b53b4feaad815ee91739236857ace6c796145be629043962b0594dc",
+        "rh_ring_distal_vis.glb": "7b14078a59a09b0d548263884d7f758b56eb248ac0265e39bc926e6df049056b",
+        "rh_pinky_proximal_vis.glb": "017f0fc83b53b4feaad815ee91739236857ace6c796145be629043962b0594dc",
+        "rh_pinky_distal_vis.glb": "7b14078a59a09b0d548263884d7f758b56eb248ac0265e39bc926e6df049056b"
+      },
+      "joint_count": 6
+    },
+    "l20/left": {
+      "source": "/tmp/linkerhand-model-source/L20/left/linkerhand_l20_left.urdf",
+      "meshes_sha256": {
+        "hand_base_link.STL": "5731b19b50b4b527114adb8de55bba15ba421756c2f9bcea60d68be94dbdd90b",
+        "pinky_metacarpals.STL": "e31345027027f50543192446327eb52fda373ee371378ac56d59b6e3a8183100",
+        "pinky_proximal.STL": "529e677e75e0d69a4bf1de14e0d5d7ab6aa96dd8a5d7573f2c7c3a47157d083f",
+        "pinky_middle.STL": "96bf50fc3dcaf709d06361eb15e30510a89399b07265bf2a6bee5532e40d0012",
+        "pinky_distal.STL": "04180872f8a06de0c44ef7dcfb3423d40d554cfba2f9bb4056f5b7293b09024e",
+        "ring_metacarpals.STL": "e31345027027f50543192446327eb52fda373ee371378ac56d59b6e3a8183100",
+        "ring_proximal.STL": "1604c81101e9bb5e666123506563a8655173b3d49680e88f945be23089de209d",
+        "ring_middle.STL": "7571b16629b018e9375a9641aeadb5472006c28f8921ffe707d8a2a7e2665cb8",
+        "ring_distal.STL": "cba65d8dfb49cb69cf8b6d420b69e0b313097b25e983c81ce270be3968a2ddca",
+        "middle_metacarpals.STL": "e31345027027f50543192446327eb52fda373ee371378ac56d59b6e3a8183100",
+        "middle_proximal.STL": "1ff4af7a882a922f05e36916992b87ebaf7cc4081dbd9da813831276412a6a78",
+        "middle_middle.STL": "350d63a1bcc57f7ee4985a52b86c06d5fc432dce7a3cb6fbac310567a3c78cb4",
+        "middle_distal.STL": "0d1f05f0ca13b635e062c2264e4420d55281442578033734f759539312c33610",
+        "index_metacarpals.STL": "e31345027027f50543192446327eb52fda373ee371378ac56d59b6e3a8183100",
+        "index_proximal.STL": "a009a4af6d042762c3c8ded32bd7151efc477e6839714112e61f20fa418b4e4c",
+        "index_middle.STL": "03d39565b6736c1dbd74d4fb78fc6df6a029e8830749a5c743b27434e8544a79",
+        "index_distal.STL": "27ced01bbbc33d59f20957eb7c54bc0f23f6ba3a86832c641f3d2cb6c10c5009",
+        "thumb_metacarpals_base2.STL": "887e48745f6324a4964dfc88099e4c8643e92cb5c53fc956e7230fae74e4d556",
+        "thumb_metacarpals_base1.STL": "cf646ac87b6ea06bcd4a00325673067c50cda0452cf2936811fe5dde7aab5d9b",
+        "thumb_metacarpals.STL": "85fbc694af273729750dbd128627b2aeb259daa115f763ecd83379367ea47258",
+        "thumb_proximal.STL": "fd0d83782b8921a79976999e757888a950e1e5bd90d94eeed9df5024fb9d70f6",
+        "thumb_distal.STL": "18228b0b2bdf24f433d135a912b90305849d78a384a260043e321efdec37a58c"
+      },
+      "joint_count": 16
+    },
+    "l20/right": {
+      "source": "/tmp/linkerhand-model-source/L20/right/linkerhand_l20_right.urdf",
+      "meshes_sha256": {
+        "base_link.STL": "bcb87038aee7e2b1ce4c9058eda853cab7447a48f6daf199eece02bfd6f2f5b5",
+        "pinky_metacarpals.STL": "2fe05498b5a8201219be33d94b0a4fdbdd41bd9190f0c3f9fc72ccfc73d7fb64",
+        "pinky_proximal.STL": "735e59053b8459d028ea695a02f842b567302e23ef32a934e6e6b69446fb6372",
+        "pinky_middle.STL": "0daf7b29e316118765b675976de01c48e781be9b515e0a41adcb4b856432f757",
+        "pinky_distal.STL": "8e5360b5120a73f131a0cccd65814138f56f323a4344b4f4c88bf29d082c8214",
+        "ring_metacarpals.STL": "4503b1302b1adce2eda9f60de1727a7e481aff0a50bfdd24dd1756b904ca1224",
+        "ring_proximal.STL": "93cc3baf41e18ae5705844a5458a6c6709eb359f947414d9611709680686c96a",
+        "ring_middle.STL": "1d009c89043ccf3d94064d51cfa1fb04d7daa960a6a37e381866ca73961d3fe0",
+        "ring_distal.STL": "e465ad35e35f23555f6a9e2f7cdfd0af322e878b29db4ede5ecd800c334e6c52",
+        "middle_metacarpals.STL": "172f41269341fb6cadd47bec8dc4cc9cc38df8bc17cb24f107dfc1517c6aeceb",
+        "middle_proximal.STL": "1ba251692df1187eef864b28d00cdb3513d5b931fef231ce386cf2e100b63940",
+        "middle_middle.STL": "cf17f473febce710a6d570a0f1afe2f1ba46c26bf103bacfd2915646427e46e1",
+        "middle_distal.STL": "cdf519b1a6c38610f47f4cc8bce4dafa5b68b3f90e83f0f87456f38a1611ed0d",
+        "index_metacarpals.STL": "c1266bde683bf0bb04f5c25b2411a63dc680e25bac6c5d31635aef93f1329a84",
+        "index_proximal.STL": "d69b2edf389bcf55364d163692d4ddced3098b1e50822a585612b2f112f60562",
+        "index_middle.STL": "cadab94ae419b76a563526a1b69db78ea780b01d56b8122fd7d04419fcf7201a",
+        "index_distal.STL": "7d2f75f7b99d8ce0f3e75f92ffe0986b161c214af6608e392a43459c5331a0b0",
+        "thumb_metacarpals_base1.STL": "0a0631972979aeade00c1cc607b9acfdc9deb2f2611e2f0faceb1d9c08d256de",
+        "thumb_metacarpals_base2.STL": "0dacf81bae8eb994266d736fa54e0b7d9d16ea1209ec0194fc5aae39c3aa8c69",
+        "thumb_metacarpals.STL": "ef6696980669c5c5e3899917ba1837a07399301b1497464bec36b5713980e946",
+        "thumb_proximal.STL": "ce43b3d2133f3519a1e8db4ccda2a3dd4fb72302ae181ff04f53744e8397f3bb",
+        "thumb_distal.STL": "20331a2b2ec816f8bde3fcb20e14f9ec308cd7f3ec655659354c489ee9242e45"
+      },
+      "joint_count": 16
+    }
+  }
+}

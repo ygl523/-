@@ -1,0 +1,15 @@
+{
+  "channel": "can1",
+  "usb_interface": "3-2.1.2:1.0",
+  "serial": "LHO6-04-347-L-Z-1-D",
+  "firmware": [
+    3,
+    0,
+    4
+  ],
+  "can_id": 40,
+  "deadline": null,
+  "camera_serial": null,
+  "evidence": "reports/2026-10-09-system-controls/can-identity.json",
+  "side": "left"
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>灵巧手工作台 · 灵心巧手</title><link href="data:," rel="icon"/><link href="/hand-poses.css" rel="stylesheet"/></head>
+<body data-page="hands">
+<nav aria-label="工作站导航" class="client-nav"><a href="http://127.0.0.1:8765/index.html">学术竞赛工作站 · 首页</a><a href="http://127.0.0.1:8765/teaching.html">机器人示教</a><a href="http://127.0.0.1:8765/tasks.html">全部任务</a><a href="http://127.0.0.1:8765/launch.html?module=scene">空间与感知</a><a href="http://127.0.0.1:8765/launch.html?module=arms">双臂工作台</a><a href="http://127.0.0.1:8765/launch.html?module=hands">灵巧手工作台</a><a href="http://127.0.0.1:8765/launch.html?module=waypoints">路线配置</a><a href="http://127.0.0.1:8765/launch.html?module=handeye">手眼标定</a><a href="http://127.0.0.1:8765/launch.html?module=dataset">数据采集</a></nav>
+<header class="app-header"><a class="brand" href="http://127.0.0.1:8765/launch.html?module=scene"><span class="brand-mark">D</span><span>DEX<span class="brand-sub">灵巧手控制台</span></span></a><div class="header-right"><a href="http://127.0.0.1:8765/index.html">工作首页 ↗</a></div></header>
+<main>
+<section aria-label="灵巧手目标控制" class="console">
+<div class="console-heading"><div><small class="eyebrow">HAND STUDIO / 06 CHANNELS</small><h1>灵巧手工作台</h1><p>观察模型 → 设定目标 → 执行</p></div><div aria-label="选择控制的手" class="hand-selector" role="group"><button id="select-right" type="button">R · 右手</button><button id="select-left" type="button">L · 左手</button><button class="danger" id="live-stop-all" type="button">■ 双手停止</button></div></div>
+<div class="connection-strip"><span class="badge" id="live-mode">连接中</span><span class="badge" id="live-badge">未接管</span><span id="live-status" role="status">正在读取设备…</span><span id="live-health">— °C · —</span></div>
+
+<div class="studio-grid">
+<section aria-label="灵巧手产品三维空间" class="hand-stage">
+<div class="stage-top"><span id="selected-hand-title">O6 / RIGHT</span><span class="stage-tag" id="draft-name">当前目标</span></div>
+<div class="model-controls"><label>产品型号<select id="hand-model-select"><option value="o6">O6</option><option value="l20">L20</option></select></label><label hidden="" id="model-side-label">模型侧别<select id="hand-model-side"><option value="right">右手</option><option value="left">左手</option></select></label></div>
+<div aria-label="灵巧手产品三维模型" id="hand-model-view"><div id="hand-model-status" role="status">正在加载真实模型…</div></div>
+<div class="model-view-actions"><button data-hand-view="front" type="button">正面</button><button data-hand-view="side" type="button">侧面</button><button data-hand-view="orbit" type="button">立体 / 居中</button><label><input id="hand-target-visible" type="checkbox"/>目标叠加</label></div>
+<p class="stage-footnote" id="hand-model-note">拖动旋转 · 滚轮缩放 · 右键平移。O6 原始反馈按关节范围近似映射，不用于碰撞判断。</p>
+<div hidden="" id="l20-preview"><p class="model-preview-note">L20 产品模型预览 · 当前连接设备为 O6，不能执行 L20 动作。</p><button id="l20-reset" type="button">复位预览关节</button><details><summary>调整 L20 模型关节（仅预览）</summary><div id="l20-joints"></div></details></div>
+<div class="sketch-legend"><span class="actual-dot">产品模型 / 当前反馈</span><span class="draft-dot">待执行目标</span></div>
+<div class="stage-metrics"><div><small>已改变通道</small><strong id="changed-count">0 <em>/ 6</em></strong></div><div><small>目标位移最大值</small><strong id="max-delta">0 <em>raw</em></strong></div></div>
+<button class="text-button" disabled="" id="live-current">↺ 以实机当前值为目标</button>
+</section>
+<section aria-label="六通道目标编辑器" class="target-workspace">
+<div class="heading"><div><small class="eyebrow">DIRECT CONTROL</small><h2>六通道，直接设定</h2></div><div aria-label="编辑范围" class="scope-switch" role="group"><button aria-pressed="true" class="selected" id="scope-full">完整编排</button><button aria-pressed="false" id="scope-live">实机范围</button></div></div>
+<p class="muted" id="scope-note">拖动滑杆或输入 0–255 的原始位置。编辑不会自动让机器运动。</p>
+<div class="target-channels" id="target-channels"></div>
+<div class="workspace-foot"><span><i class="legend-dot"></i> 细线标记当前反馈</span><span>raw = 原始位置值，并非角度</span></div>
+<section aria-label="运动速度" class="speed-panel">
+<div class="motion-mode-switch"><strong id="mode-direct">驱动直达 · 标准模式</strong></div>
+<p id="mode-note">所有手部操作一次发送最终位置，由驱动执行。</p>
+<div class="speed-title"><label for="motion-speed" id="speed-label">运动速度</label><output for="motion-speed" id="speed-output">50%</output><span id="speed-subtitle">执行前可调节</span></div>
+<div class="speed-adjust"><span>慢</span><input aria-describedby="speed-note" disabled="" id="motion-speed" max="100" min="1" step="1" type="range" value="50"/><span>快</span><div class="speed-presets"><button id="speed-slow" type="button">20% 慢速</button><button id="speed-default" type="button">50% 默认</button><button id="speed-fast" type="button">100% 快速</button></div></div>
+<p id="speed-note">1× 为此前的动作节奏；实际耗时以实机反馈为准。调整速度不会触发运动。</p>
+</section><section aria-label="执行与停止" class="execution-dock">
+<div class="execution-summary"><span class="badge" id="target-verdict">等待反馈</span><p id="target-reason">目标检查中…</p><div class="motion-progress"><span id="motion-progress-fill"></span></div><p aria-live="polite" id="live-action" role="status">调整目标不会自动发送动作。</p></div>
+<div class="execution-controls"><div class="execution-buttons"><button disabled="" id="live-claim">接管右手</button><button id="draft-preview">▷ 预览过渡</button><button aria-describedby="execute-hint" class="execute" disabled="" id="live-execute">执行目标 ↗</button><button class="danger" id="live-stop">■ 停止</button></div><p class="execute-hint" id="execute-hint" role="status">正在检查执行条件…</p></div>
+</section></section>
+</div><section aria-label="预设手势" class="preset-section"><div class="heading"><div><small class="eyebrow">GESTURE LIBRARY</small><h2>预设手势 · O6</h2></div><span class="muted" id="preset-target-note">点击载入目标 · 接管后执行到当前选中的手</span></div><div class="preset-save"><label for="preset-name">我的手势</label><input id="preset-name" maxlength="32" placeholder="输入手势名称"/><button id="preset-save" type="button">保存当前目标</button><span>保存在本浏览器，左右手分别管理</span></div><div class="preset-grid" id="custom-preset-grid"></div><div class="preset-grid" id="preset-grid"></div><p class="muted" id="preset-note">选择手势后可继续编辑六通道目标；预览只改变模型，点击执行才控制实机。</p></section>
+
+
+<div class="console-foot"><span id="live-identity">设备身份待验证</span><span id="window-end">持续任务控制</span></div>
+<p class="stop-note">直达模式停止会尝试用新鲜位置覆盖原目标，并核对保持反馈；CAN 或主机断开时无法保证远程停止。电机不会失能，紧急情况使用现场物理急停。</p>
+</section>
+<p class="notice" id="live-notice" role="status">正在连接实际机器；手势编排可独立使用。</p>
+<section class="panel camera-panel" id="live-cameras"><div class="heading"><div><small class="eyebrow">LIVE VISION</small><h2>三路现场画面</h2></div><span class="badge" id="live-camera-count">等待相机</span></div><div class="live-camera-grid" id="live-camera-grid"></div><p class="muted">点击画面放大；再次点击恢复。当前视野未覆盖完整指尖，安装位置尚未标定。</p></section>
+<details class="telemetry-details"><summary>设备遥测与控制范围</summary><pre id="live-values">等待实机读数</pre><p class="muted" id="capability-note">实机开放范围由后端提供。</p></details>
+<details class="advanced-tools"><summary>动作序列与轨迹工具 <span>本地预览 / 导出</span></summary>
+<div class="layout">
+<section class="panel"><div class="heading"><h2>动作工作台</h2><span class="badge">O6 · 六通道</span></div>
+<p>编排多阶段动作、查看轨迹并导出；此工具仅播放本地预览。</p>
+<h3>姿势</h3><div class="cards" id="poses"></div>
+<h3>动作序列</h3><div class="cards actions" id="actions"></div>
+<div class="selection"><h2 id="selected-name">加载中…</h2><p id="selected-note"></p></div>
+<div class="controls"><button disabled="" id="play">从头播放</button><button disabled="" id="stop">停止预览</button><button disabled="" id="show-target">查看末姿势</button><button disabled="" id="download">导出轨迹</button></div>
+<label class="timeline-label" for="timeline">预览进度 <output id="time">0.0 s</output></label><input disabled="" id="timeline" max="1000" min="0" type="range" value="0"/>
+<p id="phase" role="status">等待姿势库</p><div aria-label="阶段列表，点击查看该阶段目标" class="steps" id="steps"></div>
+<svg aria-label="五指屈伸幅度示意，不是真实关节模型" class="hand-sketch" role="img" viewbox="0 0 400 270"><rect fill="#264039" height="92" rx="35" stroke="#497467" width="196" x="123" y="150"></rect><rect fill="#264039" height="36" rx="12" width="103" x="169" y="233"></rect><g fill="none" stroke="#9bd6bf" stroke-linecap="round" stroke-linejoin="round" stroke-width="19"><path id="finger-0"></path><path id="finger-2"></path><path id="finger-3"></path><path id="finger-4"></path><path id="finger-5"></path></g><g fill="#9aafa9" font-size="11" text-anchor="middle"><text x="61" y="123">拇</text><text x="149" y="15">食</text><text x="200" y="15">中</text><text x="249" y="15">无名</text><text x="299" y="38">小</text><text x="223" y="205">屈伸示意 · 侧摆固定</text></g></svg>
+<p class="muted sketch-note">形态示意不包含真实关节几何、接触或碰撞判断。</p>
+<div class="column-head"><span>通道</span><span>当前位置示意</span><span>目标 raw</span></div><div id="channels"></div>
+<p class="muted" id="start-note"></p><p class="muted">raw 为 0–255 原始位置，不是角度。拇指侧摆始终保持示意起点值。预览按平滑曲线过渡；没有接触检测。</p>
+<details id="editor"><summary>编辑所选姿势 · 本地草稿</summary><p id="editor-note">选择单个姿势后可修改五指目标；引用它的动作也会更新。</p><div id="edit-fields"></div><div class="controls"><button disabled="" id="reset-pose">恢复此姿势</button><button disabled="" id="export-catalog">导出姿势库</button></div><p class="muted" id="draft-state" role="status">尚未修改。刷新页面会恢复文件中的预设；请导出保留草稿。</p></details>
+</section>
+<aside>
+<section class="panel archive-panel"><div class="heading"><h2>离线历史参考</h2><span class="badge" id="camera-badge">历史截图</span></div>
+<div class="camera"><img alt="右手相机历史参考截图，非实时画面" hidden="" id="camera-image"/><div id="camera-message">读取本地参考…</div></div>
+<p id="camera-meta">本地存档 · 不采集新画面</p><p class="muted">存档视野覆盖手掌侧面和部分手指。恢复实机后，完整五指的方向与互碰仍需现场观察。</p>
+</section>
+<section class="panel archive-panel"><div class="heading"><h2>暂停前检查记录</h2><span class="badge" id="hand-badge">历史读数</span></div><p id="hand-state">读取本地存档</p><pre id="hand-values">—</pre><p class="muted">这份记录不能用于确认当前姿态。实时反馈见上方实机控制区。</p></section>
+<section class="panel"><h2>调试记录要看什么</h2><ol><li>降低 raw 时，对应手指是否屈曲。</li><li>其余手指和拇指侧摆是否保持。</li><li>反馈能否到达目标并回到起点。</li><li>手指有无互碰、抖动或物体阻挡。</li></ol><p class="muted">旧比赛的侧摆 75、紧握 20/10 和力矩 120 不作为这台新机器的默认值。</p></section>
+</aside>
+</div>
+</details>
+</main>
+<script src="/hand-poses.js" type="module"></script><script src="/hand-live.js" type="module"></script><script src="/hand-model-viewer.js" type="module"></script>
+</body></html>
+

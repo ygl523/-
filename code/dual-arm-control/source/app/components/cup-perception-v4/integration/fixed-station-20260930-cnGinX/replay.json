@@ -1,0 +1,2391 @@
+[
+  {
+    "file": "000.jpg",
+    "valid": true,
+    "stable": false,
+    "point": [
+      196.91636408290967,
+      296.7568973790384
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 23,
+        "inliers": 15,
+        "inlier_fraction": 0.6521739130434783,
+        "appearance_ncc": 0.8576265785087646,
+        "geometric_residual_p95_px": 1.144240202924226,
+        "polygon_px": [
+          [
+            73.99414015625281,
+            166.6496358811732
+          ],
+          [
+            369.14381351218555,
+            170.26228898261922
+          ],
+          [
+            367.77222996180603,
+            282.31911412114283
+          ],
+          [
+            72.62255660587331,
+            278.7064610196968
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0005073673082465,
+            -0.012246281699817034,
+            6.0404923336444485
+          ],
+          [
+            0.012246281699817034,
+            1.0005073673082465,
+            -4.293856280215888
+          ]
+        ],
+        "scale": 1.0005823121830357,
+        "rotation_deg": 0.7012694173395438
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7980658617652835,
+        "rim_edge_support": 0.9811320754716981,
+        "rim_min_sector_score": 0.6398857618893475,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.07213064390058,
+            283.4666116045944
+          ],
+          [
+            223.28539278090932,
+            279.770233188989
+          ],
+          [
+            224.85165482142008,
+            301.89449680636557
+          ],
+          [
+            172.63839268441134,
+            305.590875221971
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.07213064390058,
+          279.770233188989,
+          224.85165482142008,
+          305.590875221971
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8849705446950632,
+            0.06265048162043081,
+            22.241102767208442
+          ],
+          [
+            -0.0626504816204308,
+            0.8849705446950633,
+            40.52227764632511
+          ]
+        ],
+        "scale": 1.0005823121830357
+      }
+    }
+  },
+  {
+    "file": "001.jpg",
+    "valid": true,
+    "stable": false,
+    "point": [
+      197.963938791617,
+      296.3856390520713
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "weak_geometric_consensus",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.8694149851799011,
+        "peak_separation": 0.4002089500427246,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.8065210034607774,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.6398985698406934,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.16549892873326,
+            283.72142004049243
+          ],
+          [
+            224.26264181978414,
+            278.1691876310385
+          ],
+          [
+            226.61528267124768,
+            300.6679769916533
+          ],
+          [
+            173.5181397801968,
+            306.22020940110724
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.16549892873326,
+          278.1691876310385,
+          226.61528267124768,
+          306.22020940110724
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8999515744245908,
+            0.09410563405854144,
+            11.152560207209511
+          ],
+          [
+            -0.09410563405854144,
+            0.8999515744245908,
+            41.16285517014817
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "002.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      197.49372528901594,
+      296.5277127249678
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "weak_geometric_consensus",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.8695206046104431,
+        "peak_separation": 0.4009546637535095,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7997238846222351,
+        "rim_edge_support": 0.9811320754716981,
+        "rim_min_sector_score": 0.6236188224435245,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.29016332974027,
+            283.63520526878244
+          ],
+          [
+            223.68482254248704,
+            278.990517172291
+          ],
+          [
+            225.65291071896647,
+            301.1916439573532
+          ],
+          [
+            173.2582515062197,
+            305.83633205384467
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.29016332974027,
+          278.990517172291,
+          225.65291071896647,
+          305.83633205384467
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8880450714024877,
+            0.07872352705917682,
+            17.4232875503067
+          ],
+          [
+            -0.07872352705917682,
+            0.8880450714024877,
+            42.193441923831614
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "003.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      196.9830941590677,
+      296.80222999919494
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 24,
+        "inliers": 15,
+        "inlier_fraction": 0.625,
+        "appearance_ncc": 0.8616127024189771,
+        "geometric_residual_p95_px": 1.1068532568364677,
+        "polygon_px": [
+          [
+            73.24771735811024,
+            167.0284416460816
+          ],
+          [
+            369.18385776052327,
+            170.2626282396371
+          ],
+          [
+            367.9559631894106,
+            282.6180442568244
+          ],
+          [
+            72.01982278699764,
+            279.3838576632689
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0031733572963153,
+            -0.010963344384933958,
+            4.889350892806951
+          ],
+          [
+            0.010963344384933958,
+            1.0031733572963153,
+            -4.2784632012373764
+          ]
+        ],
+        "scale": 1.0032332628602698,
+        "rotation_deg": 0.6261413860836528
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7954303534565578,
+        "rim_edge_support": 0.9811320754716981,
+        "rim_min_sector_score": 0.5874392203877816,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.73416078508183,
+            283.43932117858685
+          ],
+          [
+            223.09877912701523,
+            280.4112179144086
+          ],
+          [
+            224.3818737304806,
+            302.17588670336346
+          ],
+          [
+            173.0172553885472,
+            305.20398996754165
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.73416078508183,
+          280.4112179144086,
+          224.3818737304806,
+          305.20398996754165
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8705867515581933,
+            0.05132378413861381,
+            28.260043074964294
+          ],
+          [
+            -0.05132378413861382,
+            0.8705867515581933,
+            42.918017037016575
+          ]
+        ],
+        "scale": 1.0032332628602698
+      }
+    }
+  },
+  {
+    "file": "004.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      197.68920938631604,
+      296.45973359965313
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "matches_too_localized",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.868837833404541,
+        "peak_separation": 0.40071016550064087,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7991427286555975,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.607079656020674,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.2516138439435,
+            283.6736621014976
+          ],
+          [
+            223.9071008417528,
+            278.6463385096553
+          ],
+          [
+            226.0373227027029,
+            300.9579855426254
+          ],
+          [
+            173.3818357048936,
+            305.9853091344677
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.2516138439435,
+          278.6463385096553,
+          226.0373227027029,
+          305.9853091344677
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8924658813188017,
+            0.08520887443800489,
+            14.88213419392947
+          ],
+          [
+            -0.08520887443800489,
+            0.8924658813188017,
+            41.931799342463854
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "005.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      196.95471536347074,
+      296.7390330266429
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 16,
+        "inliers": 12,
+        "inlier_fraction": 0.75,
+        "appearance_ncc": 0.8677885754556974,
+        "geometric_residual_p95_px": 1.7038889805060644,
+        "polygon_px": [
+          [
+            74.56199006356971,
+            167.57337449637853
+          ],
+          [
+            368.95837256432884,
+            170.24028291721848
+          ],
+          [
+            367.9458514011625,
+            282.0111128836084
+          ],
+          [
+            73.54946890040335,
+            279.34420446276846
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            0.9979538389856242,
+            -0.009040367528271002,
+            6.242083814382096
+          ],
+          [
+            0.009040367528271002,
+            0.9979538389856242,
+            -2.7116038581565314
+          ]
+        ],
+        "scale": 0.9979947860541113,
+        "rotation_deg": 0.5190227404269923
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7926595496198314,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.6510322381680443,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            170.71273952641027,
+            283.64181064679997
+          ],
+          [
+            223.3579008775812,
+            279.276395555401
+          ],
+          [
+            225.2076530349536,
+            301.5836673143717
+          ],
+          [
+            172.5624916837827,
+            305.9490824057707
+          ]
+        ],
+        "bbox_xyxy_px": [
+          170.71273952641027,
+          279.276395555401,
+          225.2076530349536,
+          305.9490824057707
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8922908703588294,
+            0.07399008629489709,
+            17.566516119257848
+          ],
+          [
+            -0.07399008629489709,
+            0.8922908703588294,
+            40.28944536617834
+          ]
+        ],
+        "scale": 0.9979947860541113
+      }
+    }
+  },
+  {
+    "file": "006.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      197.62426459768932,
+      296.47677473617114
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "weak_geometric_consensus",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.8685203790664673,
+        "peak_separation": 0.40025636553764343,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7976800164657469,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.6051684694800981,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.26382839195156,
+            283.6571386612903
+          ],
+          [
+            223.83189511607483,
+            278.75361702228577
+          ],
+          [
+            225.9096585224327,
+            301.02822156640576
+          ],
+          [
+            173.34159179830942,
+            305.93174320541027
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.26382839195156,
+          278.75361702228577,
+          225.9096585224327,
+          305.93174320541027
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8909841817648012,
+            0.08311053625431358,
+            15.711666658281622
+          ],
+          [
+            -0.08311053625431358,
+            0.8909841817648012,
+            42.02700622396033
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "007.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      196.58636641730953,
+      296.8423558078142
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 17,
+        "inliers": 12,
+        "inlier_fraction": 0.7058823529411765,
+        "appearance_ncc": 0.8668111627984839,
+        "geometric_residual_p95_px": 0.7975384284059099,
+        "polygon_px": [
+          [
+            74.72232355086517,
+            167.46543870534543
+          ],
+          [
+            369.04868532941373,
+            170.22716548502424
+          ],
+          [
+            368.00016533170515,
+            281.9714113128121
+          ],
+          [
+            73.6738035531566,
+            279.2096845331333
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            0.9977164806052492,
+            -0.00936178569382648,
+            6.47367347644823
+          ],
+          [
+            0.00936178569382648,
+            0.9977164806052492,
+            -2.801687996114807
+          ]
+        ],
+        "scale": 0.9977604014505195,
+        "rotation_deg": 0.5376026938535706
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7997814898539868,
+        "rim_edge_support": 0.9811320754716981,
+        "rim_min_sector_score": 0.6601515218343718,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            170.90926706450293,
+            283.4426439430555
+          ],
+          [
+            222.96749551854725,
+            280.0709695252703
+          ],
+          [
+            224.3961711193037,
+            302.1295409041026
+          ],
+          [
+            172.33794266525936,
+            305.50121532188786
+          ]
+        ],
+        "bbox_xyxy_px": [
+          170.90926706450293,
+          280.0709695252703,
+          224.3961711193037,
+          305.50121532188786
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8823428551532937,
+            0.05714702403025789,
+            24.035622653191943
+          ],
+          [
+            -0.057147024030257884,
+            0.8823428551532937,
+            40.43268978084497
+          ]
+        ],
+        "scale": 0.9977604014505195
+      }
+    }
+  },
+  {
+    "file": "008.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      197.53186783984745,
+      296.5796201835616
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "weak_geometric_consensus",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.8688618540763855,
+        "peak_separation": 0.4004262089729309,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7915793371003116,
+        "rim_edge_support": 0.9811320754716981,
+        "rim_min_sector_score": 0.6548587268780456,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.30677566744123,
+            283.69718613198864
+          ],
+          [
+            223.72516674157245,
+            279.0168633027949
+          ],
+          [
+            225.70835438106133,
+            301.22804596132505
+          ],
+          [
+            173.2899633069301,
+            305.9083687905188
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.30677566744123,
+          279.0168633027949,
+          225.70835438106133,
+          305.9083687905188
+        ],
+        "reference_to_image_affine": [
+          [
+            0.888447306341207,
+            0.07932750557955542,
+            17.208235238769284
+          ],
+          [
+            -0.07932750557955542,
+            0.888447306341207,
+            42.23017465051884
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "009.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      196.18545510495323,
+      296.83191302118666
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 20,
+        "inliers": 13,
+        "inlier_fraction": 0.65,
+        "appearance_ncc": 0.872126677713364,
+        "geometric_residual_p95_px": 0.9162082938854356,
+        "polygon_px": [
+          [
+            73.99326174957132,
+            168.37868925988317
+          ],
+          [
+            369.0268131425216,
+            170.12944412213773
+          ],
+          [
+            368.36211977108934,
+            282.1421822781053
+          ],
+          [
+            73.32856837813907,
+            280.39142741585067
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0001137335354247,
+            -0.005934762244930727,
+            4.994209983729815
+          ],
+          [
+            0.005934762244930727,
+            1.0001137335354247,
+            -2.056078798284184
+          ]
+        ],
+        "scale": 1.0001313420791642,
+        "rotation_deg": 0.33999416911011676
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.771518545955527,
+        "rim_edge_support": 0.9339622641509434,
+        "rim_min_sector_score": 0.5925721852079988,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            170.07014760972558,
+            282.61905632956564
+          ],
+          [
+            223.56314224515143,
+            280.0896861868299
+          ],
+          [
+            224.6349092547852,
+            302.75620933743414
+          ],
+          [
+            171.14191461935937,
+            305.2855794801699
+          ]
+        ],
+        "bbox_xyxy_px": [
+          170.07014760972558,
+          280.0896861868299,
+          224.6349092547852,
+          305.2855794801699
+        ],
+        "reference_to_image_affine": [
+          [
+            0.9066609260241667,
+            0.04287068038535116,
+            23.66618664832384
+          ],
+          [
+            -0.04287068038535116,
+            0.9066609260241667,
+            30.565553109710123
+          ]
+        ],
+        "scale": 1.0001313420791642
+      }
+    }
+  },
+  {
+    "file": "010.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      197.28051427045384,
+      296.56271333022846
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "weak_geometric_consensus",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.8688159584999084,
+        "peak_separation": 0.4004015326499939,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7980682111054784,
+        "rim_edge_support": 0.9811320754716981,
+        "rim_min_sector_score": 0.6227601385288011,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.08559824761684,
+            283.4196142135513
+          ],
+          [
+            223.70118975158127,
+            279.1688210819997
+          ],
+          [
+            225.50237328189976,
+            301.4635632446965
+          ],
+          [
+            172.88678177793534,
+            305.71435637624813
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.08559824761684,
+          279.1688210819997,
+          225.50237328189976,
+          305.71435637624813
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8917896865078717,
+            0.07204734121273992,
+            18.56723239882094
+          ],
+          [
+            -0.07204734121273992,
+            0.8917896865078717,
+            39.92256005829339
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "011.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      196.72352836142846,
+      296.83103783163097
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 14,
+        "inliers": 10,
+        "inlier_fraction": 0.7142857142857143,
+        "appearance_ncc": 0.8603528108788903,
+        "geometric_residual_p95_px": 0.9471231249512767,
+        "polygon_px": [
+          [
+            72.56560423508634,
+            166.78946053697058
+          ],
+          [
+            369.56523563522404,
+            170.13475562543405
+          ],
+          [
+            368.295157499943,
+            282.89393771633377
+          ],
+          [
+            71.2955260998053,
+            279.5486426278703
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0067784115258904,
+            -0.011339983350723625,
+            4.018912597897034
+          ],
+          [
+            0.011339983350723625,
+            1.0067784115258904,
+            -5.156668256981449
+          ]
+        ],
+        "scale": 1.0068422742103103,
+        "rotation_deg": 0.6453313890146322
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7868030111745018,
+        "rim_edge_support": 0.9811320754716981,
+        "rim_min_sector_score": 0.6393283599680092,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.14662170542817,
+            283.0279394820122
+          ],
+          [
+            223.42766312237143,
+            280.3709787155648
+          ],
+          [
+            224.55349395561188,
+            302.5239623668119
+          ],
+          [
+            172.27245253866863,
+            305.18092313325934
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.14662170542817,
+          280.3709787155648,
+          224.55349395561188,
+          305.18092313325934
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8861193460498861,
+            0.04503323332961781,
+            27.16648699110395
+          ],
+          [
+            -0.04503323332961781,
+            0.8861193460498862,
+            37.14884439057807
+          ]
+        ],
+        "scale": 1.0068422742103103
+      }
+    }
+  },
+  {
+    "file": "012.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      195.65998423348987,
+      296.9508397889572
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 15,
+        "inliers": 10,
+        "inlier_fraction": 0.6666666666666666,
+        "appearance_ncc": 0.8621190584089854,
+        "geometric_residual_p95_px": 1.0593135074364817,
+        "polygon_px": [
+          [
+            72.30138092894803,
+            167.15099889945216
+          ],
+          [
+            369.5616029173531,
+            170.03307496607232
+          ],
+          [
+            368.46739098697526,
+            282.89119314472106
+          ],
+          [
+            71.20716899857022,
+            280.00911707810087
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0076617694522205,
+            -0.009769749378373362,
+            3.425914461616069
+          ],
+          [
+            0.009769749378373362,
+            1.0076617694522205,
+            -4.835384363911446
+          ]
+        ],
+        "scale": 1.0077091294706506,
+        "rotation_deg": 0.5554918173366631
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7858943918398491,
+        "rim_edge_support": 0.9528301886792453,
+        "rim_min_sector_score": 0.654124767704683,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            170.56369286541207,
+            282.5897927788328
+          ],
+          [
+            222.6263242644981,
+            281.2411156292927
+          ],
+          [
+            223.1977976329473,
+            303.3015526628037
+          ],
+          [
+            171.13516623386127,
+            304.6502298123438
+          ]
+        ],
+        "bbox_xyxy_px": [
+          170.56369286541207,
+          281.2411156292927,
+          223.1977976329473,
+          304.6502298123438
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8824174813404412,
+            0.022858934737967504,
+            33.451109226706016
+          ],
+          [
+            -0.022858934737967504,
+            0.8824174813404412,
+            34.48393293802624
+          ]
+        ],
+        "scale": 1.0077091294706506
+      }
+    }
+  },
+  {
+    "file": "013.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      196.73146719464168,
+      296.86623325345283
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 19,
+        "inliers": 13,
+        "inlier_fraction": 0.6842105263157895,
+        "appearance_ncc": 0.8684027925766352,
+        "geometric_residual_p95_px": 0.7510848084536172,
+        "polygon_px": [
+          [
+            74.97702378404402,
+            167.70122026475158
+          ],
+          [
+            369.1045904223561,
+            170.52401162062594
+          ],
+          [
+            368.0328865855496,
+            282.1927826833072
+          ],
+          [
+            73.90531994723749,
+            279.36999132743284
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            0.9970425987739394,
+            -0.009568784257201177,
+            6.810735193592459
+          ],
+          [
+            0.009568784257201177,
+            0.9970425987739394,
+            -2.465836424822185
+          ]
+        ],
+        "scale": 0.9970885143266126,
+        "rotation_deg": 0.5498602790724413
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7959154922105844,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.6497431215536992,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            170.82550641099684,
+            283.48417728639134
+          ],
+          [
+            223.2195878178411,
+            279.871388648544
+          ],
+          [
+            224.75043046099677,
+            302.07227060059665
+          ],
+          [
+            172.3563490541525,
+            305.685059238444
+          ]
+        ],
+        "bbox_xyxy_px": [
+          170.82550641099684,
+          279.871388648544,
+          224.75043046099677,
+          305.685059238444
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8880352780821064,
+            0.06123370572622666,
+            21.944679122870497
+          ],
+          [
+            -0.061233705726226655,
+            0.8880352780821062,
+            39.45671148047262
+          ]
+        ],
+        "scale": 0.9970885143266126
+      }
+    }
+  },
+  {
+    "file": "014.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      197.84178519675302,
+      296.4390253402385
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "weak_geometric_consensus",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.8690420985221863,
+        "peak_separation": 0.40107783675193787,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7978110626816438,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.6218653049137957,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.19927457442526,
+            283.7099359586373
+          ],
+          [
+            224.1169858491983,
+            278.40333531018473
+          ],
+          [
+            226.3655454460002,
+            300.82609432491915
+          ],
+          [
+            173.44783417122716,
+            306.1326949733716
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.19927457442526,
+          278.40333531018473,
+          226.3655454460002,
+          306.1326949733716
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8969103605893739,
+            0.08994238387207676,
+            12.822961803656016
+          ],
+          [
+            -0.08994238387207676,
+            0.8969103605893739,
+            41.40195600373309
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "015.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      197.977490558089,
+      296.40812986304655
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "matches_too_localized",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.8687265515327454,
+        "peak_separation": 0.40038639307022095,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.8014192358668959,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.6403870654780376,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.28212365036404,
+            283.81313965388495
+          ],
+          [
+            224.15586205796026,
+            278.25067070429213
+          ],
+          [
+            226.5128404264318,
+            300.65479714818883
+          ],
+          [
+            173.6391020188356,
+            306.21726609778165
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.28212365036404,
+          278.25067070429213,
+          226.5128404264318,
+          306.21726609778165
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8961650577558681,
+            0.09427913473886144,
+            11.78014170192007
+          ],
+          [
+            -0.09427913473886144,
+            0.8961650577558681,
+            42.359410134814034
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "016.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      196.89565358818294,
+      296.8003387128776
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 21,
+        "inliers": 15,
+        "inlier_fraction": 0.7142857142857143,
+        "appearance_ncc": 0.8671444292251006,
+        "geometric_residual_p95_px": 0.8421656150016508,
+        "polygon_px": [
+          [
+            74.00710959052522,
+            167.4679632868782
+          ],
+          [
+            369.02493812799713,
+            170.15768411966118
+          ],
+          [
+            368.0037559813134,
+            282.1644529203285
+          ],
+          [
+            72.9859274438415,
+            279.4747320875455
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0000604357202438,
+            -0.009117697738247447,
+            5.552887705610217
+          ],
+          [
+            0.009117697738247447,
+            1.0000604357202438,
+            -3.180549627240607
+          ]
+        ],
+        "scale": 1.000101998550653,
+        "rotation_deg": 0.5223595562938277
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7780068101572415,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.5786726911654445,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            170.92126011291393,
+            283.59937444631754
+          ],
+          [
+            223.25142337526634,
+            279.6438071701408
+          ],
+          [
+            224.92751120415477,
+            301.817605162663
+          ],
+          [
+            172.59734794180235,
+            305.77317243883977
+          ]
+        ],
+        "bbox_xyxy_px": [
+          170.92126011291393,
+          279.6438071701408,
+          224.92751120415477,
+          305.77317243883977
+        ],
+        "reference_to_image_affine": [
+          [
+            0.886951919700888,
+            0.06704351315553735,
+            20.54497474785435
+          ],
+          [
+            -0.06704351315553735,
+            0.886951919700888,
+            40.74051727858398
+          ]
+        ],
+        "scale": 1.000101998550653
+      }
+    }
+  },
+  {
+    "file": "017.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      196.88073129327944,
+      296.84796242792777
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 18,
+        "inliers": 13,
+        "inlier_fraction": 0.7222222222222222,
+        "appearance_ncc": 0.8633720840190137,
+        "geometric_residual_p95_px": 1.346433649116853,
+        "polygon_px": [
+          [
+            73.87818335534264,
+            167.3434175314272
+          ],
+          [
+            368.9658752008352,
+            170.5136045524
+          ],
+          [
+            367.7622787725337,
+            282.5468977276379
+          ],
+          [
+            72.67458692704112,
+            279.3767107066651
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0002972604931952,
+            -0.010746396681263723,
+            5.684262556633815
+          ],
+          [
+            0.010746396681263723,
+            1.0002972604931952,
+            -3.459364520104423
+          ]
+        ],
+        "scale": 1.000354984189024,
+        "rotation_deg": 0.6155165195189707
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7641812592052215,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.6292056664637802,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.08835354103906,
+            283.6037807447083
+          ],
+          [
+            223.17868184949225,
+            279.8848928185028
+          ],
+          [
+            224.75448181822338,
+            301.9570658305592
+          ],
+          [
+            172.6641535097702,
+            305.67595375676467
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.08835354103906,
+          279.8848928185028,
+          224.75448181822338,
+          305.67595375676467
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8828869204822575,
+            0.06303199874924519,
+            22.456969666130064
+          ],
+          [
+            -0.06303199874924519,
+            0.8828869204822574,
+            41.309744222153185
+          ]
+        ],
+        "scale": 1.000354984189024
+      }
+    }
+  },
+  {
+    "file": "018.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      196.6481835170385,
+      296.8358494310062
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 19,
+        "inliers": 13,
+        "inlier_fraction": 0.6842105263157895,
+        "appearance_ncc": 0.8690572489407197,
+        "geometric_residual_p95_px": 1.5330477236813953,
+        "polygon_px": [
+          [
+            74.29050565002461,
+            167.7198390344338
+          ],
+          [
+            368.9958170248376,
+            170.25573360034926
+          ],
+          [
+            368.0330367150663,
+            282.14385181722747
+          ],
+          [
+            73.32772534025331,
+            279.607957251312
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            0.9990010555078407,
+            -0.008596252765815215,
+            5.821794734664356
+          ],
+          [
+            0.008596252765815215,
+            0.9990010555078407,
+            -2.7120780955061963
+          ]
+        ],
+        "scale": 0.9990380395497428,
+        "rotation_deg": 0.4930093364331145
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7825290106441144,
+        "rim_edge_support": 0.9811320754716981,
+        "rim_min_sector_score": 0.5825398724151476,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.14816799365374,
+            283.4392987199724
+          ],
+          [
+            222.93080173810716,
+            280.2282886590898
+          ],
+          [
+            224.29139922153198,
+            302.1700826186039
+          ],
+          [
+            172.50876547707855,
+            305.38109267948647
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.14816799365374,
+          280.2282886590898,
+          224.29139922153198,
+          305.38109267948647
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8776717583805661,
+            0.05442389933699295,
+            25.74193644228696
+          ],
+          [
+            -0.05442389933699295,
+            0.877671758380566,
+            41.357584683386015
+          ]
+        ],
+        "scale": 0.9990380395497428
+      }
+    }
+  },
+  {
+    "file": "019.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      197.07549289488662,
+      296.79073087660436
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 13,
+        "inliers": 10,
+        "inlier_fraction": 0.7692307692307693,
+        "appearance_ncc": 0.8665240238171574,
+        "geometric_residual_p95_px": 0.6183437329069356,
+        "polygon_px": [
+          [
+            74.30789081781347,
+            167.33444771368272
+          ],
+          [
+            369.139237293441,
+            170.3857070192981
+          ],
+          [
+            367.9807930824955,
+            282.3216758507228
+          ],
+          [
+            73.14944660686797,
+            279.2704165451074
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            0.9994282931377204,
+            -0.01034325188344197,
+            6.1062631183581795
+          ],
+          [
+            0.01034325188344197,
+            0.9994282931377204,
+            -3.2923897515706897
+          ]
+        ],
+        "scale": 0.9994818137333473,
+        "rotation_deg": 0.5929425122786487
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7801276164862117,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.6102370660946509,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.39699532316402,
+            283.9374055405092
+          ],
+          [
+            222.94663493228722,
+            279.7232027360278
+          ],
+          [
+            224.7323140867285,
+            301.5662703670122
+          ],
+          [
+            173.1826744776053,
+            305.7804731714936
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.39699532316402,
+          279.7232027360278,
+          224.7323140867285,
+          305.7804731714936
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8737227052393763,
+            0.0714271661776512,
+            21.729292587105736
+          ],
+          [
+            -0.0714271661776512,
+            0.8737227052393765,
+            45.497655141579294
+          ]
+        ],
+        "scale": 0.9994818137333473
+      }
+    }
+  },
+  {
+    "file": "020.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      197.7610182177283,
+      296.5371170907829
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "weak_geometric_consensus",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.8684877753257751,
+        "peak_separation": 0.39976969361305237,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7922484367406951,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.6235454424811487,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.48762554962084,
+            283.90222529546634
+          ],
+          [
+            223.74898730024157,
+            278.7956348012922
+          ],
+          [
+            225.91279683167127,
+            300.94027961087727
+          ],
+          [
+            173.65143508105055,
+            306.04687010505137
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.48762554962084,
+          278.7956348012922,
+          225.91279683167127,
+          306.04687010505137
+        ],
+        "reference_to_image_affine": [
+          [
+            0.885785792383402,
+            0.08655238125718825,
+            15.723899618578695
+          ],
+          [
+            -0.08655238125718825,
+            0.885785792383402,
+            44.2630268922606
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "021.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      198.18096796649908,
+      296.40951601675044
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "weak_geometric_consensus",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.868945300579071,
+        "peak_separation": 0.4007423520088196,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.7990623136998004,
+        "rim_edge_support": 0.9811320754716981,
+        "rim_min_sector_score": 0.6220445416818454,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.60847235687086,
+            284.1197570513611
+          ],
+          [
+            224.0077183861265,
+            278.20220692495485
+          ],
+          [
+            226.51515488036645,
+            300.40527727633435
+          ],
+          [
+            174.11590885111082,
+            306.32282740274064
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.60847235687086,
+          278.20220692495485,
+          226.51515488036645,
+          306.32282740274064
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8881228140551807,
+            0.10029745976959775,
+            11.581519842368758
+          ],
+          [
+            -0.10029745976959775,
+            0.8881228140551807,
+            45.848779091535086
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "022.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      198.4088440029905,
+      296.2955779985047
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "method": "observed_fixed_station_dense_registration",
+        "sparse_rejection_reason": "weak_geometric_consensus",
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "appearance_ncc": 0.8689848184585571,
+        "peak_separation": 0.40117666125297546,
+        "polygon_px": [
+          [
+            74.0,
+            170.0
+          ],
+          [
+            369.0,
+            170.0
+          ],
+          [
+            369.0,
+            282.0
+          ],
+          [
+            74.0,
+            282.0
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 1.0,
+        "rotation_deg": 0.0
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.8025077522435192,
+        "rim_edge_support": 0.9716981132075472,
+        "rim_min_sector_score": 0.6401286797906706,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            171.4846861571515,
+            284.0955126800824
+          ],
+          [
+            224.34151213637202,
+            277.71114882794564
+          ],
+          [
+            227.04675105676895,
+            300.1081089886323
+          ],
+          [
+            174.18992507754842,
+            306.49247284076904
+          ]
+        ],
+        "bbox_xyxy_px": [
+          171.4846861571515,
+          277.71114882794564,
+          227.04675105676895,
+          306.49247284076904
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8958784064274666,
+            0.10820955681587734,
+            8.054958313361396
+          ],
+          [
+            -0.10820955681587734,
+            0.8958784064274666,
+            44.785181257004226
+          ]
+        ],
+        "scale": 1.0
+      }
+    }
+  },
+  {
+    "file": "023.jpg",
+    "valid": true,
+    "stable": true,
+    "point": [
+      197.03848852913706,
+      296.90317236880736
+    ],
+    "objects": {
+      "dispenser": {
+        "detected": true,
+        "reason": null,
+        "registration_support": "station_mount_and_frame_not_variable_cup_stack",
+        "unique_matches": 17,
+        "inliers": 12,
+        "inlier_fraction": 0.7058823529411765,
+        "appearance_ncc": 0.8598346215714971,
+        "geometric_residual_p95_px": 0.9420241358554222,
+        "polygon_px": [
+          [
+            72.87183698609756,
+            166.7227026090283
+          ],
+          [
+            369.48403398628,
+            170.2177215139201
+          ],
+          [
+            368.15711155459223,
+            282.8298098665318
+          ],
+          [
+            71.54491455440983,
+            279.33479096163995
+          ]
+        ],
+        "reference_to_image_affine": [
+          [
+            1.0054650745768896,
+            -0.011847521711497631,
+            4.503360456669882
+          ],
+          [
+            0.011847521711497631,
+            1.0054650745768896,
+            -5.035686588847756
+          ]
+        ],
+        "scale": 1.005534872575096,
+        "rotation_deg": 0.6750921495007218
+      },
+      "exposed_cup": {
+        "detected": true,
+        "reason": null,
+        "rim_shape_score": 0.8013201248434823,
+        "rim_edge_support": 0.9811320754716981,
+        "rim_min_sector_score": 0.6529169894802975,
+        "method": "fixed_station_observed_curved_rim",
+        "semantic_identity_confirmed": true,
+        "patch_rejection_reason": "confirmed_cup_patch_missing_or_changed",
+        "polygon_px": [
+          [
+            172.30433282020917,
+            283.78564487002825
+          ],
+          [
+            222.64702183458414,
+            280.8609451980138
+          ],
+          [
+            223.88630135662416,
+            302.1925930854608
+          ],
+          [
+            173.5436123422492,
+            305.11729275747524
+          ]
+        ],
+        "bbox_xyxy_px": [
+          172.30433282020917,
+          280.8609451980138,
+          223.88630135662416,
+          305.11729275747524
+        ],
+        "reference_to_image_affine": [
+          [
+            0.8532659154978813,
+            0.04957118088160076,
+            31.89319077526651
+          ],
+          [
+            -0.04957118088160076,
+            0.8532659154978813,
+            47.941393723608954
+          ]
+        ],
+        "scale": 1.005534872575096
+      }
+    }
+  }
+]

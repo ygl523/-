@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini 335L · 数据集采集</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,"Noto Sans CJK SC",system-ui,sans-serif;background:#10151c;color:#e7eef7}*{box-sizing:border-box}body{margin:0}main{max-width:1440px;margin:auto;padding:30px 36px}header{display:flex;justify-content:space-between;align-items:center;gap:24px}h1{font-size:29px;margin:4px 0 8px;font-weight:650;letter-spacing:-.8px}.eyebrow{font-size:12px;letter-spacing:2px;color:#7fbba9}p{color:#9caec1;line-height:1.6;margin:8px 0}.count{font-size:38px;font-variant-numeric:tabular-nums;font-weight:600}.count span{font-size:18px;color:#91a1b4}.bar{height:4px;background:#293342;border-radius:4px;margin:22px 0 25px;overflow:hidden}#progress{height:100%;width:0;background:#82dcc0;transition:width .2s}.views{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}.panel{background:#18212c;border:1px solid #283547;border-radius:15px;overflow:hidden}.panel-head{padding:13px 18px;display:flex;justify-content:space-between;font-size:14px}.muted{font-size:12px;color:#a0afc1}.frame{aspect-ratio:4/3;background:#080d13;position:relative;display:flex;align-items:center;justify-content:center}.frame img{display:block;width:100%;height:100%;object-fit:contain}.frame-label{position:absolute;left:14px;bottom:12px;padding:6px 10px;border-radius:6px;background:#10151ccc;font-size:12px;color:#ccd6e4}.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:22px 0}button,.download{border:0;border-radius:10px;padding:14px 22px;font:inherit;font-size:15px;cursor:pointer;text-decoration:none}#capture{background:#89dfc3;color:#09231b;font-weight:650;box-shadow:0 6px 26px #5abb971c}#capture:disabled{opacity:.55;cursor:default}.download{background:#243143;color:#dce6f3}kbd{font:12px system-ui;border:1px solid #5b8f7e;border-radius:4px;padding:2px 6px;margin-left:10px}#message{flex:1;min-width:220px;font-size:14px;color:#a8b9cc}#message.good{color:#89dfc3}#message.error{color:#ff9292}.folder{padding:15px 18px;margin:16px 0 24px;background:#17202b;border:1px solid #273344;border-radius:10px;font-size:13px;overflow-wrap:anywhere}#output{display:block;color:#c7d7ea;margin-top:7px;font-family:ui-monospace,monospace}.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 15px}h2{font-size:17px;margin:0}.gallery{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}.sample{display:block;color:#c7d7ea;text-decoration:none;border:1px solid #293749;border-radius:9px;overflow:hidden;background:#18212c}.sample img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#090d13}.sample span{display:block;font-size:12px;padding:7px 9px}.empty{padding:25px 0;color:#8195ac;font-size:14px}#camera-status{color:#98d6c1}.small{font-size:12px;color:#91a2b7}@media(max-width:800px){main{padding:20px}.views{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:23px}.count{font-size:31px}.panel-head{padding:12px}.actions{gap:10px}button,.download{padding:13px 15px}}@media(max-width:450px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.client-nav{display:flex;gap:8px;flex-wrap:wrap;padding:9px 20px;background:#0d1a26;border-bottom:1px solid #2a4051;font-size:12px}.client-nav a{padding:4px 9px;border-radius:5px;color:#9db8c9;text-decoration:none}.client-nav a:hover{color:#73ded3;background:#18323d}
+/* DATASET PREFERENCES START */#ui-preferences{position:fixed;right:18px;top:12px;z-index:10000;display:flex;gap:6px;padding:5px;border:1px solid #607785;border-radius:12px;background:#142331;box-shadow:0 3px 14px #0002}#ui-preferences button{font:600 12px/1.4 system-ui,sans-serif;padding:7px 12px;min-height:34px;border:1px solid #607785;border-radius:7px;background:#203849;color:#eef7fa;cursor:pointer}body{padding-top:62px!important}html[data-theme=light]{color-scheme:light;--bg:#f1f5f8;--panel:#fff;--line:#c5d3de;--muted:#526779;--ink:#172d40;--cyan:#087d77;--amber:#916000;--red:#aa293f;--green:#167744;--accent:#986000;--mint:#087d77;color:#172d40;background:#f1f5f8}html[data-theme=light] body{background:#f1f5f8;color:#172d40}html[data-theme=light] :is(.sidebar,.panel,.console,.hand-stage,.target-card,.preset-card,.execution-dock,.home-primary-card,.teaching-camera,.topbar,.telemetry-details,.advanced-tools,.connection-strip,.client-nav){background:#fff;color:#172d40;border-color:#c5d3de}html[data-theme=light] :is(button,.button,input,select,textarea){background:#f5f8fb;color:#172d40;border-color:#a9bdcb}html[data-theme=light] :is(button.primary,.button.primary,.execute){background:#087d77!important;color:white!important}html[data-theme=light] :is(.danger,.stop){background:#fff0f1!important;color:#a12639!important;border-color:#d99da7!important}html[data-theme=light] :is(.muted,small,.footnote,.nav-label,.sidebar-footer,.channel-code,.channel-capability,.channel-feedback){color:#526779}html[data-theme=light] :is(h1,h2,h3,.brand,.preset-card b,.number-line input,.console-heading p){color:#172d40}html[data-theme=light] :is(.badge,.nav-group a.active,.preset-card.selected){background:#d8eeeb;color:#075c57}html[data-theme=light] #ui-preferences{background:#fff}html[data-theme=light] #ui-preferences button{background:#edf4f7;color:#172d40}html[data-theme=light] .welcome-screen{background:#edf4f3;color:#173c40}html[data-theme=light] .welcome-shade{background:linear-gradient(90deg,#edf4f3 0%,#edf4f3dd 35%,transparent 75%)}html[data-theme=light] .welcome-content :is(h1,strong,p),html[data-theme=light] .welcome-brand{color:#173c40}html[data-theme=light] .welcome-option-disabled{background:#fff;color:#526779}html[data-theme=light] .welcome-option-primary{background:#b4dbcb;color:#173c40}@media(max-width:600px){#ui-preferences{right:8px;top:7px}body{padding-top:60px!important}}
+/* Day palette v2: slate text, neutral surfaces, restrained teal accents. */
+html[data-theme=light]{--bg:#f3f5f7;--panel:#ffffff;--line:#cbd5df;--muted:#4c6072;--ink:#203344;--cyan:#08756f;--amber:#865400;--red:#ad263d;--green:#236d45;--accent:#08756f;--mint:#08756f}
+html[data-theme=light] body{background:var(--bg);color:var(--ink)}
+html[data-theme=light] :is(.device-card,.step-card,.step-run-toolbar,.readout,.trajectory-chart,.hand-action,.speed-panel,.target-workspace,.scope-switch,.stage-metrics,.selection,.steps,.module-card,.task-card,.stat,.metric,.folder){background:#f8fafb;color:#203344;border-color:#cbd5df;box-shadow:none}
+html[data-theme=light] .step-run-toolbar{background:#edf5f4;border-top-color:#08756f}
+html[data-theme=light] :is(.sidebar a,.nav-group a,.client-nav a,.header-right a){color:#40566a}
+html[data-theme=light] :is(.sidebar a:hover,.nav-group a:hover,.client-nav a:hover){background:#edf3f5;color:#075f5b}
+html[data-theme=light] :is(.nav-group a.active,.preset-card.selected,.scope-switch button.selected){background:#dceeea;color:#075f5b;border-color:#7caaa3}
+html[data-theme=light] :is(.nav-group a b,.nav-group a.active b,.sidebar-footer a){color:#45677a}
+html[data-theme=light] :is(.step-run-readout strong,.joint-table output,.hand-channel output,.step-number,.gesture-card>span:last-child,.channel-feedback strong,.stage-metrics strong,.safe-pose-badge,.joint-table small.enabled-text){color:#09685f}
+html[data-theme=light] :is(.step-run-readout span,.panel label,.step-run-actions label,.task-cycle-settings>label,.check-label,.workspace-foot,.stage-footnote,.console-foot,.stop-note,.execution-summary p,.execution-summary #live-action,.camera-stats,.model-caption,.channel-code,.channel-capability,.channel-feedback,.preset-card small,.speed-panel p){color:#4c6072}
+html[data-theme=light] :is(input,select,textarea,.step-run-actions select,.task-cycle-settings input[type=number],.panel input,.panel select){background:#fff;color:#203344;border-color:#aabac8;box-shadow:none}
+html[data-theme=light] input::placeholder,html[data-theme=light] textarea::placeholder{color:#647587;opacity:1}
+html[data-theme=light] :is(button,.button,.teaching-nav a){background:#fff;color:#294457;border-color:#aabac8;box-shadow:none}
+html[data-theme=light] :is(button:hover,.button:hover,.teaching-nav a:hover){background:#e7efef;border-color:#658f8a;color:#174d49}
+html[data-theme=light] :is(button:disabled,.button:disabled,input:disabled,select:disabled){opacity:1!important;background:#e5eaef!important;color:#667482!important;border-color:#cbd3dc!important;box-shadow:none;cursor:not-allowed}
+html[data-theme=light] .selected-joint{background:#dceeea;outline-color:#57958c}
+html[data-theme=light] :is(.badge.good,.badge.ready){background:#e0f0e7;color:#21653c;border-color:#a1c4af}
+html[data-theme=light] :is(.badge.bad,.notice.error,.text-danger){background:#fff0f1;color:#9e2538;border-color:#d5a3ac}
+html[data-theme=light] .badge{background:#e8eff3;color:#35576a;border-color:#b7cbd5}
+html[data-theme=light] .teaching-topbar{background:#f3f5f7;box-shadow:none;top:62px}
+html[data-theme=light] .teaching-nav{background:#f3f5f7}
+html[data-theme=light] .teaching-viewer{background:radial-gradient(ellipse at center,#e5edf0,#cbd8df);border-color:#aebfc9}
+html[data-theme=light] :is(.viewer-bottom,#model-progress){color:#3f5668}
+html[data-theme=light] .viewer-badges .badge{background:#fffffff2;color:#35576a}
+html[data-theme=light] .joint-marker{background:#fffffff2;color:#294457;border-color:#7e96a7}
+html[data-theme=light] .joint-marker.selected{background:#08756f;color:#fff}
+html[data-theme=light] .joint-marker.missing{background:#e4e9ed;color:#566574}
+html[data-theme=light] .teaching-camera .camera-overlay{background:#e7edf1;color:#40566a}
+html[data-theme=light] .teaching-camera .mount-label{background:#172a38e8;color:#ffe1a4}
+html[data-theme=light] .trajectory-chart text{fill:#4c6072}
+html[data-theme=light] #ui-preferences{border-color:#b6c5cf;box-shadow:0 2px 8px #253c5014}
+html[data-theme=light] #ui-preferences button{border-color:#b6c5cf;color:#294457;background:#f8fafb}
+/* Top workspace navigation. Modules open in independent browser tabs. */
+body.top-navigation{padding-top:0!important}
+.top-navigation .shell{display:block;min-height:100dvh}
+.top-navigation #sidebar{position:sticky;top:0;z-index:30;width:100%;height:auto;overflow:visible;padding:0 clamp(16px,2.5vw,40px);border-right:0;border-bottom:1px solid var(--line);background:var(--panel);display:block}
+.workspace-header{min-height:70px;display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--line)}
+.top-navigation #sidebar .brand{padding:10px 0;display:flex;align-items:center;gap:10px;font-size:18px;flex-shrink:0}
+.top-navigation #sidebar .brand small{display:block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.4px}
+.workspace-label{color:var(--muted);font-size:12px;border-left:1px solid var(--line);padding-left:24px}
+.workspace-tools{display:flex;align-items:center;gap:14px;margin-left:auto;flex-shrink:0}
+.workspace-tools .open-current{font-size:12px;color:var(--muted);padding:8px;border-radius:6px;white-space:nowrap}
+.top-navigation #ui-preferences{position:static;box-shadow:none;padding:3px;border-color:var(--line);background:transparent;border-radius:8px}
+.top-navigation #ui-preferences button{padding:6px 10px;min-height:30px;font-size:12px}
+.top-navigation #workstation-navigation{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:55px}
+.primary-modules,.secondary-modules{display:flex;align-items:center;gap:8px}
+.primary-modules{min-width:0;overflow-x:auto;scrollbar-width:thin}.primary-modules>.module-link{flex:0 0 auto}.secondary-modules{flex-shrink:0}
+.top-navigation .module-link{display:flex;align-items:center;gap:0;border-radius:7px;border:1px solid transparent;min-width:0}
+.top-navigation #sidebar nav .module-link a{display:block;padding:9px 12px;margin:0;font-size:13px;line-height:1.5;color:var(--ink);white-space:nowrap;border:0;box-shadow:none;border-radius:6px}
+.top-navigation #sidebar nav .module-link .module-popout{padding:9px 8px;color:var(--muted);font-size:14px;border-left:1px solid var(--line);border-radius:0 6px 6px 0}
+.top-navigation #sidebar nav .module-link.current{background:#193b3c;border-color:#326360}
+.top-navigation #sidebar nav .module-link.current>a:first-child{color:#9de7dc;font-weight:700}
+.top-navigation #sidebar nav a:hover{background:#24414b;color:#fff}
+.module-menu{position:relative}.module-menu summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:500;border-radius:7px}.module-menu summary::-webkit-details-marker{display:none}.module-menu[open] summary{background:#24414b;color:#fff}.module-menu-panel{position:absolute;right:0;top:calc(100% + 8px);min-width:235px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0003;display:grid;gap:4px}.module-menu-panel .module-link>a:first-child{flex:1}
+.top-navigation .main{max-width:1920px;width:100%;padding:28px clamp(20px,3vw,56px) 64px;margin:0 auto}
+.top-navigation .page-heading{margin-bottom:22px}.top-navigation h1{font-size:30px;letter-spacing:-.5px}
+.top-navigation .teaching-topbar{top:var(--workspace-header-height,126px);z-index:20;background:var(--bg);box-shadow:none;padding:4px 0 10px}
+.top-navigation section[id],.top-navigation body[data-page=teaching] section[id]{scroll-margin-top:calc(var(--workspace-header-height,126px) + 90px)}
+html[data-theme=light] .top-navigation #sidebar{background:#fff}
+html[data-theme=light] .top-navigation #sidebar nav .module-link a{color:#344d60}
+html[data-theme=light] .top-navigation #sidebar nav .module-link.current{background:#e4f1ed;border-color:#accfc5}
+html[data-theme=light] .top-navigation #sidebar nav .module-link.current>a:first-child{color:#086c60}
+html[data-theme=light] .top-navigation #sidebar nav a:hover,html[data-theme=light] .module-menu[open] summary{background:#edf3f4;color:#174e47}
+html[data-theme=light] .module-menu-panel{background:#fff;box-shadow:0 10px 30px #233c501a}
+html[data-theme=light] .top-navigation .teaching-topbar{top:var(--workspace-header-height,126px);background:var(--bg)}
+@media(max-width:1100px){.workspace-label{display:none}.top-navigation #workstation-navigation{align-items:stretch;flex-direction:column;gap:2px;padding:6px 0}.secondary-modules{justify-content:flex-end;border-top:1px solid var(--line)}.primary-modules{overflow:auto}.module-menu summary{padding:7px 12px}.top-navigation .main{padding:22px 24px 48px}}
+@media(max-width:650px){.workspace-header{flex-wrap:wrap;gap:0;padding:8px 0}.workspace-tools{width:100%;justify-content:space-between}.top-navigation #sidebar .brand{font-size:16px;padding:4px 0}.top-navigation #sidebar .brand small{font-size:10px}.top-navigation #sidebar{padding:0 12px}.primary-modules{gap:4px}.top-navigation #sidebar nav .module-link a{font-size:12px;padding:8px}.secondary-modules{justify-content:space-between;gap:0}.module-menu summary{font-size:12px;padding:7px}.module-menu-panel{min-width:210px;max-width:90vw}.secondary-modules .module-menu:first-child .module-menu-panel{right:auto;left:0}.top-navigation .main{padding:20px 14px 40px}.top-navigation h1{font-size:25px}}
+/* Unified navigation and device controls, shared by all local workspaces. */
+html[data-theme=dark]{--ink:#e7edf3;--cyan:#73ded3;--bg:#0b141e;--panel:#142230;--line:#314553;--muted:#a2b4c3}
+.top-navigation #sidebar{box-sizing:border-box;font-family:Inter,'Noto Sans CJK SC',system-ui,sans-serif;color:var(--ink);box-shadow:0 2px 12px #0000000a}
+.top-navigation #sidebar *{box-sizing:border-box}
+.top-navigation #sidebar .brand{font-weight:700;letter-spacing:0;text-decoration:none;color:var(--ink);line-height:1.35;white-space:nowrap}
+.top-navigation #sidebar .brand i{display:grid;place-items:center;font-size:20px;font-style:normal;width:36px;height:38px;border-radius:9px;background:#0a7f75;color:#fff;flex:none}
+.top-navigation #sidebar .brand small{margin-top:4px;letter-spacing:0;font-size:10px}
+.workspace-header{min-height:64px;gap:20px}
+.workspace-device-controls{display:flex;align-items:center;gap:6px;margin-left:12px;padding-left:20px;border-left:1px solid var(--line);flex-shrink:0}
+.workspace-device-controls>[data-workstation-state]{font-size:11px;color:var(--muted);margin-right:8px;min-width:58px}
+.workspace-device-controls button,.workspace-tools button{font:600 12px/1.5 system-ui,sans-serif;border:1px solid var(--line);border-radius:7px;padding:7px 13px;background:#213644;color:var(--ink);cursor:pointer;white-space:nowrap}
+.workspace-device-controls .workspace-run{color:#a1edcf;background:#193d36;border-color:#386858}
+.workspace-tools{gap:12px}.workspace-preferences-slot{display:flex}
+.workspace-tools .workspace-emergency,.control-console .workspace-emergency{background:#b62b3d!important;color:#fff!important;border:1px solid #d95966!important;border-radius:8px;font-weight:750;padding:9px 16px;letter-spacing:.2px}
+.workspace-tools .workspace-emergency:hover,.control-console .workspace-emergency:hover{background:#982337!important}
+.workspace-device-controls button:disabled{opacity:.48;cursor:not-allowed}
+.top-navigation #sidebar nav{font-family:inherit;margin:0}.top-navigation #sidebar nav a{text-decoration:none}
+.top-navigation #workstation-navigation{min-height:49px;gap:12px}
+.top-navigation #sidebar nav .module-link a{padding:8px 12px;font-size:13px}
+.top-navigation #sidebar nav .module-link .module-popout{padding:8px 8px}
+.top-navigation .module-menu summary{font-size:12px;padding:9px 10px;gap:8px}
+.top-navigation .module-menu-panel{z-index:100;line-height:1.5}
+#workspace-control-feedback{position:fixed;right:20px;bottom:20px;z-index:20000;display:flex;align-items:flex-start;gap:16px;max-width:min(560px,calc(100vw - 32px));padding:16px 18px;border:1px solid #7ba9a4;border-radius:12px;background:#e8f4f0;color:#164a40;box-shadow:0 8px 30px #0003;font:13px/1.7 system-ui,sans-serif;overflow-wrap:anywhere}
+#workspace-control-feedback[hidden]{display:none}#workspace-control-feedback .control-feedback-copy{max-height:40vh;overflow:auto}
+#workspace-control-feedback.control-failure{background:#fff0f1;color:#97263a;border-color:#dba1aa}
+#workspace-control-feedback>button{background:transparent;color:inherit;border:0;font-size:23px;line-height:1;padding:2px 5px;cursor:pointer}
+.control-console-mode{padding-top:0!important}.control-console-mode #platform,.control-console-mode #welcome,.control-console-mode #ui-preferences{display:none!important}
+.control-console{padding:30px;max-width:700px;margin:auto;font-family:system-ui,sans-serif;color:var(--ink)}.control-console h1{font-size:26px;margin:10px 0}.control-console p{margin:14px 0}.control-console-actions{display:flex;gap:12px;flex-wrap:wrap}.control-console .footnote{font-size:12px}.control-console a{color:var(--cyan)}
+html[data-theme=light] .workspace-device-controls button{background:#fff;color:#344d60;border-color:#b5c6cf}
+html[data-theme=light] .workspace-device-controls .workspace-run{background:#e2f0e9;color:#176846;border-color:#9fc2af}
+html[data-theme=light] .workspace-tools .workspace-emergency{background:#b62b3d!important;color:#fff!important;border-color:#af2c3c!important}
+@media(max-width:1100px){.workspace-header{flex-wrap:wrap;gap:8px 16px;padding:10px 0}.workspace-device-controls{margin-left:0;padding-left:14px}.workspace-tools{gap:8px}.workspace-device-controls>[data-workstation-state]{display:none}.top-navigation #workstation-navigation{padding:5px 0}}
+@media(max-width:760px){.workspace-device-controls{order:3;width:auto;margin:0;border:0;padding:4px 0}.workspace-tools{width:auto;flex:1;justify-content:flex-end}.workspace-tools .workspace-emergency{padding:8px 10px;font-size:12px}.top-navigation #ui-preferences button{font-size:11px;padding:5px 8px}.top-navigation #sidebar .brand small{display:none}.top-navigation #sidebar .brand{font-size:15px}.workspace-header{gap:8px;min-height:0}.workspace-device-controls>[data-workstation-state]{display:block}}
+/* Hand studio: model and targets first; compact presets below the workspace. */
+.hand-studio{background:var(--bg);color:var(--ink)}
+.hand-studio>.app-header{display:none}
+.hand-studio>main{box-sizing:border-box;width:100%;max-width:1840px;padding:24px clamp(18px,2.8vw,46px) 44px;margin:0 auto}
+.hand-studio .console{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.hand-studio .console-heading{gap:18px;align-items:center;margin:0 0 16px}
+.hand-studio .console-heading h1{font-size:28px;line-height:1.3;margin:6px 0 4px;letter-spacing:0}
+.hand-studio .console-heading p{font-size:12px;margin:5px 0}
+.hand-studio .eyebrow{color:var(--muted);font-size:10px;letter-spacing:1.6px}
+.hand-studio .hand-selector{border:0;padding:0;background:transparent;gap:6px}
+.hand-studio .hand-selector button{font-size:12px;padding:9px 13px;border-radius:7px}
+.hand-studio .connection-strip{margin:0 0 18px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);gap:12px;flex-wrap:wrap}
+.hand-studio .studio-grid{grid-template-columns:minmax(340px,.9fr) minmax(480px,1.25fr);gap:20px;align-items:stretch}
+.hand-studio .hand-stage{border-radius:12px;background:var(--panel)}
+.hand-studio #hand-model-view{height:clamp(310px,42vh,530px);min-height:310px;flex:1}
+.hand-studio .stage-top{padding:15px 18px 0}
+.hand-studio .model-controls{padding:10px 16px}.hand-studio .model-view-actions{padding:8px 14px}
+.hand-studio .stage-metrics{padding:12px 14px 0}.hand-studio .stage-metrics strong{font-size:22px}
+.hand-studio .target-workspace{background:var(--panel);padding:20px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.hand-studio .target-workspace h2{font-size:18px;margin:2px 0}.hand-studio #scope-note{font-size:11px;margin:8px 0 12px}
+.hand-studio .target-channels{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hand-studio .target-card{padding:12px;background:#1b2e3e;border-radius:8px}
+.hand-studio .number-line{margin:8px 0 3px}.hand-studio .number-line input{font-size:27px}
+.hand-studio .channel-code{font-size:9px}.hand-studio .channel-capability{font-size:10px;margin-top:6px}
+.hand-studio .target-rail{margin:0;height:26px}
+.hand-studio .speed-panel{margin:16px 0 0;padding:12px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.hand-studio .speed-title{margin:0 0 8px}.hand-studio .motion-mode-switch,.hand-studio #mode-note{display:none}
+.hand-studio .speed-adjust{gap:8px;flex-wrap:wrap}.hand-studio .speed-presets button{padding:5px 8px;font-size:10px}.hand-studio #speed-note{font-size:10px;margin:6px 0}
+.hand-studio .execution-dock{position:static;display:flex;flex-direction:column;align-items:stretch;margin:10px 0 0;padding:14px;background:#0e1d29;border:1px solid var(--line);border-radius:9px;box-shadow:none;backdrop-filter:none;gap:12px}
+.hand-studio .execution-controls{width:100%;flex-shrink:1;display:block}.hand-studio .execution-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.hand-studio .execution-buttons button{min-width:0!important;padding:10px 6px;font-size:12px}.hand-studio .execution-summary p{font-size:11px}.hand-studio #execute-hint{font-size:11px;margin:8px 0 0}
+.hand-studio .preset-section{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px 20px;margin:20px 0 0}
+.hand-studio .preset-section h2{font-size:18px;margin:0}.hand-studio .preset-grid{margin:12px 0 0;gap:8px}.hand-studio .preset-card{min-height:76px;padding:9px 8px;gap:6px;border-radius:8px}.hand-studio .preset-icon{height:23px;transform:none}.hand-studio .preset-icon i{max-height:23px}.hand-studio .preset-card small{font-size:10px}
+.hand-studio .preset-save{margin:12px 0 0;gap:8px;font-size:12px}.hand-studio .preset-save button{padding:8px 12px}.hand-studio #preset-note{font-size:11px;margin:10px 0 0}
+.hand-studio .console-foot{font-size:10px;margin:12px 0}.hand-studio .stop-note{max-width:100%;line-height:1.6}
+.hand-studio .camera-panel{margin-top:20px}.hand-studio .camera-panel h2{font-size:19px}
+html[data-theme=light] .hand-studio :is(.target-workspace,.hand-stage,.preset-section,.connection-strip){background:#fff;color:#203344}
+html[data-theme=light] .hand-studio .target-card{background:#f3f6f8;border-color:#cbd5df}
+html[data-theme=light] .hand-studio .execution-dock{background:#edf5f3}
+html[data-theme=light] .hand-studio .hand-selector button.selected{background:#dceeea;color:#075f5b;border-color:#7caaa3}
+html[data-theme=light] .hand-studio .stage-tag{color:#09685f}
+@media(max-width:1050px){.hand-studio .studio-grid{grid-template-columns:1fr}.hand-studio #hand-model-view{height:360px;flex:auto}.hand-studio .console-heading{flex-wrap:wrap}.hand-studio .preset-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hand-studio .target-workspace{padding:16px}}
+@media(max-width:560px){.hand-studio>main{padding:18px 12px}.hand-studio .console-heading h1{font-size:24px}.hand-studio .hand-selector{flex-wrap:wrap}.hand-studio .target-channels{grid-template-columns:repeat(2,minmax(0,1fr))}.hand-studio .execution-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.hand-studio .connection-strip #live-health{margin-left:0}.hand-studio .preset-section{padding:14px}.hand-studio .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hand-studio .target-workspace>.heading{align-items:stretch}.hand-studio .studio-grid{gap:14px}}
+/* Reset legacy standalone header/details rules inside the unified navigation. */
+.top-navigation #sidebar{max-width:none;margin:0}
+.top-navigation #sidebar .module-menu{padding:0;margin:0;border:0;background:transparent;border-radius:0}
+.top-navigation #sidebar .module-menu summary{margin:0;border:0}
+.hand-studio .target-card .channel-capability{margin-bottom:0}
+.hand-studio .target-card .channel-feedback{line-height:1.4}
+.hand-studio .hand-selector button.selected{background:#214d49;color:#c2f3e9;border-color:#488078}
+.hand-studio .number-line input{color:#92ddd0}
+html[data-theme=light] .hand-studio .number-line input{color:#086b60}
+.hand-studio .hand-stage{position:static;display:flex;flex-direction:column;padding:14px}
+.hand-studio .model-controls{margin:8px 0}.hand-studio .model-view-actions{margin:6px 0}
+html[data-theme=light] .hand-studio .console{background:transparent}
+html[data-theme=light] .hand-studio #hand-model-view{background:radial-gradient(ellipse at center,#eef3f5,#d4e0e6)}
+html[data-theme=light] .hand-studio :is(.stage-top,.sketch-legend,.stage-footnote,#hand-model-status,.model-view-actions label){color:#4c6072}
+html[data-theme=light] .hand-studio #execute-hint{color:#805300}
+html[data-theme=light] .hand-studio #execute-hint.ready{color:#21653c}
+/* Welcome daylight palette: warm porcelain, deep evergreen, clear hierarchy. */
+html[data-theme=light] body.welcome-mode{background:#f6f8f4}
+html[data-theme=light] .welcome-screen{color:#193c36;background:radial-gradient(ellipse at 78% 45%,#dce8e2 0%,#edf2ed 42%,#f6f8f4 78%)}
+html[data-theme=light] .welcome-screen::after{opacity:.09}
+html[data-theme=light] .welcome-shade{background:linear-gradient(90deg,#f6f8f4fa 0%,#f6f8f4e8 32%,#f6f8f438 65%,transparent 100%)}
+html[data-theme=light] .welcome-brand{color:#193c36;letter-spacing:1.5px}
+html[data-theme=light] .welcome-brand small{color:#536e63}
+html[data-theme=light] .welcome-mark{color:#155c4d;background:#e7f0e9;border-color:#91afa0}
+html[data-theme=light] .welcome-edition{color:#526c61;letter-spacing:1.5px}
+html[data-theme=light] .welcome-kicker{color:#42675a;letter-spacing:4px}
+html[data-theme=light] .welcome-kicker>span{background:#6d9281}
+html[data-theme=light] .welcome-content h1{color:#193c36;letter-spacing:2px}
+html[data-theme=light] .welcome-content h1>span{color:#48665b;font-weight:400}
+html[data-theme=light] .welcome-content h1 strong{color:#123d32;font-weight:600;letter-spacing:2px;text-shadow:none}
+html[data-theme=light] .welcome-content .welcome-description{color:#435c52;letter-spacing:1px;line-height:2}
+html[data-theme=light] .welcome-screen .welcome-option{border-radius:10px;backdrop-filter:none;box-shadow:0 5px 16px #243c2e08}
+html[data-theme=light] .welcome-screen .welcome-option-primary{background:#1b6050;color:#fff;border-color:#1b6050}
+html[data-theme=light] .welcome-screen .welcome-option-primary:hover{background:#144e40;border-color:#144e40;box-shadow:0 10px 24px #1b605022}
+html[data-theme=light] .welcome-screen .welcome-option-primary .welcome-option-title{color:#fff}
+html[data-theme=light] .welcome-screen .welcome-option-primary :is(.welcome-option-number,.welcome-option-note){color:#deeee6}
+html[data-theme=light] .welcome-screen .welcome-option-disabled:disabled{background:#ffffffde!important;border-color:#b7c8bd!important;color:#52675b!important;opacity:1!important;box-shadow:none}
+html[data-theme=light] .welcome-screen .welcome-option-disabled .welcome-option-title{color:#52675b}
+html[data-theme=light] .welcome-screen .welcome-option-disabled :is(.welcome-option-number,.welcome-option-note){color:#566f61}
+html[data-theme=light] .welcome-screen .welcome-option-disabled em{background:#edf3ed;color:#486153;border-color:#a9bdad}
+html[data-theme=light] .welcome-option:focus-visible{outline-color:#1b6050}
+html[data-theme=light] .welcome-model-caption{right:5vw;bottom:11%;color:#254d40;padding:12px 18px;background:#f9fcf8ed;border:1px solid #b9ccbe;border-radius:12px;box-shadow:0 6px 22px #254d400a}
+html[data-theme=light] .welcome-model-caption b{color:#1b6050}
+html[data-theme=light] .welcome-model-caption>span:last-child{color:#254d40}
+html[data-theme=light] .welcome-model-caption small{color:#4b6658}
+html[data-theme=light] .welcome-model-line{background:#718f7c;width:26px}
+html[data-theme=light] .welcome-footer{color:#4f675a;border-top-color:#becfc1}
+@media(max-width:600px){html[data-theme=light] .welcome-shade{background:linear-gradient(180deg,#f6f8f430,#f6f8f4ba 34%,#f6f8f4f8 65%)}html[data-theme=light] .welcome-kicker{letter-spacing:2px}}
+
+.workspace-tools .workspace-settings{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;color:inherit;border:1px solid currentColor;border-radius:7px;padding:5px 10px;font-size:13px}
+
+/* Configured return actions beside lifecycle controls on teaching page. */
+.workspace-device-controls .workspace-return{border-color:#4e8d91;color:var(--ink,#def1f2);white-space:nowrap}.workspace-device-controls{flex-wrap:wrap}.workspace-return:disabled{opacity:.55}
+.workspace-device-controls{min-width:0;max-width:100%;flex-shrink:1}
+@media(max-width:760px){body[data-page="teaching"] .workspace-device-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;flex:1 1 100%}body[data-page="teaching"] .workspace-device-controls>[data-workstation-state]{grid-column:1/-1}body[data-page="teaching"] .workspace-device-controls button{font-size:11px;padding:6px 4px}}
+/* DATASET PREFERENCES END */</style>
+</head>
+<body>
+<nav class="client-nav" aria-label="工作站导航"><a href="http://127.0.0.1:8765/index.html">学术竞赛工作站 · 首页</a><a href="http://127.0.0.1:8765/teaching.html">机器人示教</a><a href="http://127.0.0.1:8765/tasks.html">全部任务</a><a href="http://127.0.0.1:8765/launch.html?module=scene">空间与感知</a><a href="http://127.0.0.1:8765/launch.html?module=arms">双臂工作台</a><a href="http://127.0.0.1:8765/launch.html?module=hands">灵巧手工作台</a><a href="http://127.0.0.1:8765/launch.html?module=waypoints">路线配置</a><a href="http://127.0.0.1:8765/launch.html?module=handeye">手眼标定</a><a href="http://127.0.0.1:8765/launch.html?module=dataset">数据采集</a></nav><main>
+<header><div><div class="eyebrow">RGB-D DATASET</div><h1>Gemini 335L · 按键采集</h1><p>调整场景，按空格或 S 保存当前一帧。可分多次采集，刷新页面继续。</p></div><div class="count"><b id="count">0</b><span> / <span id="target">50</span></span></div></header>
+<div class="bar"><div id="progress"></div></div>
+<div class="views"><section class="panel"><div class="panel-head"><strong>实时彩色</strong><span id="camera-status">正在连接…</span></div><div class="frame"><img id="color" alt="Gemini 335L 实时彩色画面"><div class="frame-label" id="identity">640 × 480</div></div></section><section class="panel"><div class="panel-head"><strong>实时深度</strong><span class="muted">保存 16 位原始 PNG</span></div><div class="frame"><img id="depth" alt="Gemini 335L 实时深度预览"><div class="frame-label">伪彩预览 · 深度未与彩色对齐</div></div></section></div>
+<div class="actions"><button id="capture" type="button" disabled>采集一张 <kbd>Space / S</kbd></button><a class="download" href="/dataset.zip">下载已采集数据</a><a class="download" href="http://127.0.0.1:8765/launch.html?module=dataset&amp;action=new-batch">新建采集批次 · 保留旧数据</a><a id="reconnect" class="download" href="http://127.0.0.1:8765/launch.html?module=dataset" hidden>重新连接采集</a><a class="download" href="http://127.0.0.1:8765/launch.html?module=dataset&amp;action=stop">停止采集服务 · 保留数据</a><div id="message" role="status" aria-live="polite">等待按键，目标 50 张。</div></div>
+<div class="folder"><span class="small">保存目录 · 每次采集保存彩色 JPG、原始深度 PNG、帧时间与相机参数</span><code id="output">读取中…</code></div>
+<div class="section-head"><h2>已采集帧</h2><span class="small">点击缩略图查看原图 · 最新采集在前</span></div><div id="empty" class="empty">还没有采集图像。按空格开始。</div><div id="gallery" class="gallery"></div>
+</main>
+<script>/* DATASET PREFERENCES START */(()=>{
+ if(window.workstationPreferences)return;window.workstationPreferences=true;
+ const key='workstation-preferences-v1';let prefs={theme:'dark',language:'zh'};
+ try{Object.assign(prefs,JSON.parse(localStorage.getItem(key)||'{}'));}catch{}
+ // Cookies share the preference across local service ports.
+ try{const cookie=document.cookie.split('; ').find(x=>x.startsWith(key+'='));if(cookie)Object.assign(prefs,JSON.parse(decodeURIComponent(cookie.slice(key.length+1))));}catch{}
+ const dictionary={
+ '图形化编程':'Visual Programming','入门工作区':'Starter Workspace','把想法连接成程序，让每一步都看得见。':'Connect ideas into a program. See every step.',
+ '积木':'Blocks','模板':'Templates','程序画布':'Program Canvas','执行记录':'Execution Trace','积木参数':'Block Settings','O6 空间预览':'O6 3D Preview','程序结束':'End of program','当点击运行时':'When run is clicked',
+ '检查程序':'Check Program','单步':'Step','步间暂停':'Pause between steps','连续执行':'Continue','▶ 运行预览':'▶ Run Preview','▶ 运行实机':'▶ Run Hardware','■ 停止':'■ Stop','◇ 逻辑预览':'◇ Logic Preview','◉ O6 实机':'◉ O6 Hardware',
+ '＋ 新建':'+ New','更多 ···':'More ···','导出项目':'Export Project','导入项目':'Import Project','查看程序结构':'View Program Structure','执行手势':'Hand Gesture','等待':'Wait','重复':'Repeat','如果 / 否则':'If / Else','设置变量':'Set Variable','增加变量':'Change Variable','输出消息':'Print Message',
+ '手部动作':'Hand Actions','程序控制':'Control Flow','数据与反馈':'Data & Feedback','选择积木':'Select a block','未运行':'Not started','执行中':'Running','等待单步':'Waiting for step','已完成':'Completed','已中断':'Interrupted','第一阶段 · O6 手势与程序逻辑':'Stage 1 · O6 gestures and program logic',
+ '确认执行到实机':'Confirm Hardware Run','确认并执行':'Confirm & Run','使用手部':'Hand Side','手势目标快照':'Gesture Snapshot','速度 %':'Speed %','反馈超时（秒）':'Feedback Timeout (s)','变量名称':'Variable Name','比较关系':'Comparison','数值':'Value','增加数值':'Increment','等待时长（秒）':'Wait Duration (s)','重复次数':'Repeat Count','输出内容':'Message',
+
+ '运行':'Run','软件急停':'Software E-stop','设备控制':'Device Controls','设备就绪':'Devices Ready','设备待就绪':'Devices Pending','设备已停止':'Devices Stopped','正在运行设备':'Starting Devices','正在停止设备':'Stopping Devices','观察模型 → 设定目标 → 执行':'Inspect Model → Set Target → Execute',
+ '机器人工作空间':'Robot Workspace','新标签打开 ↗':'Open in New Tab ↗','新标签打开':'Open in New Tab','在新标签页打开当前工作台':'Open this workspace in a new tab',
+ '欢迎来到':'Welcome to','灵心巧手':'Linkerbot','灵心巧手-生态建设部':'Linkerbot · Ecosystem Department','让灵感，触及现实':'Bring inspiration to life','从指尖的精密，到创造的无限。':'From precise fingertips to limitless creation.','选择你的机器人工作空间，开启探索。':'Choose your robot workspace and start exploring.','黑客松竞赛机器人':'Hackathon Robot','P7教学机器人':'P7 Teaching Robot','开发中':'Coming soon','进入可视化平台 · 示教 / 感知 / 任务控制':'Enter workspace · Teaching / Perception / Tasks','面向教学与实践的机器人空间，敬请期待':'A workspace for teaching and practice. Coming soon.','灵巧，由此展开':'Dexterity unfolds here','六通道灵巧手 · 产品三维模型':'Six-channel hand · Product 3D model','O6 · 灵巧手空间视图':'O6 · 3D hand view',
+ '工作首页':'Home','工作空间':'Workspaces','机器人示教':'Robot Teaching','灵巧手工作台':'Dexterous Hand Studio','全部任务':'All Tasks','任务执行':'Task Execution','设备与观测':'Devices & Observation','配置与数据':'Configuration & Data','空间与感知':'Space & Perception','双臂工作台':'Dual-arm Studio','中间位与路线':'Waypoints & Routes','手眼标定':'Hand–Eye Calibration','相机数据采集':'Camera Dataset','01 · 杯子取放':'01 · Cup Pick & Place','02 · 封口摆放':'02 · Seal Placement','03 · 取标贴签':'03 · Label Application','学术竞赛工作站':'Academic Competition Workstation','生态建设部 · P7 / O6':'Ecosystem Department · P7 / O6','生态建设部 · 学术竞赛工作站':'Ecosystem Department · Competition Workstation','设备动作以现场反馈为准':'Verify motion using on-site feedback','返回欢迎页 ↗':'Welcome page ↗','展开导航':'Show navigation','收起导航':'Hide navigation','工作首页 / 本地客户端':'Home / Local client','实时查看现场，进入机器人示教或灵巧手工作台。':'Monitor the workspace and open robot teaching or hand control.',
+ '整个系统':'System','启动整个系统':'Start System','停止整个系统':'Stop System','系统启停 ↓':'System controls ↓','系统就绪':'System Ready','系统已停止':'System Stopped','正在启动':'Starting','启动中…':'Starting…','读取状态中':'Reading status','相机视野':'Camera Views','机器人空间视图':'Robot 3D View','等待相机状态':'Waiting for cameras','相机连接中断':'Camera connection lost','连接中断':'Disconnected','在线':'Online','离线':'Offline','已连接':'Connected','连接中':'Connecting','等待连接':'Waiting for connection','立体':'3D','正面':'Front','侧面':'Side','居中':'Center','⛶ 全屏放大':'⛶ Full screen','↙ 退出全屏':'↙ Exit full screen','进入机器人示教':'Open Robot Teaching','彩色':'Color','深度预览':'Depth preview','原始截图':'Snapshot','深度 PNG':'Depth PNG','内参':'Intrinsics','等待新画面…':'Waiting for a new frame…','加载机器人模型…':'Loading robot model…','等待关节反馈':'Waiting for joint feedback','相机与空间视图':'Cameras & 3D View','关节与手部':'Joints & Hands','手势库':'Gesture Library','保存姿态':'Save Pose','步骤编排':'Sequence Editor','检查演示':'Review & Play','任务模块':'Task Modules','停止 / 保持':'Stop / Hold','调节姿态 · 编排步骤 · 执行演示':'Adjust poses · Build sequences · Play demonstrations',
+ '让手势，直接表达。':'Express yourself with gestures.','选一个手势，或直接调整每个通道。设好目标，一次执行。':'Choose a gesture or adjust channels, then execute your target.','未接管':'Not claimed','控制权已接管':'Control claimed','反馈正常':'Feedback OK','当前目标':'Current Target','产品型号':'Product Model','模型侧别':'Model Side','右手':'Right Hand','左手':'Left Hand','正面':'Front','立体 / 居中':'3D / Center','目标叠加':'Target Overlay','已改变通道':'Changed Channels','目标位移最大值':'Maximum Target Change','↺ 以实机当前值为目标':'↺ Use Current Feedback','六通道，直接设定':'Set Six Channels','完整编排':'Full Range','实机范围':'Device Range','拇指屈伸':'Thumb Flexion','拇指侧摆':'Thumb Abduction','食指':'Index','中指':'Middle','无名指':'Ring','小指':'Little','预设手势 · O6':'Preset Gestures · O6','我的手势':'My Gestures','输入手势名称':'Enter gesture name','保存当前目标':'Save Target','保存在本浏览器，左右手分别管理':'Stored in this browser, separately for each hand','舒展':'Open','浅弯预备':'Slight Bend','半合拢':'Half Closed','松拳':'Loose Fist','食指指示':'Point','双指 V 形':'V Sign','三指预备':'Three-finger Ready','杯形预备':'Cup Ready','载入后可执行':'Load to prepare','删除':'Delete','运动速度':'Motion Speed','慢':'Slow','快':'Fast','执行前可调节':'Adjust before execution','接管右手':'Claim Right Hand','接管左手':'Claim Left Hand','▷ 预览过渡':'▷ Preview Transition','执行目标 ↗':'Execute Target ↗','■ 停止':'■ Stop','■ 双手停止':'■ Stop Both Hands','R · 右手':'R · Right Hand','L · 左手':'L · Left Hand','等待反馈':'Waiting for Feedback','三路现场画面':'Live Camera Views','设备遥测与控制范围':'Telemetry & Control Limits','动作序列与轨迹工具':'Sequences & Trajectories','工作首页 ↗':'Home ↗','灵巧手控制台':'Dexterous Hand Console','学术竞赛工作站 · 首页':'Competition Workstation · Home','保存':'Save','取消':'Cancel','刷新':'Refresh','开始':'Start','停止':'Stop','复位预览关节':'Reset Preview Joints'
+ };
+ const records=new WeakMap();const attributeRecords=new WeakMap();
+ function translated(s){const trimmed=s.trim();return dictionary[trimmed]?s.replace(trimmed,dictionary[trimmed]):s;}
+ function text(node){if(node.parentElement?.closest('script,style,pre,code,textarea,[contenteditable],#ui-preferences'))return;let r=records.get(node);if(!r||node.nodeValue!==r.output)r={source:node.nodeValue};const output=prefs.language==='en'?translated(r.source):r.source;r.output=output;records.set(node,r);if(node.nodeValue!==output)node.nodeValue=output;}
+ function translate(root){if(root.nodeType===3){text(root);return;}if(root.nodeType!==1&&root.nodeType!==9)return;const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walk.nextNode())text(n);const elements=root.querySelectorAll('[title],[aria-label],[placeholder]');for(const el of elements){let record=attributeRecords.get(el)||{};for(const attr of ['title','aria-label','placeholder']){if(!el.hasAttribute(attr))continue;const current=el.getAttribute(attr);let r=record[attr];if(!r||current!==r.output)r={source:current};r.output=prefs.language==='en'?translated(r.source):r.source;if(current!==r.output)el.setAttribute(attr,r.output);record[attr]=r;}attributeRecords.set(el,record);}}
+ const bar=document.createElement('div');bar.id='ui-preferences';bar.setAttribute('aria-label','Display preferences');
+ const theme=document.createElement('button'),language=document.createElement('button');theme.type=language.type='button';bar.append(theme,language);document.body.append(bar);
+ function apply(save=false){document.documentElement.dataset.theme=prefs.theme==='light'?'light':'dark';document.documentElement.lang=prefs.language==='en'?'en':'zh-CN';theme.textContent=prefs.language==='en'?(prefs.theme==='light'?'☀ Day':'☾ Night'):(prefs.theme==='light'?'☀ 日间':'☾ 夜间');theme.setAttribute('aria-pressed',String(prefs.theme==='light'));language.textContent=prefs.language==='en'?'中文 / EN':'中文 / English';language.setAttribute('aria-pressed',String(prefs.language==='en'));translate(document.body);if(save){try{localStorage.setItem(key,JSON.stringify(prefs));document.cookie=key+'='+encodeURIComponent(JSON.stringify(prefs))+'; Path=/; Max-Age=31536000; SameSite=Strict';}catch{}}}
+ theme.onclick=()=>{prefs.theme=prefs.theme==='light'?'dark':'light';apply(true);};language.onclick=()=>{prefs.language=prefs.language==='en'?'zh':'en';apply(true);};apply();
+ const observer=new MutationObserver(changes=>{observer.disconnect();for(const m of changes){if(m.type==='characterData')text(m.target);else for(const n of m.addedNodes)translate(n);}observer.observe(document.body,{childList:true,subtree:true,characterData:true});});observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+ window.addEventListener('storage',e=>{if(e.key===key){try{Object.assign(prefs,JSON.parse(e.newValue));apply();}catch{}}});
+})();
+
+/* Authenticated lifecycle controls. No actions are sent on page load. */
+(()=>{
+ if(window.workspaceControls)return;
+ const home='http://127.0.0.1:8765',local=location.origin===home||location.origin==='http://localhost:8765';
+ const consoleMode=local&&new URLSearchParams(location.search).get('control-panel')==='1';
+ window.workstationControlConsole=consoleMode;
+ const allowedOrigins=new Set([8765,8766,8767,8780,8781,8784,8785,8786,8790,8791].flatMap(p=>['http://127.0.0.1:'+p,'http://localhost:'+p]));
+ const operations=new Set(['start','stop','emergency']);
+ let sending=false,polling=false,lastState=null,activeJob=null,peer=null,pending=null,started=false;
+ const words={ready:'设备就绪',degraded:'设备待就绪',starting:'正在运行设备',stopping:'正在停止设备',stopped:'设备已停止'};
+ function notice(message,bad=false,finished=false){
+  let box=document.getElementById('workspace-control-feedback');
+  if(!box){box=document.createElement('section');box.id='workspace-control-feedback';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.innerHTML='<div class="control-feedback-copy"></div><button type="button" aria-label="关闭提示">×</button>';box.querySelector('button').onclick=()=>{box.hidden=true;};document.body.append(box);}
+  box.hidden=false;box.classList.toggle('control-failure',bad);box.querySelector('div').textContent=message;
+  if(peer)peer.source.postMessage({type:'workstation-control-feedback',id:peer.id,message,bad,finished},peer.origin);
+ }
+ function render(){
+  for(const el of document.querySelectorAll('[data-workstation-state]'))el.textContent=lastState?words[lastState.status]||lastState.status:local?'连接中':'设备控制';
+  for(const el of document.querySelectorAll('[data-workstation-action]')){
+   const a=el.dataset.workstationAction;
+   // Emergency stop stays accessible even if a status poll failed.
+   el.disabled=a==='emergency'?sending:sending||(local&&(!lastState||(a==='start'?!lastState.can_start:!lastState.can_stop)));
+  }
+ }
+ async function api(path,body){
+  const options={cache:'no-store',signal:AbortSignal.timeout(8000)};
+  if(body!==undefined){const session=await api('session');Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json','X-CCF-CSRF':session.csrf},body:JSON.stringify(body)});}
+  const r=await fetch('/api/system-control/'+path,options),data=await r.json();
+  if(!r.ok)throw Error(data.error||'控制服务请求失败');return data;
+ }
+ async function refresh(){
+  if(!local||polling)return;polling=true;
+  try{
+   lastState=await api('state');
+   if(activeJob&&lastState.job?.id===activeJob&&lastState.job.status!=='running'){
+    if(lastState.job.status==='failed')notice('操作未完成：'+(lastState.job.error||'请检查设备状态'),true,true);
+    else if(lastState.status==='stopped')notice('硬件服务已停止。请以现场设备状态为准。',false,true);
+    else notice('运行请求已完成，请查看设备就绪状态；任务需单独启动。',false,true);
+    activeJob=null;
+   }
+  }catch(e){lastState=null;if(activeJob)notice('控制连接中断，停止状态尚未确认。紧急情况请使用现场物理急停。',true);}
+  finally{polling=false;render();}
+ }
+ async function execute(action){
+  if(!operations.has(action)||sending)return;
+  sending=true;render();notice(action==='start'?'正在提交运行请求…':'正在提交停机请求，请等待反馈…');
+  try{
+   const result=await api(action==='emergency'?'stop':action,{});activeJob=result.job?.id||null;
+   notice(action==='start'?'运行请求已接受，正在启动设备服务；任务不会自动执行。':'停机请求已接受，正在结束任务并关闭设备服务；当前尚未确认停止。');
+  }catch(e){notice((action==='start'?'运行未确认：':'停机未确认：')+e.message+(action==='start'?'':'。紧急情况请使用现场物理急停。'),true,true);}
+  finally{sending=false;render();await refresh();}
+ }
+ function openConsole(action){
+  if(pending&&!pending.window.closed){pending.window.focus();notice('控制窗口正在处理请求，请查看该窗口。');return;}
+  const id=crypto.randomUUID();const popup=window.open(home+'/index.html?control-panel=1','workstation-control-'+id,'popup,width=620,height=540');
+  if(!popup){notice('控制窗口被浏览器拦截，未发送任何操作。请允许弹出窗口，或到工作首页操作。',true);return;}
+  pending={window:popup,id,action};notice('正在连接设备控制窗口…');
+  setTimeout(()=>{if(pending?.id===id&&!pending.connected){notice('控制窗口未确认连接，未发送操作。请到工作首页操作。',true);pending=null;}},12000);
+ }
+ function dispatch(action){
+  if(!operations.has(action))return;
+  if(action==='stop'&&!window.confirm('停止全部任务、相机和设备控制服务，并下使能机械臂？'))return;
+  if(local)void execute(action);else openConsole(action);
+ }
+ window.addEventListener('message',event=>{
+  const m=event.data;if(!m||typeof m!=='object')return;
+  if(consoleMode&&event.source===window.opener&&allowedOrigins.has(event.origin)&&m.type==='workstation-control-command'&&!peer&&operations.has(m.action)&&typeof m.id==='string'){
+   peer={source:event.source,origin:event.origin,id:m.id};void execute(m.action);return;
+  }
+  if(!pending||event.source!==pending.window||event.origin!==home)return;
+  if(m.type==='workstation-control-ready'){
+   const request=pending;
+   event.source.postMessage({type:'workstation-control-command',id:request.id,action:request.action},home);
+   request.sent=true;
+  }else if(m.type==='workstation-control-feedback'&&m.id===pending.id){notice(m.message,!!m.bad);if(pending.sent)pending.connected=true;if(m.finished)pending=null;}
+ });
+ function connect(){
+  document.querySelectorAll('[data-workstation-action]').forEach(button=>{
+   if(button.dataset.bound)return;button.dataset.bound='1';button.addEventListener('click',()=>dispatch(button.dataset.workstationAction));
+  });render();if(local&&!started){started=true;void refresh();setInterval(refresh,2000);}
+ }
+ window.workspaceControls={connect,dispatch};
+ if(consoleMode){
+  document.body.classList.add('control-console-mode');document.title='设备控制 · 灵心巧手';
+  const panel=document.createElement('main');panel.className='control-console';
+  panel.innerHTML='<p class="eyebrow">DEVICE CONTROL</p><h1>设备控制</h1><p data-workstation-state>连接中</p><p>运行启动设备服务；停止关闭设备服务。任务需单独启动。</p><div class="control-console-actions"><button data-workstation-action="start" type="button">运行</button><button data-workstation-action="stop" type="button">停止</button><button data-workstation-action="emergency" class="workspace-emergency" type="button">软件急停</button></div><p class="footnote">软件急停立即提交完整停机请求，不等同于硬件断电急停。服务或通信故障时，请使用现场物理急停。</p><a href="/index.html">返回工作首页</a>';
+  document.body.append(panel);connect();
+  if(window.opener)window.opener.postMessage({type:'workstation-control-ready'},'*');
+ }
+})();
+
+(()=>{
+ window.mountWorkstationShell=()=>{
+  if(window.workstationControlConsole||document.getElementById('workspace-header-v3'))return;
+  if(document.getElementById('welcome')&&location.pathname!=='/index.html')return;
+  if(new URLSearchParams(location.search).get('embed')==='1')return;
+  const home='http://127.0.0.1:8765',launch=key=>home+'/launch.html?module='+key;
+  const groups=[['工作空间',[
+   ['工作首页',home+'/index.html','home'],['机器人示教',home+'/teaching.html','teaching'],['灵巧手工作台',launch('hands'),'hands'],['图形化编程','http://127.0.0.1:8791/','programming'],['全部任务',home+'/tasks.html','tasks']]],
+   ['任务执行', [['01 · 杯子取放',launch('task1'),'task1'],['02 · 封口摆放',launch('task2'),'task2'],['03 · 取标贴签',home+'/task3.html','task3']]],
+   ['设备与观测',[['空间与感知',launch('scene'),'scene'],['双臂工作台',launch('arms'),'arm']]],
+   ['配置与数据',[['关节限位与电机设置',home+'/motor-settings.html','motor-settings'],['中间位与路线',launch('waypoints'),'waypoints'],['手眼标定',launch('handeye'),'calibration'],['相机数据采集',launch('dataset'),'dataset']]]];
+  const hand=!!document.getElementById('hand-model-select');
+  const portKeys={8766:'arm',8767:'scene',8780:'hands',8781:'waypoints',8784:'calibration',8785:'task1',8786:'task2',8790:'dataset',8791:'programming'};
+  const active=hand?'hands':document.body.dataset.page==='launch'?new URLSearchParams(location.search).get('module'):document.body.dataset.page||portKeys[location.port]||'scene';
+  document.body.classList.add('top-navigation');if(hand)document.body.classList.add('hand-studio');
+  let header=document.getElementById('sidebar');
+  if(!header){header=document.createElement('header');header.id='sidebar';const old=document.querySelector('.client-nav');if(old)old.replaceWith(header);else document.body.prepend(header);}
+  const item=([label,url,key])=>`<div class="module-link ${key===active?'current':''}"><a href="${url}" ${key===active?'aria-current="page"':''}>${label}</a><a class="module-popout" href="${url}" target="_blank" rel="noopener" aria-label="新标签打开：${label}" title="新标签打开">↗</a></div>`;
+  header.innerHTML=`<div class="workspace-header" id="workspace-header-v3"><a class="brand" href="${home}/"><i>灵</i><span>灵心巧手<small>生态建设部 · 学术竞赛工作站</small></span></a><div class="workspace-device-controls" aria-label="设备控制"><span data-workstation-state>设备控制</span><button type="button" class="workspace-run" data-workstation-action="start" title="启动设备服务，任务需单独启动">▶ <span>运行</span></button><button type="button" data-workstation-action="stop" title="停止任务并关闭设备服务">■ <span>停止</span></button></div><div class="workspace-tools"><div class="workspace-preferences-slot"></div><button type="button" class="workspace-emergency" data-workstation-action="emergency" title="立即提交软件停机请求，不等同硬件断电急停">⏹ <span>软件急停</span></button></div></div><nav id="workstation-navigation" aria-label="工作站导航"><div class="primary-modules">${groups[0][1].map(item).join('')}</div><div class="secondary-modules">${groups.slice(1).map(([title,links])=>`<details class="module-menu"><summary>${title}<span aria-hidden="true">⌄</span></summary><div class="module-menu-panel">${links.map(item).join('')}</div></details>`).join('')}</div></nav>`;
+  const preferences=document.getElementById('ui-preferences');if(preferences)header.querySelector('.workspace-preferences-slot').append(preferences);
+  const settings=document.createElement('a');settings.className='workspace-settings';settings.href=home+'/motor-settings.html';settings.textContent='⚙ 设置';settings.title='关节软限位、电机速度、加速度与回零保护';header.querySelector('.workspace-tools').prepend(settings);
+  const menus=[...header.querySelectorAll('.module-menu')];
+  for(const menu of menus)menu.addEventListener('toggle',()=>{if(menu.open)for(const other of menus)if(other!==menu)other.open=false;});
+  document.addEventListener('click',event=>{if(!header.contains(event.target))for(const menu of menus)menu.open=false;});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')for(const menu of menus)if(menu.open){menu.open=false;menu.querySelector('summary').focus();}});
+  const syncHeight=()=>document.documentElement.style.setProperty('--workspace-header-height',header.offsetHeight+'px');
+  new ResizeObserver(syncHeight).observe(header);syncHeight();window.workspaceControls.connect();
+ };
+ window.mountWorkstationShell();
+})();
+/* DATASET PREFERENCES END */
+const el=id=>document.getElementById(id);
+let busy=false,online=false,count=0,target=50,seen=new Set();
+function message(text,kind=''){el('message').textContent=text;el('message').className=kind;}
+function sampleCard(sample){
+  if(seen.has(sample.index))return; seen.add(sample.index);
+  const card=document.createElement('a');card.className='sample';card.href='/files/'+sample.color;card.target='_blank';card.rel='noopener';
+  const image=document.createElement('img');image.src=card.href;image.alt='采集帧 '+sample.index;
+  const caption=document.createElement('span');caption.textContent='#'+String(sample.index).padStart(4,'0')+' · '+new Date(sample.captured_at).toLocaleTimeString('zh-CN',{hour12:false});
+  card.append(image,caption);el('gallery').prepend(card);el('empty').hidden=true;
+}
+function progress(n,t){count=n;target=t;el('count').textContent=n;el('target').textContent=t;el('progress').style.width=Math.min(100,n/t*100)+'%';el('capture').disabled=busy||!online||n>=t;el('capture').innerHTML=n>=t?'已完成 '+t+' 张':'采集一张 <kbd>Space / S</kbd>';}
+async function refresh(){
+  try{
+    const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)throw Error('采集服务不可用');const s=await r.json();online=true;el('reconnect').hidden=true;
+    progress(Math.max(count,s.count),s.target);el('output').textContent=s.output;
+    for(const sample of s.samples)sampleCard(sample);
+    const c=s.camera;el('camera-status').textContent=c.error?'相机连接中断':((c.average_fps||0).toFixed(1)+' FPS · 在线');
+    el('identity').textContent=[c.name||'Gemini 335L',c.serial||'',c.size||''].filter(Boolean).join(' · ');
+    if(count>=target)message('采集完成：'+count+' 张。数据已保存，可下载数据集。','good');
+  }catch(e){online=false;progress(count,target);el('camera-status').textContent='采集服务未连接';el('reconnect').hidden=false;message('采集服务已停止，可点击重新连接继续当前批次。','error');}
+}
+async function capture(){
+  if(busy||!online||count>=target)return;busy=true;progress(count,target);message('正在保存当前帧…');
+  try{
+    const r=await fetch('/api/capture',{method:'POST'}),s=await r.json();if(!r.ok)throw Error(s.error||'保存失败');
+    progress(s.count,s.target);sampleCard(s.sample);message(s.count>=s.target?'采集完成：'+s.count+' 张。数据已保存。':'已保存 #'+String(s.count).padStart(4,'0')+'，继续按键采集。','good');
+  }catch(e){message(e.message,'error');}finally{busy=false;progress(count,target);}
+}
+el('capture').addEventListener('click',capture);
+document.addEventListener('keydown',event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||event.repeat||['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes(event.target.tagName))return;
+  if(event.code==='Space'||event.key.toLowerCase()==='s'||event.key==='Enter'){event.preventDefault();capture();}
+});
+async function preview(id,path){
+  try{
+    const r=await fetch(path+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();const url=URL.createObjectURL(await r.blob()),image=el(id),old=image.dataset.url;
+    image.src=url;image.dataset.url=url;if(old)URL.revokeObjectURL(old);
+  }catch(e){}finally{setTimeout(()=>preview(id,path),120);}
+}
+refresh();setInterval(refresh,1500);preview('color','/preview/color');preview('depth','/preview/depth');
+</script></body></html>

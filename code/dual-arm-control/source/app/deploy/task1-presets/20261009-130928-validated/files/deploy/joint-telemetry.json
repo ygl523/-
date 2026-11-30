@@ -1,0 +1,84 @@
+{
+  "verified_at": "2026-10-09T11:21:50.920407+08:00",
+  "evidence": "reports/2026-10-09-system-controls/can-identity.json",
+  "bitrate": 1000000,
+  "rate_hz": 5,
+  "output": "reports/joint-state.json",
+  "maximum_sample_age_s": 0.8,
+  "interfaces": [
+    {
+      "channel": "can1",
+      "usb_interface": "3-2.1.2:1.0",
+      "role": "hand_left",
+      "hand_id": 40,
+      "serial": "LHO6-04-347-L-Z-1-D",
+      "firmware": [
+        3,
+        0,
+        4
+      ]
+    },
+    {
+      "channel": "can0",
+      "usb_interface": "3-2.1.1:1.0",
+      "role": "hand_right",
+      "hand_id": 39,
+      "serial": "LHO6-04-180-R-Z-1-D",
+      "firmware": [
+        3,
+        0,
+        2
+      ]
+    },
+    {
+      "channel": "can2",
+      "usb_interface": "3-2.1.3:1.0",
+      "role": "arm_right",
+      "position_ids": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "v1_motor_ids": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "v2_motor_ids": [
+        56,
+        57
+      ]
+    },
+    {
+      "channel": "can3",
+      "usb_interface": "3-2.1.4:1.0",
+      "role": "arm_left",
+      "position_ids": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "v1_motor_ids": [
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "v2_motor_ids": [
+        66,
+        67
+      ]
+    }
+  ]
+}

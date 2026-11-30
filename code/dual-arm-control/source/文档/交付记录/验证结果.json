@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-26",
+  "source_platform": "Ubuntu 24.04 x86_64 Python 3.12",
+  "relocated_test_directory": "/tmp/可视化交付 验证20261026",
+  "fresh_control_environment": "passed: --no-index pip installation and pip check",
+  "fresh_perception_environment": "passed: --no-index pip installation and pip check",
+  "sdk_camera_imports": "passed",
+  "perception_imports": "passed",
+  "assets_kinematics_virtual_can": "passed",
+  "module_tests": {
+    "passed": 28
+  },
+  "cross_project_guard_tests": {
+    "passed": 5
+  },
+  "homepage_http_test": {
+    "passed": true,
+    "port": 19865,
+    "static_routes": 7
+  },
+  "model_hashes_verified": 4,
+  "permission_generation": "passed with relocated path; root installer syntax checked",
+  "system_package_install_test": "not run; existing system prerequisites used",
+  "root_permission_install_test": "not run; current machine configuration not changed",
+  "hardware_test": "not run during packaging; recipient hardware acceptance required",
+  "known_limitations": [
+    "System apt installation requires network and administrator authentication",
+    "Ubuntu 24.04 x86_64 Python 3.12 only",
+    "Target kernel must supply peak_usb",
+    "New hardware identities/firmware require confirmation",
+    "Current camera extrinsics require calibration before automatic tasks"
+  ]
+}

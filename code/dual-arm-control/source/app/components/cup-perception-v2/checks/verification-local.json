@@ -1,0 +1,22 @@
+{
+  "python": "3.12.13",
+  "opencv": "5.0.0",
+  "tests_run": 28,
+  "success": true,
+  "errors": 0,
+  "failures": 0,
+  "test_log": "test_analytic_deprojection (test_perception.GeometryTests.test_analytic_deprojection) ... ok\ntest_bad_intrinsics_and_units_rejected (test_perception.GeometryTests.test_bad_intrinsics_and_units_rejected) ... ok\ntest_current_camera_calibration_rejects_xyz (test_perception.GeometryTests.test_current_camera_calibration_rejects_xyz) ... ok\ntest_invalid_point_and_shape_rejected (test_perception.GeometryTests.test_invalid_point_and_shape_rejected) ... ok\ntest_nonrigid_transform_rejected (test_perception.GeometryTests.test_nonrigid_transform_rejected) ... ok\ntest_nonunit_depth_scale (test_perception.GeometryTests.test_nonunit_depth_scale) ... ok\ntest_unsynchronized_rejected (test_perception.GeometryTests.test_unsynchronized_rejected) ... ok\ntest_unverified_projection_rejected (test_perception.GeometryTests.test_unverified_projection_rejected) ... ok\ntest_validated_transform_direction_and_unit (test_perception.GeometryTests.test_validated_transform_direction_and_unit) ... ok\ntest_zero_and_discontinuous_depth_rejected (test_perception.GeometryTests.test_zero_and_discontinuous_depth_rejected) ... ok\ntest_health_stale_error_and_wrong_identity (test_perception.HealthTests.test_health_stale_error_and_wrong_identity) ... ok\ntest_blank_and_noise_rejected (test_perception.LocalizationTests.test_blank_and_noise_rejected) ... ok\ntest_candidate_follows_translation_not_fixed_roi (test_perception.LocalizationTests.test_candidate_follows_translation_not_fixed_roi) ... ok\ntest_cup_only_without_dispenser_rejected (test_perception.LocalizationTests.test_cup_only_without_dispenser_rejected) ... ok\ntest_cup_removed_despite_visible_dispenser (test_perception.LocalizationTests.test_cup_removed_despite_visible_dispenser) ... ok\ntest_large_rotation_rejected (test_perception.LocalizationTests.test_large_rotation_rejected) ... ok\ntest_lighting_change (test_perception.LocalizationTests.test_lighting_change) ... ok\ntest_lower_rim_occlusion_rejected (test_perception.LocalizationTests.test_lower_rim_occlusion_rejected) ... ok\ntest_no_motion_or_grasp_output_for_any_image (test_perception.LocalizationTests.test_no_motion_or_grasp_output_for_any_image) ... ok\ntest_reference_self_match_is_only_a_smoke_test (test_perception.LocalizationTests.test_reference_self_match_is_only_a_smoke_test) ... ok\ntest_small_scale_change (test_perception.LocalizationTests.test_small_scale_change) ... ok\ntest_two_other_camera_views_rejected_by_visuals_without_serial_shortcut (test_perception.LocalizationTests.test_two_other_camera_views_rejected_by_visuals_without_serial_shortcut) ... ok\ntest_wrong_serial_or_resolution_rejected (test_perception.LocalizationTests.test_wrong_serial_or_resolution_rejected) ... ok\ntest_duplicate_frames_reset (test_perception.StabilityTests.test_duplicate_frames_reset) ... ok\ntest_gap_resets (test_perception.StabilityTests.test_gap_resets) ... ok\ntest_large_jump_not_stable (test_perception.StabilityTests.test_large_jump_not_stable) ... ok\ntest_missing_detection_resets_history (test_perception.StabilityTests.test_missing_detection_resets_history) ... ok\ntest_requires_three_distinct_frames (test_perception.StabilityTests.test_requires_three_distinct_frames) ... ok\n\n----------------------------------------------------------------------\nRan 28 tests in 0.936s\n\nOK\n",
+  "preservation": {
+    "before_file_count": 27391,
+    "after_file_count": 27392,
+    "added": [
+      "/home/user/ccf-official/\u5173\u8282\u89d2\u5ea6\u7ea6\u5b9a.md"
+    ],
+    "removed": [],
+    "changed": [
+      "/home/user/ccf-official/\u5de5\u4f5c\u7eed\u63a5-2026-09-22.md"
+    ],
+    "unchanged": false,
+    "scope": "Two existing projects including environments; excludes logs, reports, caches, .git, .tools"
+  }
+}

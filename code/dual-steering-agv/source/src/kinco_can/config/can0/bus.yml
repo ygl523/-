@@ -1,0 +1,98 @@
+options: 
+  dcf_path: "@BUS_CONFIG_PATH@"
+
+master:
+  node_id: 5
+  driver: "ros2_canopen::MasterDriver"
+  package: "canopen_master_driver"
+  sync_period: 32000
+  baudrate: 250
+  vendor_id: 0x00000300
+  product_code: 0x00004644
+  # product_code: 0x4644
+
+defaults:
+  dcf: "KINCO-JD.eds"
+  driver: "ros2_canopen::Cia402Driver"
+  package: "canopen_402_driver"
+  polling: true
+  heartbeat_producer: 1000
+  period: 32000
+  scale_pos_from_dev: 0.03
+  scale_pos_to_dev: 31.4
+  # switching_state: 2
+  diagnostics:
+        enable: true
+        period: 1000 # in milliseconds
+  sdo:
+    - {index: 0x6060, sub_index: 0} # mode of operation
+    - {index: 0x6040, sub_index: 0, value: 0x103F} # control word
+    #- {index: 0x60FF, sub_index: 0, value: 0}
+    - {index: 0x6081, sub_index: 0, value: 3200000} # Set velocity ti xing su du  399.99rpm 1092240
+    #- {index: 0x6083, sub_index: 0, value: 200} # Set acceleration "10 counts/sec^2"
+    #- {index: 0x6084, sub_index: 0, value: 500} # Set deceleration "10 counts/sec^2"
+    #- {index: 0x6085, sub_index: 0, value: 50} # Set quickstop deceleration "10 counts/sec^2"
+    #- {index: 0x6098, sub_index: 0} # Set default homing mode to 0
+    #- {index: 0x60C2, sub_index: 1, value: 50} # Set interpolation time for cyclic modes to 50 ms
+    #- {index: 0x60C2, sub_index: 2, value: -3} #
+    - {index: 0x607A, sub_index: 0} # target position
+    # - {index: 0x6081, sub_index: 0, value: 200}
+
+  tpdo:
+    1:
+      enabled: true
+      cob_id: "auto"
+      transmission: 254
+      mapping:
+        - {index: 0x6041, sub_index: 0} # status word
+        - {index: 0x6063, sub_index: 0} # position actual value
+        - {index: 0x6061, sub_index: 0} # valid mode of operation 
+        # - {index: 0x607A, sub_index: 0, value: 50000} # mode of operation
+        # - {index: 0x60FF, sub_index: 0, value: 16390}
+  
+    2:
+      enabled: true
+      cob_id: "auto"
+      transmission: 254
+      mapping:
+        - {index: 0x6063, sub_index: 0} # position actual value
+        - {index: 0x606c, sub_index: 0} # velocity actual value  /DEC (NOT rpm)
+         
+        # - {index: 0x6077, sub_index: 0} # torque actual value
+    3:
+      enabled: false
+    # 3:
+    #   enabled: true
+    #   cob_id: "auto"
+    #   transmission: 0x01
+    #   mapping:
+    #     - {index: 0x6077, sub_index: 0} # torque actual value
+    4:
+      enabled: false
+  rpdo:
+    1:
+      enabled: true
+      cob_id: "auto"
+      mapping:
+        - {index: 0x6040, sub_index: 0} # control word
+        - {index: 0x6060, sub_index: 0} # mode of operation
+    2: 
+      enabled: true
+      cob_id: "auto"
+      mapping:
+        - {index: 0x607A, sub_index: 0} # target position
+        - {index: 0x60FF, sub_index: 0} # target velocity
+    #3:
+    #  enabled: false
+    #4:
+    #  enabled: false
+
+nodes: 
+  travel_1:  
+    node_id: 1
+  steering_1:  
+    node_id: 2
+  travel_2:  
+    node_id: 3
+  steering_2:  
+    node_id: 4

@@ -1,0 +1,12 @@
+frame_convention:
+  base_frame: base_base_link
+  camera_frame: camera_color_optical_frame
+  transform_direction: T_base_camera
+T_base_camera:
+  translation_m: [0.0953139436794074, 0.02169317531095198, 0.27716922788428344]
+  rotation_quat_xyzw: [-0.6556880594616302, 0.6599212081335184, -0.25384330854795845, 0.26484097575802956]
+method: "cv2.calibrateHandEye(PARK), eye-to-hand"
+num_samples: 16
+residual: {"trans_std_mm": 4.886042735706219, "rot_dev_deg_mean": 1.0656696130344994, "rot_dev_deg_max": 2.7185116957791733}
+cam_prior_m: [0.03, 0.0, 0.2]
+prior_dist_cm: 10.340016840549616

@@ -1,0 +1,23 @@
+{
+  "source": "T1_取杯放置/M1_完整源码",
+  "packaged_date": "2026-10-26",
+  "platform": "Ubuntu 24.04 x86_64 / Python 3.12",
+  "contains": [
+    "web UI",
+    "control and telemetry",
+    "PEAK SocketCAN helper",
+    "Orbbec SDK wheel",
+    "local Linker SDK source",
+    "URDF and meshes",
+    "perception weights",
+    "offline Python wheels"
+  ],
+  "excluded": [
+    "virtual environments",
+    "runtime sessions and feedback",
+    "historical runtime logs",
+    "datasets"
+  ],
+  "device_profile": "current confirmed P7 + O6 workstation",
+  "calibration_status": "Reference calibration is for a different camera; recalibrate before automatic task execution"
+}

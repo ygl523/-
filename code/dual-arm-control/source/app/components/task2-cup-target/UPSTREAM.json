@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/NKU-ISAN-LAB/ccf-",
+  "commit": "a4340c0",
+  "artifact": "artifacts/task2-cup-target-yolo-20261008",
+  "deployed_at": "2026-10-09",
+  "weights_sha256": "f51e8527d8caec8f2608c2d4eb1c60c49bc5a6693b60e3ebddf1f6453af9fec5",
+  "recognize_sha256": "ac2b7fa4ebff23979bee65d62a78602da7cfc1504084ea25c9ee18f1448f1394",
+  "runtime": "Existing .perception-venv CPU packages reused without pip installs or changes",
+  "upstream_readme": "README.upstream.md"
+}

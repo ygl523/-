@@ -1,0 +1,24 @@
+{
+  "mode": "offline",
+  "remote_paused": true,
+  "image": {
+    "captured_at": "2026-09-24 15:08（北京时间）",
+    "serial": "AY6M863005Z",
+    "source": "reports/2026-09-24-1508-right-camera.jpg"
+  },
+  "state": {
+    "captured_at": "2026-09-24T15:14:19+08:00",
+    "serial": "LHO6-04.1-041-R-Z-1-E",
+    "firmware": "3.1.1",
+    "channel": "can0 / ID39",
+    "position_raw": [
+      254,
+      255,
+      254,
+      254,
+      254,
+      254
+    ],
+    "source": "reports/2026-09-24-1515-hands-recheck.json"
+  }
+}

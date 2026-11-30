@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCF · 任务二管理</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/client.css"><link rel="stylesheet" href="/task2.css"></head>
+<body data-page="task2"><div class="shell"><aside id="sidebar" class="sidebar"></aside><main class="main">
+<div class="topline"><span>任务控制 / 任务二</span><span id="connection">连接中</span></div>
+<div class="page-heading"><div><p class="eyebrow">TASK 02 · RIGHT ARM + HAND</p><h1>封口与成品摆放</h1><p>未封口取杯 → 封口机放置 → 封口后再抓取 → 成品区放置 → 返回初始位</p></div><span id="run-badge" class="badge">等待连接</span></div>
+<div id="message" class="notice" role="status" aria-live="polite">正在连接任务二服务…</div>
+<div id="error" class="notice error" role="alert" hidden></div>
+<div class="task-layout">
+<div class="stack">
+<section class="panel"><div class="panel-heading"><div><h2>执行流程</h2><p>固定中间路线 · 四个关键位 · 右臂与右手协同</p></div><span id="elapsed" class="badge">00:00</span></div>
+<div class="control-bar"><button id="start" class="primary" disabled>▶ 启动任务二</button><button id="pause" disabled>暂停</button><button id="resume" disabled>继续</button><button id="stop" class="danger" disabled>停止 / 保持</button></div>
+<div class="progress-label"><span id="progress-label">等待配置</span><span id="progress-count">0 / 0</span></div><progress id="progress" value="0" max="1"></progress><ol id="timeline" class="timeline"></ol>
+<p class="footnote">按实测到位依次推进。暂停 / 停止保持当前位置；关闭页面后后台继续执行。比赛单轮总时限为5分钟。</p></section>
+<section class="panel"><div class="panel-heading"><h2>启动条件</h2><span id="ready-badge" class="badge warn">待配置</span></div><ul id="readiness" class="check-list"></ul><p class="footnote">参考位保底已启用：首轮识别条件不满足、IK不可达或目标超出参考区域时，整轮按录制关键位运行；封口后出现上述情况时，后续改用参考位，各关键位仅在勾选“固定参考轨迹模式下也生效”时叠加微调。</p></section>
+<section class="panel"><div class="panel-heading"><h2>运行记录</h2><span id="run-id" class="muted">本轮尚未启动</span></div><ol id="events" class="event-list"><li>等待任务事件</li></ol></section>
+</div>
+<div class="stack">
+<section class="panel"><div class="panel-heading"><div><h2>任务二实时感知</h2><p>Gemini 335L · 未封口杯 / 成品目标 / 封口杯</p></div><a class="button compact" href="http://127.0.0.1:8765/launch.html?module=task2-perception">感知详情 ↗</a></div>
+<div class="camera-frame"><img id="camera" alt="任务二三类识别框：杯子、成品目标、封膜杯" hidden><p id="camera-note">等待同帧识别画面</p></div><p class="footnote">橙框：未封口杯 cup · 青框：成品目标 target · 绿框：封膜杯 cup_covered</p><div id="objects" class="object-grid"></div>
+<p id="frame" class="footnote">等待识别状态</p><p class="footnote">封口机放置自动触发，无需按启动按钮。退让并等待后检查 cup_coverd 三维观测，条件不满足则按录制的封口后抓取位和成品放置位运行。等待结束与参考位保底均不表示封口质量已确认。</p></section>
+<section class="panel editor-panel"><div class="panel-heading"><div><h2>任务编排</h2><p>采集按钮只读取右臂 / 右手反馈；保存与预览均不发送运动。</p></div><span id="dirty" class="badge">已保存</span></div>
+<fieldset id="editor" disabled>
+<div class="editor-block" id="teach-tools"><h3>重新示教 / 在两位之间插入</h3><p class="footnote">先在机械臂控制页把右臂调整到新姿态，停稳后在这里读取。重新示教保留原编号和全部引用；插入直接加入所选路线。每次操作自动备份并保存，其他参数草稿保留。</p><div class="edit-line"><label>重新示教的位姿<select id="reteach-pose"></select></label><button id="reteach-save" type="button">用当前右臂更新此位姿</button></div><p id="reteach-note" class="footnote"></p><div class="edit-line"><label>插入路线<select id="insert-leg"></select></label><label>插在两位之间<select id="insert-gap"></select></label></div><div class="edit-line"><label>新位姿名称<input id="insert-name" maxlength="80" placeholder="例如：抓取前抬高位"></label><button id="insert-save" type="button">采集当前右臂并插入</button></div><p id="teach-notice" class="footnote" role="status" aria-live="polite"></p></div>
+<div class="editor-block"><h3>初始位与右臂位姿库</h3><div class="edit-line"><label>初始位 <select id="initial-pose"></select></label><button type="button" data-capture="initial">读取当前右臂为初始位</button></div><div class="edit-line"><label>新中间位名称 <input id="new-pose-name" placeholder="例如：封口机上方退让位" maxlength="80"></label><button type="button" data-capture="via">采集到位姿库</button><button id="import-poses" type="button">导入右臂采集页位姿</button></div><p id="library-notice" class="footnote" role="status" aria-live="polite">采集成功后立即保存到下面的位姿库，其他未保存的编辑会保留。</p><p id="pose-count" class="footnote"></p><div id="pose-library" class="pose-library"></div><p class="footnote">可修改位姿名称后保存编排。删除立即保存，并清除对应引用；路线行保留，需重新选择位姿。</p></div>
+<div class="editor-block"><h3>四个关键位</h3><p class="footnote">每个关键位都有独立的 XYZ 偏移和姿态微调。感知只提供 XY；Z 为各自参考位的夹取中心肩心高度加 Z 偏移。固定放置位以录制参考位为基准叠加偏移。识别保底默认使用完整录制位姿；可逐关键位勾选微调在固定参考轨迹中也生效。距离单位 mm，姿态单位 °。</p><div id="keypoints"></div></div>
+<div class="editor-block"><h3>五段固定中间路线</h3><p class="footnote">按列表顺序移动，可在每个中间位前后加入手部动作。第三段的第一个中间位用于封口机退让，随后等待封口并重新感知，再走其余中间位。</p><div id="routes"></div></div>
+<div class="editor-block"><h3>右手动作库</h3><p class="footnote">六通道顺序：拇指屈伸 / 拇指侧摆 / 食指 / 中指 / 无名指 / 小指。当前两次夹取均等待目标位置到位，松手动作也等待目标到位。</p><div id="hand-actions"></div><button type="button" id="add-hand">＋ 添加手部动作</button></div>
+<details class="editor-block"><summary>夹取中心与执行参数</summary><div id="parameters" class="settings-grid"></div></details>
+<div class="control-bar editor-toolbar"><button id="save" class="primary" type="button">保存编排</button><button id="preview" type="button">预览编排与解算</button><button id="reload" type="button">放弃未保存修改</button><a class="button" href="http://127.0.0.1:8765/launch.html?module=right-waypoints">右臂位姿采集 ↗</a></div>
+</fieldset><div id="preview-result" class="readout" hidden></div></section>
+<div class="detail-grid"><section class="panel"><div class="panel-heading"><h2>右臂实时反馈</h2><span id="arm-badge" class="badge">—</span></div><table class="joint-table"><thead><tr><th>关节</th><th>实测 °</th><th>当前目标 °</th></tr></thead><tbody id="joints"></tbody></table><p class="footnote">运动目标只包含右臂七轴。统一使能沿用双臂14轴策略，左臂保持当前位置。</p></section>
+<section class="panel"><div class="panel-heading"><h2>右手实时反馈</h2><span id="hand-badge" class="badge">—</span></div><div id="hand-raw" class="readout">等待反馈</div><a class="button" href="http://127.0.0.1:8765/launch.html?module=hands">手动工作台 ↗</a></section></div>
+</div></div></main></div><script type="module" src="/client-shell.js"></script><script type="module" src="/task2.js"></script></body></html>

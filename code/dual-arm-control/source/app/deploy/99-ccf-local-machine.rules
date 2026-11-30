@@ -1,0 +1,7 @@
+# Scoped to configured cameras; generated for current account.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2bc5", ATTR{serial}=="CP2L8630008L", OWNER="linkerbot"
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="2bc5", ATTRS{serial}=="CP2L8630008L", OWNER="linkerbot"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2bc5", ATTR{serial}=="AY6M86300B4", OWNER="linkerbot"
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="2bc5", ATTRS{serial}=="AY6M86300B4", OWNER="linkerbot"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2bc5", ATTR{serial}=="AY6M863006F", OWNER="linkerbot"
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="2bc5", ATTRS{serial}=="AY6M863006F", OWNER="linkerbot"

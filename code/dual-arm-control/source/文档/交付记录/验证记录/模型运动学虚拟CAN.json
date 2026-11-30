@@ -1,0 +1,87 @@
+{
+  "timestamp": "2026-10-26T08:40:05.598905+00:00",
+  "hostname": "you-0001",
+  "python": "3.12.3",
+  "hardware_access": false,
+  "versions": {
+    "linkerbot": "0.5.4",
+    "linker-robot-assets": "0.1.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pin": "4.1.0",
+    "mujoco": "3.13.0",
+    "python-can": "4.6.1"
+  },
+  "checks": {
+    "p7_o6_asset_structure": {
+      "passed": true,
+      "detail": {
+        "artifact_hashes": "matched",
+        "joints": {
+          "arm_left": 7,
+          "arm_right": 7,
+          "hand_left": 6,
+          "hand_right": 6
+        },
+        "links": 47,
+        "unique_meshes": 65,
+        "single_tree": true
+      }
+    },
+    "p7_o6_mujoco": {
+      "passed": true,
+      "detail": {
+        "model": "p7_i1_o6_bimanual",
+        "active_joints": {
+          "arm_left": 7,
+          "arm_right": 7,
+          "hand_left": 6,
+          "hand_right": 6
+        },
+        "nq": 36,
+        "actuators": 26,
+        "headless_steps": 100
+      }
+    },
+    "p7_fk_ik": {
+      "passed": true,
+      "detail": {
+        "left": {
+          "joints": 7,
+          "position_error_m": 4.272880236461141e-09,
+          "rotation_error_rad": 2.369160385594487e-08
+        },
+        "right": {
+          "joints": 7,
+          "position_error_m": 3.553394538751407e-09,
+          "rotation_error_rad": 3.540473947510283e-08
+        }
+      }
+    },
+    "o6_virtual_can": {
+      "passed": true,
+      "detail": {
+        "backend": "virtual",
+        "arbitration_id": "0x27",
+        "sent_frame": [
+          1,
+          0,
+          51,
+          102,
+          153,
+          204,
+          255
+        ],
+        "decoded_percent": [
+          0.0,
+          20.0,
+          40.0,
+          60.0,
+          80.0,
+          100.0
+        ]
+      }
+    }
+  },
+  "passed": true
+}

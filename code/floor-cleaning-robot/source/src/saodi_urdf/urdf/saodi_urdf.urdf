@@ -1,0 +1,165 @@
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="saodi_urdf">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.00405549121867007 0.00261278285219153 -0.00590306650416653"
+        rpy="0 0 0" />
+      <mass
+        value="1.55277934310663" />
+      <inertia
+        ixx="0.00446678863214017"
+        ixy="-5.22415830878661E-05"
+        ixz="-1.62900549953697E-05"
+        iyy="0.00454742548005299"
+        iyz="-1.85708263054738E-06"
+        izz="0.00871780871413904" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://saodi_urdf/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 -0.0175"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.31 0.31 0.12" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="zuolun_Link">
+    <inertial>
+      <origin
+        xyz="0.018787700539869 -0.00420619669451028 0.00239205626302409"
+        rpy="0 0 0" />
+      <mass
+        value="0.1162063165889" />
+      <inertia
+        ixx="3.78532372895954E-05"
+        ixy="4.18337330260141E-06"
+        ixz="-4.43522448606966E-06"
+        iyy="0.000101432221388413"
+        iyz="3.51642150299618E-07"
+        izz="9.88700695126637E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://saodi_urdf/meshes/zuolun_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.016 0 0.001"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.10 0.056 0.07" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="zuoluo_joint"
+    type="fixed">
+    <origin
+      xyz="-0.04716 0.113 -0.0275"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="zuolun_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="youlun_Link">
+    <inertial>
+      <origin
+        xyz="0.0187877005398692 0.00420619669450996 0.00239205626302408"
+        rpy="0 0 0" />
+      <mass
+        value="0.1162063165889" />
+      <inertia
+        ixx="3.785323728942E-05"
+        ixy="-4.18337330259076E-06"
+        ixz="-4.43522448607065E-06"
+        iyy="0.000101432221388424"
+        iyz="-3.51642150296972E-07"
+        izz="9.88700695124978E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://saodi_urdf/meshes/youlun_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.016 0 0.001"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.10 0.056 0.07" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="youlun_joint"
+    type="fixed">
+    <origin
+      xyz="-0.04716 -0.113 -0.0275"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="youlun_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <gazebo>
+    <plugin name="saodi_planar_move" filename="libgazebo_ros_planar_move.so">
+      <ros>
+        <remapping>cmd_vel:=cmd_vel</remapping>
+      </ros>
+      <update_rate>50</update_rate>
+      <publish_rate>20</publish_rate>
+      <publish_odom>false</publish_odom>
+      <publish_odom_tf>false</publish_odom_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+    </plugin>
+  </gazebo>
+</robot>

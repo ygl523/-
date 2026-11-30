@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=机器人可视化
+Comment=打开双臂双手控制与示教首页
+Comment[en]=Open the robot control and teaching homepage
+Exec=/usr/bin/bash @LAUNCHER@
+TryExec=/usr/bin/bash
+Path=@APP_ROOT@
+Icon=@ICON@
+Terminal=false
+StartupNotify=false
+Categories=Science;Engineering;
+Keywords=CCF;机器人;可视化;示教;robot;P7;O6;

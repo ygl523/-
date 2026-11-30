@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "id": "left_arm_placement",
+  "name": "放置位",
+  "side": "left",
+  "recorded_at": "2026-10-08T16:36:23.649770+08:00",
+  "capture_started_at": "2026-10-08T16:36:23.600541+08:00",
+  "capture_completed_at": "2026-10-08T16:36:23.649770+08:00",
+  "source": "http://127.0.0.1:8766/api/state",
+  "coordinate_frame": "motor_rad",
+  "units": "rad",
+  "coordinate_profile_version": "yzb-final-20260922",
+  "joint_names": [
+    "arm_left_L1_Joint",
+    "arm_left_L2_Joint",
+    "arm_left_L3_Joint",
+    "arm_left_L4_Joint",
+    "arm_left_L5_Joint",
+    "arm_left_L6_Joint",
+    "arm_left_L7_Joint"
+  ],
+  "positions_rad": [
+    0.012583435513079166,
+    0.015843145549297333,
+    0.3111000657081604,
+    -0.6745041608810425,
+    0.15453791618347168,
+    -0.9435797665369652,
+    -0.007438773174639479
+  ],
+  "positions_deg": [
+    0.7209777466744739,
+    0.9077453741862115,
+    17.82472077132018,
+    -38.646241682496814,
+    8.85437037205939,
+    -54.06313825650765,
+    -0.42621030766197504
+  ],
+  "targets": {
+    "arm_left_L1_Joint": 0.012583435513079166,
+    "arm_left_L2_Joint": 0.015843145549297333,
+    "arm_left_L3_Joint": 0.3111000657081604,
+    "arm_left_L4_Joint": -0.6745041608810425,
+    "arm_left_L5_Joint": 0.15453791618347168,
+    "arm_left_L6_Joint": -0.9435797665369652,
+    "arm_left_L7_Joint": -0.007438773174639479
+  },
+  "enabled_at_capture": true,
+  "sample_window": {
+    "first": "2026-10-08T16:36:23.634513+08:00",
+    "last": "2026-10-08T16:36:23.646994+08:00",
+    "span_s": 0.01248025894165039,
+    "oldest_age_at_capture_s": 0.015256166458129883
+  },
+  "joints": {
+    "arm_left_L1_Joint": {
+      "position": 0.012583435513079166,
+      "position_timestamp_unix": 1791448583.6345134,
+      "timestamp_unix": 1791448583.6345134,
+      "enabled": true,
+      "enabled_timestamp_unix": 1791448583.6349943,
+      "velocity": 0.09587380290031433,
+      "velocity_timestamp_unix": 1791448583.6352828,
+      "torque": -3.5018320083618164,
+      "torque_timestamp_unix": 1791448583.6356628,
+      "temperature": 32.490211486816406,
+      "temperature_timestamp_unix": 1791448583.636033,
+      "limits": [
+        -2.91,
+        2.91
+      ],
+      "max_speed_deg_s": 599.8868115019719,
+      "max_acceleration_deg_s2": 2864.7889756541163,
+      "model_sign": 1,
+      "target_rad": 0.012607404962182045,
+      "locked": false,
+      "lock_reason": null,
+      "fresh": true
+    },
+    "arm_left_L2_Joint": {
+      "position": 0.015843145549297333,
+      "position_timestamp_unix": 1791448583.636469,
+      "timestamp_unix": 1791448583.636469,
+      "enabled": true,
+      "enabled_timestamp_unix": 1791448583.6367016,
+      "velocity": 0.0,
+      "velocity_timestamp_unix": 1791448583.637153,
+      "torque": -2.0021631717681885,
+      "torque_timestamp_unix": 1791448583.637598,
+      "temperature": 32.07313537597656,
+      "temperature_timestamp_unix": 1791448583.6379793,
+      "limits": [
+        -0.07,
+        3.2
+      ],
+      "max_speed_deg_s": 599.8868115019719,
+      "max_acceleration_deg_s2": 2864.7889756541163,
+      "model_sign": -1,
+      "target_rad": 0.015795208513736725,
+      "locked": false,
+      "lock_reason": null,
+      "fresh": true
+    },
+    "arm_left_L3_Joint": {
+      "position": 0.3111000657081604,
+      "position_timestamp_unix": 1791448583.6383033,
+      "timestamp_unix": 1791448583.6383033,
+      "enabled": true,
+      "enabled_timestamp_unix": 1791448583.638789,
+      "velocity": 0.0,
+      "velocity_timestamp_unix": 1791448583.6391642,
+      "torque": 0.37600207328796387,
+      "torque_timestamp_unix": 1791448583.6395452,
+      "temperature": 31.878925323486328,
+      "temperature_timestamp_unix": 1791448583.6399264,
+      "limits": [
+        -2.69,
+        2.69
+      ],
+      "max_speed_deg_s": 521.3915935690491,
+      "max_acceleration_deg_s2": 2864.7889756541163,
+      "model_sign": 1,
+      "target_rad": 0.3110893964767456,
+      "locked": false,
+      "lock_reason": null,
+      "fresh": true
+    },
+    "arm_left_L4_Joint": {
+      "position": -0.6745041608810425,
+      "position_timestamp_unix": 1791448583.64024,
+      "timestamp_unix": 1791448583.64024,
+      "enabled": true,
+      "enabled_timestamp_unix": 1791448583.6408918,
+      "velocity": 0.06391587108373642,
+      "velocity_timestamp_unix": 1791448583.641356,
+      "torque": -2.4757323265075684,
+      "torque_timestamp_unix": 1791448583.641691,
+      "temperature": 38.43124771118164,
+      "temperature_timestamp_unix": 1791448583.6421907,
+      "limits": [
+        -2.05,
+        2.05
+      ],
+      "max_speed_deg_s": 521.3915935690491,
+      "max_acceleration_deg_s2": 2864.7889756541163,
+      "model_sign": 1,
+      "target_rad": -0.6745041608810425,
+      "locked": false,
+      "lock_reason": null,
+      "fresh": true
+    },
+    "arm_left_L5_Joint": {
+      "position": 0.15453791618347168,
+      "position_timestamp_unix": 1791448583.6425374,
+      "timestamp_unix": 1791448583.6425374,
+      "enabled": true,
+      "enabled_timestamp_unix": 1791448583.6429923,
+      "velocity": 0.01065264455974102,
+      "velocity_timestamp_unix": 1791448583.643314,
+      "torque": -0.21096011996269226,
+      "torque_timestamp_unix": 1791448583.6437426,
+      "temperature": 33.09813690185547,
+      "temperature_timestamp_unix": 1791448583.644094,
+      "limits": [
+        -2.69,
+        2.69
+      ],
+      "max_speed_deg_s": 521.3915935690491,
+      "max_acceleration_deg_s2": 2864.7889756541163,
+      "model_sign": 1,
+      "target_rad": 0.1545911729335785,
+      "locked": false,
+      "lock_reason": null,
+      "fresh": true
+    },
+    "arm_left_L6_Joint": {
+      "position": -0.9435797665369652,
+      "velocity": -0.0024420024420024333,
+      "torque": -1.0622710622710656,
+      "motor_status": 1,
+      "enabled": true,
+      "fault": 0,
+      "temperature": 29,
+      "timestamp_unix": 1791448583.646628,
+      "enabled_timestamp_unix": 1791448583.646628,
+      "limits": [
+        -1.59,
+        1.59
+      ],
+      "max_speed_deg_s": 419.9780638308934,
+      "max_acceleration_deg_s2": 2864.7889756541163,
+      "model_sign": 1,
+      "target_rad": -0.9443427176318,
+      "locked": false,
+      "lock_reason": null,
+      "fresh": true
+    },
+    "arm_left_L7_Joint": {
+      "position": -0.007438773174639479,
+      "velocity": -0.0024420024420024333,
+      "torque": -0.4761904761904745,
+      "motor_status": 1,
+      "enabled": true,
+      "fault": 0,
+      "temperature": 29,
+      "timestamp_unix": 1791448583.6469936,
+      "enabled_timestamp_unix": 1791448583.6469936,
+      "limits": [
+        -1.59,
+        1.59
+      ],
+      "max_speed_deg_s": 419.9780638308934,
+      "max_acceleration_deg_s2": 2864.7889756541163,
+      "model_sign": 1,
+      "target_rad": -0.007820248722056888,
+      "locked": false,
+      "lock_reason": null,
+      "fresh": true
+    }
+  },
+  "controller_state": {
+    "control_version": "task-control-v1",
+    "control_mode": "task",
+    "coordinate_frame": "motor_rad",
+    "enable_policy": "all_joints",
+    "all_enabled": true,
+    "moving": false,
+    "motion": null,
+    "last_move_result": null,
+    "parameters": {
+      "speed_percent": 10,
+      "acceleration_percent": 10,
+      "arrival_tolerance_deg": 0.2,
+      "arrival_timeout_s": 0.0
+    },
+    "motion_limits": {
+      "target_range": "joint_limits",
+      "multiple_enabled": true,
+      "feedback_age_s": 0.5
+    },
+    "speed_control": {
+      "available": true,
+      "min_percent": 1,
+      "max_percent": 100,
+      "default_percent": 10,
+      "maximum_basis": "model/protocol"
+    },
+    "error": null,
+    "closed": false,
+    "lease_active": true,
+    "sequence": 1952,
+    "stopped_reason": "统一失能",
+    "timestamp_unix": 1791448583.648834
+  },
+  "recording_note": "用户指定的当前左臂实测姿态，作为放置位。后续运动目标使用 targets 的原始电机弧度。记录本身不发送任何使能或运动指令。",
+  "previous_record": {
+    "recorded_at": "2026-10-08T16:35:12.612089+08:00",
+    "positions_rad": [
+      0.01308677438646555,
+      0.016322514042258263,
+      0.31092962622642517,
+      -0.6743763089179993,
+      0.15454857051372528,
+      -0.9435797665369652,
+      -0.00705729762722207
+    ],
+    "backup": "reports/left-arm-placement-before-reread-20261008-163623.json"
+  },
+  "reread_reason": "操作员反馈刚才蹦了一下，要求重新读取并更新放置位。"
+}

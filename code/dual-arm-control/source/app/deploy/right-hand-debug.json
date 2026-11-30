@@ -1,0 +1,15 @@
+{
+  "channel": "can0",
+  "usb_interface": "3-2.1.1:1.0",
+  "serial": "LHO6-04-077-R-Z-1-D",
+  "firmware": [
+    3,
+    0,
+    2
+  ],
+  "can_id": 39,
+  "deadline": null,
+  "camera_serial": null,
+  "evidence": "reports/local-device-discovery.json; operator confirmed serial",
+  "side": "right"
+}

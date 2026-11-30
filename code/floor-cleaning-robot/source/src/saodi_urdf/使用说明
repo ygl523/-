@@ -1,0 +1,494 @@
+saodi_urdf 使用说明
+===================
+
+本文档说明：别人拿到本包 `src/saodi_urdf` 后，如何在 ROS 2 Humble 中启动 RViz2、Gazebo 和键盘控制，并实现：
+
+- RViz2 中显示机器人模型和地图。
+- Gazebo 中显示轻量仿真模型和与 RViz 地图对应的墙面。
+- 键盘控制 RViz2 中机器人运动。
+- 命令行自动控制机器人绕障碍物一周并返回起点。
+- 命令行自动控制机器人走出加速版奥运五环轨迹。
+- 命令行自动控制机器人参考障碍物进行加速全屋巡航。
+- Gazebo 模型跟随 RViz2 中机器人的 `/odom` 位姿同步运动。
+
+
+一、环境要求
+------------
+
+推荐系统：
+
+- Ubuntu 22.04
+- ROS 2 Humble
+- Gazebo Classic 11
+
+需要安装的 ROS/Gazebo 依赖：
+
+```bash
+sudo apt update
+sudo apt install ros-humble-gazebo-ros-pkgs
+```
+
+如果没有安装 colcon：
+
+```bash
+sudo apt install python3-colcon-common-extensions
+```
+
+
+二、放置源码
+------------
+
+假设工作空间为 `~/saodi_ws`。
+
+如果还没有工作空间，先创建：
+
+```bash
+mkdir -p ~/saodi_ws/src
+```
+
+将整个 `saodi_urdf` 文件夹放到：
+
+```bash
+~/saodi_ws/src/saodi_urdf
+```
+
+最终目录结构应类似：
+
+```text
+~/saodi_ws/
+  src/
+    saodi_urdf/
+      package.xml
+      CMakeLists.txt
+      launch/
+      scripts/
+      urdf/
+      meshes/
+      worlds/
+      rviz/
+```
+
+
+三、编译
+--------
+
+进入工作空间并编译：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+colcon build --packages-select saodi_urdf
+```
+
+编译完成后，每个新终端都需要 source：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+```
+
+
+四、启动 RViz2
+--------------
+
+打开第一个终端：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch saodi_urdf display.launch.py
+```
+
+该命令会启动：
+
+- RViz2
+- 原始高细节机器人模型
+- `/map` 地图
+- `/odom` 里程计
+- `/path` 轨迹
+- `odom -> base_link` TF
+
+RViz2 中默认固定坐标系为：
+
+```text
+odom
+```
+
+
+五、启动 Gazebo
+---------------
+
+打开第二个终端：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch saodi_urdf gazebo.launch.py
+```
+
+该命令会启动：
+
+- Gazebo Classic
+- 简单测试世界
+- 与 RViz 地图对应的 Gazebo 墙面
+- 轻量 Gazebo 仿真模型
+- `gazebo_follow_odom.py` 同步节点
+
+注意：
+
+- Gazebo 默认使用 `urdf/saodi_gazebo.urdf`，这是轻量模型，避免高面数 STL 导致 Gazebo 卡顿或崩溃。
+- RViz2 默认使用 `urdf/saodi_urdf.urdf`，这是原始显示模型。
+- Gazebo 模型不会自己积分 `/cmd_vel`，而是跟随 RViz2 侧发布的 `/odom`，因此两边运动一致。
+
+
+六、启动键盘控制
+----------------
+
+打开第三个终端：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run saodi_urdf keyboard_teleop.py
+```
+
+键盘控制终端需要保持焦点，也就是鼠标点一下该终端后再按键。
+
+按键说明：
+
+```text
+w / ↑      前进
+s / ↓      后退
+a / ←      左转
+d / →      右转
+
+i          增大前进/后退速度
+k          减小前进/后退速度
+o          增大转向速度
+l          减小转向速度
+
+x / 空格   停止
+q          退出
+Ctrl+C     退出
+```
+
+键盘节点发布速度话题：
+
+```text
+/cmd_vel
+/saodi_urdf/cmd_vel
+```
+
+
+七、启动自动路径控制
+--------------------
+
+自动路径控制节点会订阅 `/odom`，发布 `/cmd_vel`，因此需要先启动 RViz2 中的里程计节点。
+
+1. 绕障碍物一周并返回起点
+
+新开终端运行：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=obstacle_loop
+```
+
+默认轨迹会避开当前示例地图中的墙体和障碍物，绕中间障碍物一周后返回起点。
+
+也可以手动指定方形闭环边长，例如边长 3 米。注意：节点会在启动时做安全预检，如果路径离障碍物或墙太近，会拒绝执行并停车。
+
+```bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=obstacle_loop -p loop_size:=3.0
+```
+
+2. 自动走出奥运五环路径
+
+新开终端运行：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=olympic_rings
+```
+
+默认五环半径较小，会放在地图下方开阔区域，避免撞到障碍物。五环模式单独提高了速度，默认最大线速度为 0.26 m/s。
+
+可修改五环半径，例如每个环半径 0.45 米。半径过大时，节点会因为安全预检失败而拒绝执行：
+
+```bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=olympic_rings -p ring_radius:=0.45
+```
+
+3. 全屋巡航
+
+全屋巡航会参考当前示例地图中的墙体和障碍物，在可通行区域走一条覆盖范围较大的巡航路线，并使用更高速度。
+
+新开终端运行：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=whole_house_cruise
+```
+
+全屋巡航默认最大线速度为 0.32 m/s。如果想更快，例如 0.4 m/s：
+
+```bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=whole_house_cruise -p cruise_max_linear:=0.4
+```
+
+注意：以上自动路径默认以机器人起点在 `(0, 0)` 附近为前提。如果手动改变了机器人初始位置，节点仍会做安全预检，路径不安全时会拒绝执行。
+
+常用参数：
+
+```text
+pattern            obstacle_loop、olympic_rings 或 whole_house_cruise
+loop_size          手动方形闭环边长，默认 0.0，表示使用避障安全闭环
+ring_radius        奥运五环单个圆环半径，默认 0.35
+max_linear         绕障碍物模式最大线速度，默认 0.18
+max_angular        绕障碍物模式最大角速度，默认 0.9
+olympic_max_linear 奥运五环模式最大线速度，默认 0.26
+olympic_max_angular 奥运五环模式最大角速度，默认 1.1
+cruise_max_linear  全屋巡航模式最大线速度，默认 0.32
+cruise_max_angular 全屋巡航模式最大角速度，默认 1.2
+goal_tolerance     路径点到达距离阈值，默认 0.06
+safety_margin      与墙体/障碍物的安全距离，默认 0.25
+```
+
+
+八、推荐启动顺序
+----------------
+
+建议按以下顺序启动：
+
+1. 启动 RViz2
+
+```bash
+ros2 launch saodi_urdf display.launch.py
+```
+
+2. 启动 Gazebo
+
+```bash
+ros2 launch saodi_urdf gazebo.launch.py
+```
+
+3. 启动键盘控制或自动路径控制
+
+```bash
+ros2 run saodi_urdf keyboard_teleop.py
+```
+
+或：
+
+```bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=olympic_rings
+```
+
+或：
+
+```bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=whole_house_cruise
+```
+
+启动后，控制机器人运动时：
+
+- RViz2 里的机器人会运动。
+- Gazebo 里的仿真模型会跟随 RViz2 中机器人的位姿运动。
+
+
+九、常用检查命令
+----------------
+
+检查包是否能被 ROS 2 找到：
+
+```bash
+ros2 pkg prefix saodi_urdf
+```
+
+检查 Gazebo ROS 包是否安装：
+
+```bash
+ros2 pkg prefix gazebo_ros
+```
+
+检查速度话题：
+
+```bash
+ros2 topic list | grep cmd_vel
+```
+
+检查里程计话题：
+
+```bash
+ros2 topic echo /odom
+```
+
+检查 Gazebo 状态服务：
+
+```bash
+ros2 service list | grep set_entity_state
+```
+
+
+十、常见问题
+------------
+
+1. 报错：`package 'gazebo_ros' not found`
+
+说明没有安装 Gazebo ROS 2 接口包。执行：
+
+```bash
+sudo apt update
+sudo apt install ros-humble-gazebo-ros-pkgs
+```
+
+2. Gazebo 打开后很卡或崩溃
+
+本包已经让 Gazebo 默认使用轻量模型。如果仍然崩溃，可以先测试无 GUI：
+
+```bash
+ros2 launch saodi_urdf gazebo.launch.py gui:=false
+```
+
+如果无 GUI 不崩，而打开 GUI 崩，通常是显卡渲染问题。可尝试软件渲染：
+
+```bash
+LIBGL_ALWAYS_SOFTWARE=1 ros2 launch saodi_urdf gazebo.launch.py
+```
+
+3. RViz2 动了，但 Gazebo 不动
+
+确认 Gazebo 启动时有 `gazebo_follow_odom.py` 节点：
+
+```bash
+ros2 node list | grep gazebo_follow_odom
+```
+
+确认 `/odom` 正在发布：
+
+```bash
+ros2 topic echo /odom
+```
+
+确认 Gazebo 的状态服务存在：
+
+```bash
+ros2 service list | grep set_entity_state
+```
+
+4. 键盘按键没有反应
+
+确认当前焦点在运行键盘控制的终端上。也可以检查 `/cmd_vel` 是否发布：
+
+```bash
+ros2 topic echo /cmd_vel
+```
+
+5. 修改文件后没有生效
+
+每次修改 `src/saodi_urdf` 后，都需要重新编译并 source：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+colcon build --packages-select saodi_urdf
+source install/setup.bash
+```
+
+
+十一、主要文件说明
+----------------
+
+```text
+launch/display.launch.py
+  启动 RViz2、地图、机器人模型、里程计。
+
+launch/gazebo.launch.py
+  启动 Gazebo、生成轻量仿真模型，并启动 Gazebo 跟随 RViz2 里程计的同步节点。
+
+scripts/keyboard_teleop.py
+  键盘控制节点，发布 /cmd_vel。
+
+scripts/simple_odom_publisher.py
+  根据 /cmd_vel 积分生成 /odom、/path 和 odom -> base_link TF。
+
+scripts/map_publisher.py
+  发布 RViz2 中显示的 /map 栅格地图。
+
+scripts/path_driver.py
+  自动路径控制节点，支持绕障碍物闭环、加速奥运五环轨迹和加速全屋巡航。
+
+scripts/gazebo_follow_odom.py
+  订阅 /odom，并调用 Gazebo 的 /set_entity_state 服务，让 Gazebo 模型跟随 RViz2 模型。
+
+urdf/saodi_urdf.urdf
+  RViz2 使用的原始高细节模型。
+
+urdf/saodi_gazebo.urdf
+  Gazebo 使用的轻量仿真模型。
+
+worlds/empty.world
+  Gazebo 世界文件，包含地面、太阳光和与 RViz2 地图对应的墙面。
+
+rviz/display.rviz
+  RViz2 默认显示配置。
+```
+
+
+十二、一键复制用的启动命令
+--------------------------
+
+终端 1：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch saodi_urdf display.launch.py
+```
+
+终端 2：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch saodi_urdf gazebo.launch.py
+```
+
+终端 3：
+
+```bash
+cd ~/saodi_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run saodi_urdf keyboard_teleop.py
+```
+
+自动路径控制可用下面命令替换终端 3 的键盘控制命令：
+
+```bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=obstacle_loop
+```
+
+或：
+
+```bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=olympic_rings
+```
+
+或：
+
+```bash
+ros2 run saodi_urdf path_driver.py --ros-args -p pattern:=whole_house_cruise
+```

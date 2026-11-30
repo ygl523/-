@@ -1,0 +1,35 @@
+{
+  "serial": "CP2L863000KV",
+  "color": {
+    "width": 640,
+    "height": 480,
+    "fps": 10,
+    "format": "OBFormat.RGB",
+    "intrinsic": {
+      "width": 640,
+      "height": 480,
+      "fx": 367.9557800292969,
+      "fy": 367.9996643066406,
+      "cx": 320.70166015625,
+      "cy": 240.99703979492188
+    }
+  },
+  "depth": {
+    "width": 640,
+    "height": 480,
+    "fps": 10,
+    "format": "OBFormat.Y16",
+    "intrinsic": {
+      "width": 640,
+      "height": 480,
+      "fx": 377.38861083984375,
+      "fy": 377.38861083984375,
+      "cx": 323.0000305175781,
+      "cy": 235.0
+    }
+  },
+  "depth_aligned_to_color": false,
+  "depth_scale_mm": 1.0,
+  "name": "Orbbec Gemini 335L",
+  "firmware": "1.4.60"
+}

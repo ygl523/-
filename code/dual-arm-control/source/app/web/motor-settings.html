@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>电机与回零保护设置</title><link rel="stylesheet" href="/motor-settings.css"></head>
+<body data-page="motor-settings"><main class="motor-settings">
+<div class="settings-heading"><div><p class="eyebrow">设备设置</p><h1>返回位置、限位与电机设置</h1><p>设置双臂14个关节的软限位、速度上限，并检查重新使能到运动之间的保护参数。</p></div><a href="/teaching.html">返回机器人示教 ↗</a></div>
+<div id="settings-status" class="status" role="status" aria-live="polite">正在读取设置…</div>
+<p id="active-status" class="active-status">正在核对当前控制服务…</p>
+<form id="motor-settings-form">
+<section class="settings-panel" id="motion-mode-settings"><div class="panel-title"><div><h2>运行参数模式</h2><p>教学模式使用当前的低速预设；开发者模式使用 11 月 1 日已核实返回动作限值的取整参考。</p></div><span class="unit-tag">停机后输入密码保存</span></div>
+<label class="mode-select-label" for="motion-mode">选择模式<select id="motion-mode" disabled><option value="teaching">教学模式</option><option value="developer">开发者模式</option></select></label>
+<p id="motion-mode-status" class="notice" role="status">正在读取模式…</p>
+<div class="mode-presets"><article data-mode-card="teaching"><h3>教学模式</h3><p><strong>10°/s</strong> 速度上限 · <strong>20°/s²</strong> 加速度上限</p><small>双臂14轴默认值。适用于当前教学调试，可在该模式允许范围内逐轴调整。</small></article><article data-mode-card="developer"><h3>开发者模式</h3><p><strong>42°/s</strong> 速度上限 · <strong>86°/s²</strong> 加速度上限</p><small>较教学预设约为4.2倍、4.3倍；来自历史约42°/s、85.94°/s²下发限值，实际速度仍受任务参数与轨迹约束。</small></article></div>
+<p id="motion-mode-warning" class="notice" hidden>开发者模式提高运动上限。保存后需重新启动硬件才会载入，请先核对当前机器人、负载与动作路径。</p>
+<p class="notice">切换会替换下方14轴速度、加速度的自定义值；软限位、零位、安全位及使能稳定保护保留。选择本身不保存或执行动作。序列中的百分比、柔和启停时间仍在示教页单独保存。</p></section>
+<section class="settings-panel"><div class="panel-title"><div><h2>关节软限位、速度与加速度</h2><p>任务中的速度百分比继续有效，最终执行值同时受这里的上限约束。</p></div><span class="unit-tag">角度单位：度</span></div>
+<p class="notice">J1–J5：驱动下发电机速度、加速度及减速度限制。J6–J7（腕部）：当前协议通过位置流控制，仅限制上位机轨迹，不提供独立的电机侧限速寄存器保证。</p>
+<p class="notice">软限位采用电机角度（°），只能在设备允许范围内缩小。下限须小于上限；越界输入标红，越界目标禁止执行。实测已越界时请停机核对，不会自动回拉。旧配置自动继承原设备范围。双手六通道仍固定为 0–255。</p><div id="joint-settings" class="arm-tables"></div></section>
+<section class="settings-panel" id="return-pose-settings"><h2>总回零位与安全位</h2><p>两组独立的全局双臂目标（电机角度 °），不再跟随序列第一步。返回只移动双臂，保留当前手势；任务的自动回安全位也使用这里的安全位。未配置的位置不可执行。</p><div id="return-pose-fields"></div>
+<details class="pose-import"><summary>从已保存示教步骤填入位置</summary><div class="guard-grid"><label>示教序列<select id="pose-source-sequence"><option value="">正在读取…</option></select></label><label>步骤<select id="pose-source-frame"><option value="">先选序列</option></select></label><label>填入位置<select id="pose-import-destination"><option value="safe">安全位</option><option value="zero">总回零位</option></select></label></div><button id="pose-import" type="button" disabled>仅填入双臂目标</button><p id="pose-import-note">填入后请核对14轴目标，再输入密码保存。填入不驱动设备。</p></details></section>
+<section class="settings-panel"><h2>重新使能与运动起点</h2><p>回零和直达安全位需要先单独使能双臂、等待稳定反馈。以下保护始终启用。</p><div id="guard-settings" class="guard-grid"></div><p class="notice">稳定判定还要求至少5次新反馈；控制周期中断超过200毫秒或位置目标跳变会锁定故障。保护不能替代实体急停和现场避障。</p></section>
+<div class="settings-password"><label for="settings-password">保存密码</label><input type="password" id="settings-password" autocomplete="off" required placeholder="保存设置前输入密码"><small>每次保存均由服务端校验；密码不会写入配置文件。</small></div><div class="settings-actions"><div><strong id="dirty-status">尚未修改</strong><p>保存不启动设备。硬件服务停止后才能保存，下次启动时生效。</p></div><div class="action-buttons"><button type="button" id="settings-reload">重新载入</button><button type="button" id="settings-defaults">恢复默认值</button><button type="submit" id="settings-save" class="primary" disabled>保存设置</button></div></div>
+</form><p id="settings-message" role="status" aria-live="polite"></p>
+</main><script src="/motor-settings.js" defer></script></body></html>

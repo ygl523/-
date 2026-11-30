@@ -1,0 +1,10 @@
+{
+  "backup": "/home/user/cup-perception-v4-20260929-0VqDkF/integration/fixed-station-20260930-cnGinX/backup",
+  "before": {
+    "locate.py": "1b6ac096110578f8cef691fe8b9b79fc5d7598a45bd6655cbc11c0fb31a31cce"
+  },
+  "after": {
+    "locate.py": "34eff0cfe970e8b284522d008c8fa5dc2a40b0c42973cda8e1ef2edc01598e2f",
+    "fixed_station.py": "46823f103e6789056c55e7bf8795cd63e4b2ea686170dcb432936d89723b03b8"
+  }
+}

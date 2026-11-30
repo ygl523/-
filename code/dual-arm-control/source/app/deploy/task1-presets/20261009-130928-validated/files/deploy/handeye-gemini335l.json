@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "mode": "eye-to-hand",
+  "arm": "right",
+  "camera_url": "http://127.0.0.1:8771",
+  "arm_url": "http://127.0.0.1:8766",
+  "board": {
+    "squares_x": 4,
+    "squares_y": 5,
+    "square_length_m": 0.0255,
+    "marker_length_m": 0.0188,
+    "dict": "DICT_5X5_100",
+    "legacy_pattern": false
+  },
+  "camera_prior_m": [0.03, 0.0, 0.20],
+  "camera_prior_note": "操作员粗测：肩心原点竖直上方约20cm、前方几cm；X暂取3cm，页面可修改，仅用于对照。",
+  "prior_weight": 0.0,
+  "reject_deg": 15.0,
+  "auto_reject": true,
+  "urdf": "repos/linker-sim-assets/src/linker_robot_assets/assets/workstations/p7_i1_o6_bimanual/workstation.urdf",
+  "physical_urdf": "repos/linkerbot-python-sdk/src/linkerbot/arm/kinetix/urdf/p7__right.urdf",
+  "base_frame": "base_base_link",
+  "base_frame_description": "两臂肩心系，X前/Y左/Z上；不含仿真地面到肩心的1.2m偏移",
+  "ee_frame": "arm_right_R8_Link",
+  "reference": "repos/competition-reference/scripts/handeye/"
+}

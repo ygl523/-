@@ -1,0 +1,152 @@
+#!/usr/bin/python3 -I
+"""Root-owned PCAN link setup; dynamic enumeration, no CAN frame transmission.
+
+Accept exactly four PEAK PCAN-USB / peak_usb CAN devices on startup. No caller
+arguments for interface, USB path, bitrate, commands or workspace imports.
+Shutdown acts only on the interfaces recorded by this helper's last startup.
+"""
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import time
+
+VERSION = 'adaptive-can-v1'
+ROOT = Path('__INSTALL_ROOT__')
+NET_ROOT = Path('/sys/class/net')
+SESSION = Path('/run/ccf-local-can.json')
+IP = '/usr/sbin/ip'
+
+
+def run(*args):
+    subprocess.run([IP, 'link', 'set', 'dev', *args], check=True)
+
+
+def state(name):
+    return json.loads(subprocess.check_output([IP, '-j', '-d', 'link', 'show', 'dev', name]))[0]
+
+
+def adapter(name):
+    if re.fullmatch(r'can[0-9]+', name) is None:
+        raise ValueError('Invalid CAN interface')
+    path = NET_ROOT/name
+    device = (path/'device').resolve(strict=True)
+    if ((device.parent/'idVendor').read_text().strip() != '0c72'
+            or (device.parent/'idProduct').read_text().strip() != '000c'
+            or (device/'driver').resolve(strict=True).name != 'peak_usb'
+            or (path/'type').read_text().strip() != '280'):
+        raise RuntimeError(f'Unexpected adapter: {name}')
+    return {'channel': name, 'usb_interface': device.name,
+            'device_path': str(device), 'ifindex': int((path/'ifindex').read_text())}
+
+
+def inventory():
+    result = []
+    for path in sorted(NET_ROOT.iterdir()):
+        if re.fullmatch(r'can[0-9]+', path.name):
+            try:
+                result.append(adapter(path.name))
+            except (OSError, RuntimeError):
+                continue
+    return result
+
+
+def save_session(entries):
+    temporary = SESSION.with_suffix('.tmp')
+    # /run is root-owned; never use a user-provided file or path.
+    temporary.write_text(json.dumps(entries)+'\n')
+    temporary.chmod(0o600)
+    os.replace(temporary, SESSION)
+
+
+def stop_links(entries):
+    errors = []
+    for entry in entries:
+        name = entry['channel']
+        try:
+            try:
+                current = adapter(name)
+            except FileNotFoundError:
+                continue  # Unplugged interfaces no longer need link cleanup.
+            if current != entry:
+                continue  # Never touch a reused name belonging to another device.
+            data = state(name)
+            if 'UP' in data['flags'] and data['linkinfo']['info_data'].get('ctrlmode') != ['ONE-SHOT']:
+                raise RuntimeError(f'Unmanaged active CAN link: {name}')
+            run(name, 'down')
+            run(name, 'type', 'can', 'one-shot', 'off')
+        except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+            errors.append(f'{name}: {exc}')
+    if errors:
+        raise RuntimeError('; '.join(errors))
+
+
+def start_links(entries):
+    if len(entries) != 4:
+        raise RuntimeError(f'需要4个PEAK PCAN-USB适配器，当前发现{len(entries)}个')
+    states = {entry['channel']: state(entry['channel']) for entry in entries}
+    for name, data in states.items():
+        if data['operstate'] != 'DOWN' or 'UP' in data['flags']:
+            raise RuntimeError(f'Refusing to take over active interface: {name}')
+        if 'ONE-SHOT' not in data['linkinfo']['info_data'].get('ctrlmode_supported', []):
+            raise RuntimeError(f'ONE-SHOT unavailable: {name}')
+    configured = []
+    try:
+        for entry in entries:
+            name = entry['channel']
+            if adapter(name) != entry:
+                raise RuntimeError(f'Adapter changed during setup: {name}')
+            configured.append(entry)
+            run(name, 'type', 'can', 'bitrate', '1000000', 'listen-only', 'off',
+                'one-shot', 'on', 'restart-ms', '0')
+            run(name, 'up')
+        save_session(entries)
+    except BaseException:
+        try:
+            stop_links(configured)
+        except Exception as exc:
+            print(f'CAN rollback incomplete: {exc}', file=sys.stderr)
+            save_session(configured)
+        raise
+
+
+def main():
+    if os.geteuid() != 0 or len(sys.argv) != 2 or sys.argv[1] not in ('up', 'down'):
+        raise ValueError('Usage: sudo ccf-local-can up|down')
+    def interrupt(_signal, _frame):
+        for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+            signal.signal(sig, signal.SIG_IGN)
+        raise KeyboardInterrupt
+    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(sig, interrupt if sys.argv[1] == 'up' else signal.SIG_IGN)
+    locks = []
+    try:
+        for name in ('hand-control', 'arm-control', 'joint-telemetry'):
+            lock = (ROOT/f'reports/{name}.lock').open('r')
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            locks.append(lock)
+        if sys.argv[1] == 'up':
+            deadline = time.monotonic()+8
+            entries = inventory()
+            while len(entries) < 4 and time.monotonic() < deadline:
+                time.sleep(.25)
+                entries = inventory()
+            start_links(entries)
+            print(json.dumps({'version': VERSION, 'can_links': 'UP', 'adapters': entries,
+                              'motor_commands_sent': 0}))
+        else:
+            entries = json.loads(SESSION.read_text()) if SESSION.exists() else []
+            stop_links(entries)
+            SESSION.unlink(missing_ok=True)
+            print('Managed PCAN links DOWN; no motor-state command sent.')
+    finally:
+        for lock in locks:
+            lock.close()
+
+
+if __name__ == '__main__':
+    main()

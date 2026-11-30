@@ -1,0 +1,12 @@
+{
+  "added": [
+    "/home/user/ccf-official/web/cup-perception-v4-state.json"
+  ],
+  "removed": [],
+  "changed": [
+    "/home/user/ccf-official/web/index.html",
+    "/home/user/ccf-official/web/perception.js"
+  ],
+  "before_count": 27444,
+  "after_count": 27445
+}

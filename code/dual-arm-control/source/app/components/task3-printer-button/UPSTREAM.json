@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/NKU-ISAN-LAB/ccf-",
+  "commit": "769fc4b9c448b47a7029d35012f612730270abc5",
+  "package": "artifacts/task3-label-printer-button-yolo-20261010",
+  "upstream_recognize_sha256": "5ec666636c119ec1aefaeef8596635420421cc208968aed77b517877ca34fddf",
+  "local_changes": [
+    "Separate RGB-D publisher and explicit label_printer -> printer adapter; original recognize.py, weights and runtime-config.json unchanged"
+  ]
+}

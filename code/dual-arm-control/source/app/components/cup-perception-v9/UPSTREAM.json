@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/NKU-ISAN-LAB/ccf-",
+  "commit": "c0a192d23b270ab855a3d2d1b0963a4b97b8126a",
+  "package": "artifacts/cup-perception-v9-20261009",
+  "upstream_recognize_sha256": "09b1eaae61df2cf091ff057041b377e978add0d3f17fa7838cc0f87269bd573e",
+  "local_changes": [
+    "RGB-D publisher adapted from local v7, keeping the existing task 1 state endpoint and calibrated scene output",
+    "local CPU runtime dependencies retained; upstream requirements and README preserved"
+  ],
+  "effect_validation": "deferred at operator request; no camera input or inference replay"
+}

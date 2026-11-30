@@ -1,0 +1,18 @@
+{
+  "frames_requested": 20,
+  "frames_ok": 20,
+  "valid_2d_frames": 20,
+  "stable_2d_frames": 18,
+  "point_mean_uv": [
+    175.86165229378804,
+    301.9880905809198
+  ],
+  "point_std_uv_px": [
+    0.1082191312829739,
+    0.11771781050752236
+  ],
+  "stability_is_not_absolute_accuracy": true,
+  "camera_xyz_frames": 0,
+  "grasp_pose": null,
+  "robot_motion_ready": false
+}

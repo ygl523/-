@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双臂任务 · 中间姿态采集</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/cup-task-waypoints.css">
+</head>
+<body>
+<nav class="client-nav" aria-label="工作站导航"><a href="http://127.0.0.1:8765/index.html">学术竞赛工作站 · 首页</a><a href="http://127.0.0.1:8765/teaching.html">机器人示教</a><a href="http://127.0.0.1:8765/tasks.html">全部任务</a><a href="http://127.0.0.1:8765/launch.html?module=scene">空间与感知</a><a href="http://127.0.0.1:8765/launch.html?module=arms">双臂工作台</a><a href="http://127.0.0.1:8765/launch.html?module=hands">灵巧手工作台</a><a href="http://127.0.0.1:8765/launch.html?module=waypoints">路线配置</a><a href="http://127.0.0.1:8765/launch.html?module=handeye">手眼标定</a><a href="http://127.0.0.1:8765/launch.html?module=dataset">数据采集</a></nav>
+  <header>
+    <div><p id="arm-heading" class="eyebrow">P7 · 左臂七轴 · 任务一</p><h1>任务中间姿态采集</h1></div>
+    <nav class="header-status"><a href="http://127.0.0.1:8765/index.html">返回总界面</a><a href="http://127.0.0.1:8765/launch.html?module=arms" target="_blank" rel="noopener">打开关节控制台 ↗</a><button id="refresh" type="button">刷新已保存姿态</button></nav>
+  </header>
+  <main>
+    <div class="arm-switch"><div class="arm-toggle" role="group" aria-label="选择采集机械臂"><button id="select-left" type="button" aria-pressed="true">左臂 · 任务一</button><button id="select-right" type="button" aria-pressed="false">右臂 · 任务二</button></div><span id="plan-description" class="task-meta">左右臂姿态与路线分别保存。</span></div>
+    <div id="message" class="task-message" role="status" aria-live="polite">正在载入任务配置…</div>
+    <div class="capture-layout">
+      <section class="panel">
+        <div class="panel-heading"><div><h2 id="live-title">当前左臂姿态</h2><p>在关节控制台调整所选机械臂，然后在这里采集。</p></div><span id="live-badge" class="pill warning">连接中</span></div>
+        <div class="capture-content">
+          <div id="live-joints" class="live-joints"></div>
+          <p id="live-meta" class="task-meta">等待七轴反馈</p>
+          <div id="right-references" hidden><p class="task-meta">先采集右臂初始位、抓取位与放置位。以下按钮只填写名称，调整右臂后再点击“采集并保存”。</p><div class="reference-buttons"><button type="button" data-reference="initial">准备采集初始位</button><button type="button" data-reference="抓取位">准备采集抓取位</button><button type="button" data-reference="放置位">准备采集放置位</button></div></div>
+          <form id="capture-form">
+            <label>姿态名称<input id="pose-name" name="name" autocomplete="off" required placeholder="例如：抬臂避开桌沿"></label>
+            <p id="record-mode" class="task-meta">新名称创建姿态，同名采集更新原姿态。</p>
+            <label>备注<textarea id="pose-note" rows="2" placeholder="记录避让位置或用途"></textarea></label>
+            <div class="form-row"><label>加入路线<select id="capture-route"></select></label><label>插入位置<select id="capture-index"><option value="">追加到末尾 / 保留原顺序</option></select></label></div>
+            <label class="checkbox-label"><input id="make-initial" type="checkbox"> 同时设为默认初始姿态</label>
+            <button id="record" class="primary" type="submit">采集并保存</button>
+          </form>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><h2>任务路线</h2><p>起点与终点沿用参考姿态，中间位按顺序排列。</p></div><a id="export" class="button-link" href="#" download>下载本段 JSON ↓</a></div>
+        <div class="route-content">
+          <div id="route-tabs" class="route-tabs" role="tablist" aria-label="选择任务路线"></div>
+          <div id="route-list" class="route-list"></div>
+          <div class="add-row"><label>加入已保存姿态<select id="add-pose"></select></label><button id="add" type="button">加入本段</button></div>
+          <p id="route-meta" class="task-meta"></p>
+          <p class="task-meta">拖动中间位或点击上移、下移，顺序会自动保存。移出路线仍保留原姿态。</p>
+        </div>
+      </section>
+    </div>
+    <section class="panel saved-panel">
+      <div class="panel-heading"><div><h2>已保存姿态与关键参考位</h2><p id="initial-meta">默认初始位 —</p></div><span id="pose-count" class="pill">—</span></div>
+      <div class="table-scroll"><table><thead><tr><th>姿态</th><th>J1 °</th><th>J2 °</th><th>J3 °</th><th>J4 °</th><th>J5 °</th><th>J6 °</th><th>J7 °</th><th>采集时间 / 备注</th><th>操作</th></tr></thead><tbody id="saved-poses"></tbody></table></div>
+    </section>
+    <footer><span>采集与排序即时保存，网页与命令行共用同一份配置。</span><span>本页记录与导出姿态，不执行运动。</span></footer>
+  </main>
+  <script type="module" src="/cup-task-waypoints.js"></script>
+</body>
+</html>

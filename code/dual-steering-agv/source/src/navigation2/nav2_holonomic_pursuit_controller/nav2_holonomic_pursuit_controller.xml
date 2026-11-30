@@ -1,0 +1,9 @@
+<class_libraries>
+  <library path="nav2_holonomic_pursuit_controller">
+    <class type="nav2_holonomic_pursuit_controller::HolonomicPursuitController" base_class_type="nav2_core::Controller">
+      <description>Holonomic pursuit controller</description>
+    </class>
+  </library>
+</class_libraries>
+
+

@@ -1,0 +1,16 @@
+# Generated files and local credentials
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.DS_Store
+**/Thumbs.db
+**/.env
+**/.env.local
+**/build/
+**/install/
+**/log/
+**/reports/
+**/backups/

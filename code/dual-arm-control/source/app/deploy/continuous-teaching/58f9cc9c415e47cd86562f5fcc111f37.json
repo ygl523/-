@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "id": "58f9cc9c415e47cd86562f5fcc111f37",
+  "name": "10.23第一次尝试",
+  "revision": 1,
+  "coordinate_frame": "motor_rad",
+  "joint_names": [
+    "arm_left_L1_Joint",
+    "arm_left_L2_Joint",
+    "arm_left_L3_Joint",
+    "arm_left_L4_Joint",
+    "arm_left_L5_Joint",
+    "arm_left_L6_Joint",
+    "arm_left_L7_Joint",
+    "arm_right_R1_Joint",
+    "arm_right_R2_Joint",
+    "arm_right_R3_Joint",
+    "arm_right_R4_Joint",
+    "arm_right_R5_Joint",
+    "arm_right_R6_Joint",
+    "arm_right_R7_Joint"
+  ],
+  "sample_hz": 0,
+  "capture_mode": "steps",
+  "created_at": 1792744727.7414684,
+  "status": "saved",
+  "frames": [
+    {
+      "id": 0,
+      "t": 0.0,
+      "observed_at_unix": 1792744709.097857,
+      "joints": {
+        "arm_left_L1_Joint": {
+          "position": 0.016442356631159782,
+          "position_timestamp_unix": 1792744709.0849578,
+          "timestamp_unix": 1792744709.0849578,
+          "enabled": false,
+          "enabled_timestamp_unix": 1792744709.0852702,
+          "velocity": 0.023968450725078583,
+          "velocity_timestamp_unix": 1792744709.0856702,
+          "torque": -0.2113199532032013,
+          "torque_timestamp_unix": 1792744709.0860465,
+          "temperature": 28.11949348449707,
+          "temperature_timestamp_unix": 1792744709.0864203,
+          "limits": [
+            -2.91,
+            2.91
+          ],
+          "max_speed_deg_s": 599.8868115019719,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_left_L2_Joint": {
+          "position": 0.020013656467199326,
+          "position_timestamp_unix": 1792744709.0868154,
+          "timestamp_unix": 1792744709.0868154,
+          "enabled": false,
+          "enabled_timestamp_unix": 1792744709.08719,
+          "velocity": -0.023968450725078583,
+          "velocity_timestamp_unix": 1792744709.0875165,
+          "torque": 0.1667022705078125,
+          "torque_timestamp_unix": 1792744709.087876,
+          "temperature": 28.083398818969727,
+          "temperature_timestamp_unix": 1792744709.0882695,
+          "limits": [
+            -0.07,
+            3.2
+          ],
+          "max_speed_deg_s": 599.8868115019719,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_left_L3_Joint": {
+          "position": -1.5708814859390259,
+          "position_timestamp_unix": 1792744709.088654,
+          "timestamp_unix": 1792744709.088654,
+          "enabled": false,
+          "enabled_timestamp_unix": 1792744709.0889282,
+          "velocity": -0.02130528911948204,
+          "velocity_timestamp_unix": 1792744709.0894232,
+          "torque": -0.18260544538497925,
+          "torque_timestamp_unix": 1792744709.0897276,
+          "temperature": 28.868303298950195,
+          "temperature_timestamp_unix": 1792744709.090084,
+          "limits": [
+            -2.69,
+            2.69
+          ],
+          "max_speed_deg_s": 521.3915935690491,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_left_L4_Joint": {
+          "position": 0.014455637894570827,
+          "position_timestamp_unix": 1792744709.0904512,
+          "timestamp_unix": 1792744709.0904512,
+          "enabled": false,
+          "enabled_timestamp_unix": 1792744709.0908198,
+          "velocity": -0.01065264455974102,
+          "velocity_timestamp_unix": 1792744709.0912328,
+          "torque": 0.0938836857676506,
+          "torque_timestamp_unix": 1792744709.0916047,
+          "temperature": 29.021312713623047,
+          "temperature_timestamp_unix": 1792744709.0918999,
+          "limits": [
+            -2.06,
+            2.05
+          ],
+          "max_speed_deg_s": 521.3915935690491,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_left_L5_Joint": {
+          "position": 1.5391154289245605,
+          "position_timestamp_unix": 1792744709.092279,
+          "timestamp_unix": 1792744709.092279,
+          "enabled": false,
+          "enabled_timestamp_unix": 1792744709.0926366,
+          "velocity": -0.03195793554186821,
+          "velocity_timestamp_unix": 1792744709.093006,
+          "torque": 0.30994877219200134,
+          "torque_timestamp_unix": 1792744709.0933619,
+          "temperature": 29.958728790283203,
+          "temperature_timestamp_unix": 1792744709.0937407,
+          "limits": [
+            -2.69,
+            2.69
+          ],
+          "max_speed_deg_s": 521.3915935690491,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_left_L6_Joint": {
+          "position": -0.12989242389562783,
+          "velocity": -0.0024420024420024333,
+          "torque": 0.35409035409035283,
+          "motor_status": 0,
+          "enabled": false,
+          "fault": 0,
+          "temperature": 23,
+          "timestamp_unix": 1792744709.0941541,
+          "enabled_timestamp_unix": 1792744709.0941541,
+          "limits": [
+            -1.59,
+            1.59
+          ],
+          "max_speed_deg_s": 419.9780638308934,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_left_L7_Joint": {
+          "position": 0.16079194323643797,
+          "velocity": -0.0024420024420024333,
+          "torque": 0.5494505494505475,
+          "motor_status": 0,
+          "enabled": false,
+          "fault": 0,
+          "temperature": 25,
+          "timestamp_unix": 1792744708.9940963,
+          "enabled_timestamp_unix": 1792744708.9940963,
+          "limits": [
+            -1.59,
+            1.59
+          ],
+          "max_speed_deg_s": 419.9780638308934,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_right_R1_Joint": {
+          "position": -0.002109223511070013,
+          "position_timestamp_unix": 1792744709.0752864,
+          "timestamp_unix": 1792744709.0752864,
+          "enabled": false,
+          "enabled_timestamp_unix": 1792744709.0755758,
+          "velocity": -0.09587380290031433,
+          "velocity_timestamp_unix": 1792744709.07593,
+          "torque": -0.41051822900772095,
+          "torque_timestamp_unix": 1792744709.0762703,
+          "temperature": 28.362268447875977,
+          "temperature_timestamp_unix": 1792744709.076647,
+          "limits": [
+            -2.91,
+            2.91
+          ],
+          "max_speed_deg_s": 599.8868115019719,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_right_R2_Joint": {
+          "position": 0.014117416925728321,
+          "position_timestamp_unix": 1792744709.077057,
+          "timestamp_unix": 1792744709.077057,
+          "enabled": false,
+          "enabled_timestamp_unix": 1792744709.0773966,
+          "velocity": 0.0,
+          "velocity_timestamp_unix": 1792744709.0777729,
+          "torque": -0.003697320818901062,
+          "torque_timestamp_unix": 1792744709.0782056,
+          "temperature": 28.599618911743164,
+          "temperature_timestamp_unix": 1792744709.0786064,
+          "limits": [
+            -3.2,
+            0.07
+          ],
+          "max_speed_deg_s": 599.8868115019719,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_right_R3_Joint": {
+          "position": 0.012921894900500774,
+          "position_timestamp_unix": 1792744709.0789008,
+          "timestamp_unix": 1792744709.0789008,
+          "enabled": false,
+          "enabled_timestamp_unix": 1792744709.0793004,
+          "velocity": 0.01065264455974102,
+          "velocity_timestamp_unix": 1792744709.0796533,
+          "torque": 0.19771644473075867,
+          "torque_timestamp_unix": 1792744709.080062,
+          "temperature": 29.13810920715332,
+          "temperature_timestamp_unix": 1792744709.080402,
+          "limits": [
+            -2.69,
+            2.69
+          ],
+          "max_speed_deg_s": 521.3915935690491,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_right_R4_Joint": {
+          "position": -0.014540859498083591,
+          "position_timestamp_unix": 1792744709.0807831,
+          "timestamp_unix": 1792744709.0807831,
+          "enabled": false,
+          "enabled_timestamp_unix": 1792744709.0811791,
+          "velocity": -0.03195793554186821,
+          "velocity_timestamp_unix": 1792744709.081506,
+          "torque": -0.0471651591360569,
+          "torque_timestamp_unix": 1792744709.0818548,
+          "temperature": 29.07179069519043,
+          "temperature_timestamp_unix": 1792744709.0822723,
+          "limits": [
+            -2.05,
+            2.05
+          ],
+          "max_speed_deg_s": 521.3915935690491,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": 1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_right_R5_Joint": {
+          "position": -0.08167383074760437,
+          "position_timestamp_unix": 1792744709.0826666,
+          "timestamp_unix": 1792744709.0826666,
+          "enabled": false,
+          "enabled_timestamp_unix": 1792744709.0830112,
+          "velocity": 0.01065264455974102,
+          "velocity_timestamp_unix": 1792744709.0833685,
+          "torque": 0.19549626111984253,
+          "torque_timestamp_unix": 1792744709.0837119,
+          "temperature": 29.94034194946289,
+          "temperature_timestamp_unix": 1792744709.084184,
+          "limits": [
+            -2.69,
+            2.69
+          ],
+          "max_speed_deg_s": 521.3915935690491,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_right_R6_Joint": {
+          "position": -0.061226825360494175,
+          "velocity": -0.0024420024420024333,
+          "torque": 0.0366300366300365,
+          "motor_status": 0,
+          "enabled": false,
+          "fault": 0,
+          "temperature": 25,
+          "timestamp_unix": 1792744709.0846593,
+          "enabled_timestamp_unix": 1792744709.0846593,
+          "limits": [
+            -1.59,
+            1.59
+          ],
+          "max_speed_deg_s": 419.9780638308934,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": 1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        },
+        "arm_right_R7_Joint": {
+          "position": 0.04596780346379781,
+          "velocity": -0.0024420024420024333,
+          "torque": -0.1831501831501825,
+          "motor_status": 0,
+          "enabled": false,
+          "fault": 0,
+          "temperature": 27,
+          "timestamp_unix": 1792744709.0850177,
+          "enabled_timestamp_unix": 1792744709.0850177,
+          "limits": [
+            -1.59,
+            1.59
+          ],
+          "max_speed_deg_s": 419.9780638308934,
+          "max_acceleration_deg_s2": 2864.7889756541163,
+          "model_sign": -1,
+          "target_rad": null,
+          "locked": false,
+          "lock_reason": null,
+          "fresh": true
+        }
+      },
+      "name": "1---回零位"
+    }
+  ],
+  "hand_actions": [
+    {
+      "id": "e1653fb494134664957817f34e8677f0",
+      "frame_id": 0,
+      "side": "left",
+      "name": "1---回零位 · 左手",
+      "raw": [
+        254,
+        255,
+        254,
+        254,
+        254,
+        254
+      ],
+      "measured_sample": {
+        "fault_raw": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "temperature_c": [
+          30,
+          36,
+          30,
+          31,
+          31,
+          31
+        ],
+        "position_raw": [
+          254,
+          255,
+          254,
+          254,
+          254,
+          254
+        ],
+        "sample_unix": 1792744709.0734537,
+        "health_sample_unix": 1792744709.0719926,
+        "position_sample_unix": 1792744709.0734537
+      },
+      "target_source": "measured",
+      "speed_percent": 30,
+      "timeout_s": 15,
+      "wait_s": 0,
+      "completion_condition": "target_reached",
+      "on_timeout": "fail",
+      "stable_s": 0.3
+    },
+    {
+      "id": "75b49dfd75794eafa7f08fb5d6c6558d",
+      "frame_id": 0,
+      "side": "right",
+      "name": "1---回零位 · 右手",
+      "raw": [
+        245,
+        255,
+        245,
+        245,
+        245,
+        245
+      ],
+      "measured_sample": {
+        "fault_raw": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "temperature_c": [
+          34,
+          39,
+          37,
+          40,
+          42,
+          36
+        ],
+        "position_raw": [
+          245,
+          255,
+          245,
+          245,
+          245,
+          245
+        ],
+        "sample_unix": 1792744709.0756676,
+        "health_sample_unix": 1792744709.0743952,
+        "position_sample_unix": 1792744709.0756676
+      },
+      "target_source": "measured",
+      "speed_percent": 30,
+      "timeout_s": 15,
+      "wait_s": 0,
+      "completion_condition": "target_reached",
+      "on_timeout": "fail",
+      "stable_s": 0.3
+    }
+  ],
+  "bridges": []
+}

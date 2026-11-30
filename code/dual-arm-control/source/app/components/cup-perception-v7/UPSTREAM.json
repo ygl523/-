@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/NKU-ISAN-LAB/ccf-",
+  "commit": "207490398e635ce7e552fcf567e63887f2524737",
+  "package": "artifacts/cup-perception-v7-20261008",
+  "imported_at": "2026-10-08T19:15:55.631276+08:00",
+  "upstream_recognize_sha256": "192f7f7adc9ed5b42bd13e4af338c4ae027742bca67c7d6761a658dc0de8556d",
+  "local_changes": [
+    "local color-stream publisher and dashboard integration",
+    "CPU dependency versions verified locally; upstream requirements retained",
+    "publisher follows existing supervisor lifetime during live upgrade"
+  ]
+}

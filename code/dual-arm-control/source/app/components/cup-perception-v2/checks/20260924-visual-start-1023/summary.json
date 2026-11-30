@@ -1,0 +1,12 @@
+{
+  "frames_requested": 5,
+  "frames_ok": 5,
+  "valid_2d_frames": 0,
+  "stable_2d_frames": 0,
+  "point_mean_uv": null,
+  "point_std_uv_px": null,
+  "stability_is_not_absolute_accuracy": true,
+  "camera_xyz_frames": 0,
+  "grasp_pose": null,
+  "robot_motion_ready": false
+}

@@ -1,0 +1,117 @@
+{
+  "version": "yzb-final-20260922",
+  "command_coordinate_frame": "motor_rad",
+  "source": "yzb2026-competition-ws commit b1f883c; rviz/joint_bridge.py and arm_mover/limits.py from HEAD, not uncommitted migration edits",
+  "notes": [
+    "Motor readback and command values are unchanged. Signs apply only to the visual model.",
+    "Right J1/J2/J3/J5/J7 sign -1 follows final yzb bridge; left joints default +1 there.",
+    "Left J2 sign -1 adapts the final command limits [-0.07,3.2] to current P7 visual limits [-3.2,0.07].",
+    "Right J4 sign -1 is the current operator correction on 2026-09-22, overriding the older +1 observation.",
+    "Other left-joint signs are inherited from the final yzb reference; final yzb comments say nonzero left poses were not verified."
+  ],
+  "joints": {
+    "arm_left_L1_Joint": {
+      "limits": [
+        -2.91,
+        2.91
+      ],
+      "model_sign": 1
+    },
+    "arm_left_L2_Joint": {
+      "limits": [
+        -0.07,
+        3.2
+      ],
+      "model_sign": -1
+    },
+    "arm_left_L3_Joint": {
+      "limits": [
+        -2.69,
+        2.69
+      ],
+      "model_sign": 1
+    },
+    "arm_left_L4_Joint": {
+      "limits": [
+        -2.05,
+        2.05
+      ],
+      "model_sign": 1,
+      "command_limits": [
+        -2.06,
+        2.05
+      ],
+      "command_limits_source": "2026-10-08 recorded middle pose 03: -2.0583040714263916 rad; retain measured pose beyond nominal URDF -2.05 rad"
+    },
+    "arm_left_L5_Joint": {
+      "limits": [
+        -2.69,
+        2.69
+      ],
+      "model_sign": 1
+    },
+    "arm_left_L6_Joint": {
+      "limits": [
+        -1.59,
+        1.59
+      ],
+      "model_sign": 1
+    },
+    "arm_left_L7_Joint": {
+      "limits": [
+        -1.59,
+        1.59
+      ],
+      "model_sign": 1
+    },
+    "arm_right_R1_Joint": {
+      "limits": [
+        -2.91,
+        2.91
+      ],
+      "model_sign": -1
+    },
+    "arm_right_R2_Joint": {
+      "limits": [
+        -3.2,
+        0.07
+      ],
+      "model_sign": -1
+    },
+    "arm_right_R3_Joint": {
+      "limits": [
+        -2.69,
+        2.69
+      ],
+      "model_sign": -1
+    },
+    "arm_right_R4_Joint": {
+      "limits": [
+        -2.05,
+        2.05
+      ],
+      "model_sign": -1
+    },
+    "arm_right_R5_Joint": {
+      "limits": [
+        -2.69,
+        2.69
+      ],
+      "model_sign": -1
+    },
+    "arm_right_R6_Joint": {
+      "limits": [
+        -1.59,
+        1.59
+      ],
+      "model_sign": 1
+    },
+    "arm_right_R7_Joint": {
+      "limits": [
+        -1.59,
+        1.59
+      ],
+      "model_sign": -1
+    }
+  }
+}

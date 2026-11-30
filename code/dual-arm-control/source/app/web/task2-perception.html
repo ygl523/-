@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>任务二 · 杯子与目标点位识别</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/task2-perception.css">
+</head>
+<body>
+<nav class="client-nav" aria-label="工作站导航"><a href="http://127.0.0.1:8765/index.html">学术竞赛工作站 · 首页</a><a href="http://127.0.0.1:8765/teaching.html">机器人示教</a><a href="http://127.0.0.1:8765/tasks.html">全部任务</a><a href="http://127.0.0.1:8765/launch.html?module=scene">空间与感知</a><a href="http://127.0.0.1:8765/launch.html?module=arms">双臂工作台</a><a href="http://127.0.0.1:8765/launch.html?module=hands">灵巧手工作台</a><a href="http://127.0.0.1:8765/launch.html?module=waypoints">路线配置</a><a href="http://127.0.0.1:8765/launch.html?module=handeye">手眼标定</a><a href="http://127.0.0.1:8765/launch.html?module=dataset">数据采集</a></nav>
+  <header><div><div class="eyebrow">CCF / TASK 02</div><h1>杯子与目标点位识别</h1></div>
+    <div class="header-status"><a class="pill" href="/">总系统 ↗</a><a class="pill" href="http://127.0.0.1:8765/launch.html?module=scene">任务一 · 露出杯子 ↗</a><span class="pill" id="task2-badge">加载中</span></div>
+  </header>
+  <main>
+    <section class="task2-layout">
+      <div class="panel task2-image-panel"><div class="panel-heading"><h2>Gemini 335L · 实时检测</h2><span id="task2-size">—</span></div>
+        <div class="perception-view"><img id="task2-image" class="hidden" alt="完整杯子与承杯环检测框"><div class="camera-overlay" id="task2-overlay">连接任务二服务…</div></div>
+        <p class="footnote">橙框：完整杯子 cup · 青框：承杯环/放杯槽 target · 绿框：封膜杯 cup_covered</p>
+      </div>
+      <aside class="panel task2-details"><div class="panel-heading"><h2>独立检测结果</h2></div>
+        <div id="task2-objects"></div><p id="task2-status">等待当前画面</p>
+        <p id="task2-meta" class="footnote"></p>
+        <p class="footnote">封膜杯检测框覆盖杯口封膜区域。二维框不代表封口质量或抓取中心；任务控制使用同帧标定深度、现场偏移和右手 TCP。</p>
+        <details><summary>当前模型</summary><p id="task2-model" class="footnote">加载中</p></details>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="/task2-perception.js"></script>
+</body>
+</html>

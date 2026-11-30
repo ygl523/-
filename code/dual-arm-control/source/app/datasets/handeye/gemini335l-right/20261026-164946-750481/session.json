@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-10-26T16:49:46.750615+08:00",
+  "mode": "eye-to-hand",
+  "arm": "right",
+  "samples": [],
+  "config": {
+    "schema_version": 1,
+    "mode": "eye-to-hand",
+    "arm": "right",
+    "camera_url": "http://127.0.0.1:8771",
+    "arm_url": "http://127.0.0.1:8766",
+    "board": {
+      "squares_x": 4,
+      "squares_y": 5,
+      "square_length_m": 0.0255,
+      "marker_length_m": 0.0188,
+      "dict": "DICT_5X5_100",
+      "legacy_pattern": false
+    },
+    "camera_prior_m": [
+      0.03,
+      0.0,
+      0.2
+    ],
+    "camera_prior_note": "操作员粗测：肩心原点竖直上方约20cm、前方几cm；X暂取3cm，页面可修改，仅用于对照。",
+    "prior_weight": 0.0,
+    "reject_deg": 15.0,
+    "auto_reject": true,
+    "urdf": "repos/linker-sim-assets/src/linker_robot_assets/assets/workstations/p7_i1_o6_bimanual/workstation.urdf",
+    "physical_urdf": "repos/linkerbot-python-sdk/src/linkerbot/arm/kinetix/urdf/p7__right.urdf",
+    "base_frame": "base_base_link",
+    "base_frame_description": "两臂肩心系，X前/Y左/Z上；不含仿真地面到肩心的1.2m偏移",
+    "ee_frame": "arm_right_R8_Link",
+    "reference": "repos/competition-reference/scripts/handeye/"
+  },
+  "kinematics": {
+    "urdf": "repos/linker-sim-assets/src/linker_robot_assets/assets/workstations/p7_i1_o6_bimanual/workstation.urdf",
+    "base_frame": "base_base_link",
+    "ee_frame": "arm_right_R8_Link",
+    "motor_to_urdf_signs": {
+      "arm_right_R1_Joint": -1,
+      "arm_right_R2_Joint": -1,
+      "arm_right_R3_Joint": -1,
+      "arm_right_R4_Joint": 1,
+      "arm_right_R5_Joint": -1,
+      "arm_right_R6_Joint": 1,
+      "arm_right_R7_Joint": -1
+    },
+    "physical_urdf": "repos/linkerbot-python-sdk/src/linkerbot/arm/kinetix/urdf/p7__right.urdf",
+    "physical_urdf_sha256": "a6c2af46d36b427b5167b51698dc79b231882b2384b320e578595496d85c9ed6",
+    "urdf_sha256": "5aeb9b300341c9fb54d7bb691a2f382148374ba7ca15f31c6b5c0e23eefa4fb4",
+    "version": "p7-sdk-physical-axes-v2",
+    "note": "FK uses SDK physical motor axes, independent of visual model corrections; the 1.2m stand is excluded."
+  }
+}

@@ -1,0 +1,100 @@
+<robot name="saodi_urdf">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.06" rpy="0 0 0" />
+      <mass value="1.55" />
+      <inertia
+        ixx="0.0045"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.0045"
+        iyz="0.0"
+        izz="0.0087" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.06" rpy="0 0 0" />
+      <geometry>
+        <box size="0.31 0.31 0.12" />
+      </geometry>
+      <material name="body_gray">
+        <color rgba="0.72 0.72 0.72 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.06" rpy="0 0 0" />
+      <geometry>
+        <box size="0.31 0.31 0.12" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="zuolun_Link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.12" />
+      <inertia
+        ixx="0.00004"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.0001"
+        iyz="0.0"
+        izz="0.0001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.056" />
+      </geometry>
+      <material name="wheel_black">
+        <color rgba="0.04 0.04 0.04 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.056" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="zuoluo_joint" type="fixed">
+    <origin xyz="-0.04716 0.113 0.0325" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="zuolun_Link" />
+  </joint>
+
+  <link name="youlun_Link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.12" />
+      <inertia
+        ixx="0.00004"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.0001"
+        iyz="0.0"
+        izz="0.0001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.056" />
+      </geometry>
+      <material name="wheel_black">
+        <color rgba="0.04 0.04 0.04 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.056" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="youlun_joint" type="fixed">
+    <origin xyz="-0.04716 -0.113 0.0325" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="youlun_Link" />
+  </joint>
+</robot>

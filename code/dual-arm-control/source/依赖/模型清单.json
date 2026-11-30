@@ -1,0 +1,171 @@
+[
+  {
+    "task": 1,
+    "training_package_date": "20261009",
+    "path": "components/cup-perception-v9/weights/best.pt",
+    "sha256": "ad2b1e27e2ba8e146c80697e1be53b9302e70e5fbb4b331c294f549c9899eafc",
+    "bytes": 5455066,
+    "runtime_config": "components/cup-perception-v9/runtime-config.json",
+    "config": {
+      "confidence_threshold": 0.3,
+      "weights_sha256": "ad2b1e27e2ba8e146c80697e1be53b9302e70e5fbb4b331c294f549c9899eafc",
+      "compatible_weights_sha256": [
+        "2c2872941cf47bad5e48c9a689b43e760b3f3cf1e7e3d725f3d536fc0c4e4179"
+      ],
+      "source": "training-only threshold-calibration.json"
+    },
+    "role": "B类检测器；不直接输出机器人动作",
+    "upstream": {
+      "repository": "https://github.com/NKU-ISAN-LAB/ccf-",
+      "commit": "c0a192d23b270ab855a3d2d1b0963a4b97b8126a",
+      "package": "artifacts/cup-perception-v9-20261009",
+      "upstream_recognize_sha256": "09b1eaae61df2cf091ff057041b377e978add0d3f17fa7838cc0f87269bd573e",
+      "local_changes": [
+        "RGB-D publisher adapted from local v7, keeping the existing task 1 state endpoint and calibrated scene output",
+        "local CPU runtime dependencies retained; upstream requirements and README preserved"
+      ],
+      "effect_validation": "deferred at operator request; no camera input or inference replay"
+    }
+  },
+  {
+    "task": 2,
+    "training_package_date": "20261008",
+    "path": "components/task2-cup-target/weights/best.pt",
+    "sha256": "f51e8527d8caec8f2608c2d4eb1c60c49bc5a6693b60e3ebddf1f6453af9fec5",
+    "bytes": 5460570,
+    "runtime_config": "components/task2-cup-target/runtime-config.json",
+    "config": {
+      "confidence_thresholds": {
+        "cup": 0.2,
+        "target": 0.25
+      },
+      "weights_sha256": "f51e8527d8caec8f2608c2d4eb1c60c49bc5a6693b60e3ebddf1f6453af9fec5",
+      "compatible_weights_sha256": [
+        "4b5037677b555a73b41f6d344cde0d5b2813f28c1cda0399589e85c9cfe838e1"
+      ],
+      "source": "Training-only per-class F1 threshold selection; not probability calibration",
+      "agnostic_nms": false,
+      "nms_iou": 0.45
+    },
+    "role": "B类检测器；不直接输出机器人动作",
+    "upstream": {
+      "repository": "https://github.com/NKU-ISAN-LAB/ccf-",
+      "commit": "a4340c0",
+      "artifact": "artifacts/task2-cup-target-yolo-20261008",
+      "deployed_at": "2026-10-09",
+      "weights_sha256": "f51e8527d8caec8f2608c2d4eb1c60c49bc5a6693b60e3ebddf1f6453af9fec5",
+      "recognize_sha256": "ac2b7fa4ebff23979bee65d62a78602da7cfc1504084ea25c9ee18f1448f1394",
+      "runtime": "Existing .perception-venv CPU packages reused without pip installs or changes",
+      "upstream_readme": "README.upstream.md"
+    }
+  },
+  {
+    "task": 2,
+    "training_package_date": "20261009",
+    "path": "components/task2-cup-covered-v2/weights/best.pt",
+    "sha256": "1a042dbd1ccd17368db53b763cb29c7088a27ca7c11ab8906f5b8a698366c51b",
+    "bytes": 5454298,
+    "runtime_config": "components/task2-cup-covered-v2/runtime-config.json",
+    "config": {
+      "confidence_threshold": 0.4,
+      "weights_sha256": "1a042dbd1ccd17368db53b763cb29c7088a27ca7c11ab8906f5b8a698366c51b",
+      "compatible_weights_sha256": [
+        "141f20523b622d30a7475443ec5db23df5e795a868b50ac6dc4ccfc866eeea42"
+      ],
+      "source": "training-only threshold-calibration.json"
+    },
+    "role": "B类检测器；不直接输出机器人动作",
+    "upstream": {
+      "repository": "https://github.com/NKU-ISAN-LAB/ccf-",
+      "commit": "8528985ec259714a9e8632cbfda317f54c0c5125",
+      "artifact": "artifacts/task2-cup-covered-yolo-v2-20261009",
+      "pulled_at": "2026-10-09",
+      "files_sha256": {
+        "requirements.txt": "138979e21b1c41186642648b37af5a3e954da9b81c1b0853f87113befd6cd749",
+        "checkpoint-selection.json": "e815129e4074ffa51379efd0979be7f3b04fd6d57425b824967837fbfee22cd4",
+        "review_failures.py": "71d7e8cf3e9f5cbc7e2a27aea53321ece8e23f24ae97101c45f2477a6ae4b234",
+        "negative-source-audit.json": "376019f7527c9b8ef6307016a4a57124971cbb5cdc77d79b58ba0a85f0440047",
+        "stress-report.json": "fe7a179543daa71283329bff2464e45ef2cf889580b71565b86d74a416944407",
+        "failure_0013_occluded.jpg": "7c152c1d9b511e0d450c9f69aba6c069d29c74f32148665a57717054c38b1c04",
+        "README.md": "407d39ca274521d553b929caa39987bb68e488019ffdf7eb26abfc38529a0e40",
+        "check_other_objects.py": "b1597ad95fc6679b7515ed4dcd5c335214657b0ec271870e2915d8f9cde36520",
+        "prior-open-cup-checks.json": "d35790e49d9fa6161c2c88d4f4ab043789e795b1a944b7821ba82b10b54ac413",
+        "evaluate.py": "7647fde1553d25ee5bf76aef18fd4bcc54d1564216b213d9da310364bab2893c",
+        "test_dataset.py": "aa0dcb2b944baf08b6f3233d509cb73bf0712819573aa15ffb4dfc8306333328",
+        "recognize.py": "3b999a7f3e10dd1516fe4ccb7c6e66ffb0a79e0e28b9adc2e03ff7602bf70601",
+        ".gitignore": "79fb2eef55cb32e365a471a359376e7a3c6d1114f96828b3ed27a681f0ce0e49",
+        "runtime-config.json": "0d6f24086cb7b7175bb23daa6f388d14e14a9764ead6521851d549914d7a1015",
+        "training-summary.json": "ff6c443ecb3adc9fe489ecfb00a6dd0e194aa1759b481fbe4c4be040b7cb6a3e",
+        "replay.json": "b86937ff5ff8005c5e3251a375a3220097bdf14066930c8150af43b04d245247",
+        "verify_export.py": "48a03c67baea56856ff024a9e3331050567d913f10592376274c42fe7e9cf432",
+        "evaluate_negatives.py": "24a8a5da69d07ea90b2de48ac2b11a4fe425a69cc3e449bdb26b327f8a2fc758",
+        "train.py": "d1457b8983a74185adac804e02eabb0cbf954ba76cd0e99915911ffd2eeb3dff",
+        "export-verification.json": "2d4bf9dda629a94702eb674722cbee7dd695c1cc458a9689145b9d3f8a915d2b",
+        "prepare.py": "65e39acef4c6a2ab5402830dba33792c057f2ddc13a264b008439f5233d3b9ee",
+        "select_checkpoint.py": "49576f46bd784d0aedb1e9354e3005af57007f3bbe651b5c9074dc8c283cd712",
+        "source-audit.json": "e0ed191c18fad778515e13c0c66044277a7f0e006fbb67d3aa0727a11bef3e53",
+        "full-frame-grid.jpg": "6248e62b1ec3e017a145118ee550958e1ed3eeed25ce3e964e40dc8e72372bf8",
+        "negative-checks.json": "9fda5f4d0e8b46caedacb073ddfd173c68f7a2d5d97e5454fe157cb5fa90cf9a",
+        "manual-label-review.jpg": "6415cb629d468b475d28a944123fc76c6d0bccafda8d433f69103413dbdcd161",
+        "annotation-audit.json": "cd023cedbc5331bfd092670cff4baa4893e2c9a95fca029a2556c05a34f1d28d",
+        "threshold-calibration.json": "e6c44e748f6e6335534f4e9f64160901c63798e687f7540091de5a456409a099",
+        "metrics.py": "51510ae3f8cd929f3f7bc2e8c2cb75ab2ae2c62710cb00e281b6e90e754ef787",
+        "training-args.yaml": "071d7fa17a2be34051e63558773423922b8bfb505e5f945c2a4a90000b01f390",
+        "calibrate.py": "e9901eef3d16a268ba8189694d8242503e8480203589a6ea3342ee157e9cf8d9",
+        "verification.json": "924a2e32d00f2c1401a6032c416a80ac630bea1f5e86d0fcd6c37b2705a46262",
+        "export_model.py": "98513f89971e2b7d44b5aead2723e2f7ae7fb2f7bc2a2a67320e6ffd50d3ec5e",
+        "test_runtime.py": "498a0851fd801301a0d1cf9ff9720f9bf235b3c8cf8f301b9ca65ab1087ccc62",
+        "other-object-checks.json": "d1c707c3ddbb9447a13161971e473c2184a43defb22bcfb72465bbf5ba078371",
+        "training-results.csv": "d241b089d7d9296c5d9b99812f85d0ac9b3bd15a553dde96626a6b495829bebc",
+        "weights/best.pt": "1a042dbd1ccd17368db53b763cb29c7088a27ca7c11ab8906f5b8a698366c51b",
+        "weights/best.onnx": "141f20523b622d30a7475443ec5db23df5e795a868b50ac6dc4ccfc866eeea42"
+      },
+      "local_runtime": "Existing .perception-venv CPU dependencies; upstream requirements preserved",
+      "activation": "Staged independently; not connected to online publisher or automatic tasks",
+      "label": "cup_covered",
+      "task2_expected_label": "cup_coverd",
+      "coordinate_semantics": "2D visible cup-cover regions; not a 3D grasp center"
+    }
+  },
+  {
+    "task": 3,
+    "training_package_date": "20261010",
+    "path": "components/task3-printer-button/weights/best.pt",
+    "sha256": "b10d38564f2a733bffc22d05e3253cfedbef9201de6f79a4f684701009f13449",
+    "bytes": 5473882,
+    "runtime_config": "components/task3-printer-button/runtime-config.json",
+    "config": {
+      "algorithm": "task3-printer-button-yolo11n-20261010",
+      "classes": {
+        "0": "label_printer",
+        "1": "button"
+      },
+      "confidence_thresholds": {
+        "label_printer": 0.475,
+        "button": 0.4
+      },
+      "weights_sha256": "b10d38564f2a733bffc22d05e3253cfedbef9201de6f79a4f684701009f13449",
+      "compatible_weights_sha256": [
+        "094477cc6d250942a2118aa74a8130b3c5826895002628da07b389657b371f43"
+      ],
+      "imgsz": 640,
+      "rect": false,
+      "agnostic_nms": false,
+      "predicted_printer_roi_proposal_threshold": 0.1,
+      "roi_max_count": 10,
+      "crop_policy": "square max(160, 1.8 * max predicted printer side), clipped to image",
+      "button_function": null,
+      "robot_motion_ready": false
+    },
+    "role": "B类检测器；不直接输出机器人动作",
+    "upstream": {
+      "repository": "https://github.com/NKU-ISAN-LAB/ccf-",
+      "commit": "769fc4b9c448b47a7029d35012f612730270abc5",
+      "package": "artifacts/task3-label-printer-button-yolo-20261010",
+      "upstream_recognize_sha256": "5ec666636c119ec1aefaeef8596635420421cc208968aed77b517877ca34fddf",
+      "local_changes": [
+        "Separate RGB-D publisher and explicit label_printer -> printer adapter; original recognize.py, weights and runtime-config.json unchanged"
+      ]
+    }
+  }
+]

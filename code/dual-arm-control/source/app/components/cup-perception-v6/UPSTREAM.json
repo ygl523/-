@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/NKU-ISAN-LAB/ccf-",
+  "commit": "5849e1c9a3ea545a6efe73f01170e2e4a6ee0439",
+  "package": "artifacts/cup-perception-v6-20261008",
+  "imported_at": "2026-10-08T18:17:27.247473+08:00",
+  "upstream_recognize_sha256": "520ba6670502069c7dd499837841f07729449006eb16cbe6e297ee7ac51a0a0a",
+  "local_changes": [
+    "camera serial retained as provenance only",
+    "local tested dependency pins; upstream pins and README retained",
+    "local color-stream publisher and dashboard integration",
+    "separate replay output and identity metadata checks",
+    "temporary publisher follows existing supervisor lifetime during live upgrade"
+  ]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CCF · 机器人总系统</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/examples/jsm/":"/vendor/three/examples/jsm/","urdf-loader":"/vendor/curdf/URDFLoader.js"}}</script>
+</head>
+<body>
+  <header>
+    <div><div class="eyebrow">ISAN-LAB / CCF REMOTE LAB</div><h1>机器人总系统 <span>01</span></h1></div>
+    <div class="header-status"><a class="pill" href="#hand-control">灵巧手实机控制 ↓</a><a class="pill" href="http://127.0.0.1:8780/hand-poses.html" target="_blank" rel="noopener">手部完整工作台 ↗</a><a class="pill" href="http://127.0.0.1:8766/" target="_blank" rel="noopener">关节控制台 ↗</a><span class="pill readonly">手部受限控制 · 机械臂只读</span><span id="connection" class="pill">连接中</span><time id="clock"></time></div>
+  </header>
+  <main>
+    <section class="panel" aria-label="第一次使用说明" style="margin-bottom:20px;padding:16px 18px">
+      <h2>第一次使用，从这里开始</h2>
+      <p style="margin-top:8px;color:var(--muted)">先看下方三路相机是否“3 / 3 在线”，再看右侧关节状态。相机显示实景；模型里标为“未接入”的关节只是示意，手部角度是根据读数估算的。</p>
+      <p style="margin-top:6px;color:var(--muted)">三路相机下方已接入右手实机控制：确认现场条件 → 接管右手 → 调整食指目标 → 执行到实机。姿势播放和本地关节预览只改变屏幕示意。当前仅开放食指单步微调，整手姿势尚未通过验证。</p>
+    </section>
+    <section class="camera-section" aria-label="三路相机">
+      <div class="section-heading"><h2>相机视野 <small id="camera-count">— / 3 在线</small></h2><p>按序列号选择 · 安装位置未标定 · 画面预览最高 5 fps</p></div>
+      <div id="cameras" class="camera-grid"></div>
+    </section>
+    <section id="hand-control" class="panel" aria-label="灵巧手实机控制" style="margin:20px 0;padding:14px">
+      <div class="panel-heading"><h2>灵巧手实机控制</h2><a href="http://127.0.0.1:8780/hand-poses.html" target="_blank" rel="noopener">打开完整工作台 ↗</a></div>
+      <iframe src="http://127.0.0.1:8780/hand-poses.html?embed=1" title="右手实机反馈、接管、单步控制与停止" style="width:100%;height:600px;border:0;background:#101d18;border-radius:12px"></iframe>
+      <p style="color:var(--muted);font-size:13px">控制区空白时，请检查 8780 连接。刷新总界面不会自动恢复控制权。现场危险情况请使用物理急停。</p>
+    </section>
+    <section class="panel perception-panel" aria-label="杯筒识别结果">
+      <div class="panel-heading"><div><h2>杯筒与杯子识别</h2><p>Gemini 335L · 当前相机原始像素 · 每秒更新</p></div><span id="perception-badge" class="pill warning" role="status">等待识别</span></div>
+      <div class="perception-layout">
+        <div class="perception-view"><img id="perception-image" class="hidden" alt="杯筒与露出杯子的实时识别标注"><div id="perception-overlay" class="camera-overlay">正在连接识别服务…</div></div>
+        <div class="perception-details">
+          <dl class="perception-metrics">
+            <div><dt>杯筒粗检 · YOLO</dt><dd id="perception-coarse">—</dd></div>
+            <div><dt>杯筒特征验证</dt><dd id="perception-dispenser">—</dd></div>
+            <div><dt>露出杯子验证</dt><dd id="perception-cup">—</dd></div>
+            <div><dt>杯底边缘候选点 · 像素</dt><dd id="perception-point">—</dd></div>
+          </dl>
+          <p id="perception-reason" class="perception-reason">等待当前画面的识别结果。</p>
+          <div class="perception-legend"><span class="coarse">青框：杯筒粗检</span><span class="dispenser">绿线：杯筒验证通过</span><span class="cup">黄线：露出杯子</span><span class="rim">红十字：杯底候选点</span></div>
+          <p id="perception-meta" class="perception-meta">暂无新鲜识别帧</p>
+          <p class="perception-note">仅二维识别。深度尚未配准，不提供三维抓取坐标，也不触发机械臂动作。</p>
+        </div>
+      </div>
+    </section>
+    <section class="robot-layout">
+      <div class="panel model-panel">
+        <div class="panel-heading"><div><h2>P7 双臂 + O6 双手</h2><p id="model-info">载入官方 URDF 与网格…</p></div><button id="recenter" type="button">复位视角</button></div>
+        <div id="viewer">
+          <div id="viewer-notice" class="viewer-notice">模型加载中</div>
+          <div id="model-progress">正在准备三维场景…</div>
+          <div class="viewer-help">拖动旋转 · 滚轮缩放 · 右键平移<br>X 前 / Y 左 / Z 上 · 单位 m</div>
+        </div>
+        <div class="model-toolbar">
+          <label><input id="preview-mode" type="checkbox"> 本地关节预览 <span>仅改变画面，不控制机器人</span></label>
+          <button id="reset-preview" type="button" disabled>重置预览姿态</button>
+        </div>
+        <p class="footnote">相机外参尚未标定，因此不在机器人模型上猜测相机位置。当前画面不代表碰撞检测或运动安全确认。</p>
+      </div>
+      <aside class="panel joint-panel">
+        <div class="panel-heading"><h2>关节状态</h2><span id="joint-badge" class="pill warning">未接入</span></div>
+        <div id="joint-status" class="joint-status">等待状态接口…</div>
+        <div class="joint-meta"><span id="joint-coverage">0 / 26 反馈</span><span id="joint-age">更新时间 —</span></div>
+        <div id="joint-groups" class="joint-groups"></div>
+      </aside>
+    </section>
+    <footer><span id="system-info">读取远程环境…</span><span>远程采集 / 本地浏览器渲染 / SSH 加密转发</span></footer>
+  </main>
+  <script type="module" src="/dashboard.js?v=20260924-perception2"></script>
+  <script type="module" src="/perception.js?v=20260924-perception2"></script>
+</body>
+</html>

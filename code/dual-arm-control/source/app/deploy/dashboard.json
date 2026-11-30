@@ -1,0 +1,49 @@
+{
+  "model": "p7_i1_o6_bimanual",
+  "joint_state_file": "reports/joint-state.json",
+  "joint_stale_after_s": 2.0,
+  "cameras": [
+    {
+      "serial": "CP2L8630008L",
+      "label": "Gemini 335L",
+      "mount": "本机 USB 直连 · 安装位置待确认",
+      "port": 8771,
+      "fps": 10,
+      "preview_rotation_deg": 0,
+      "preview_rotation_source": "2026-10-21 当前机器连接配置；方向待核对",
+      "startup_delay_s": 0
+    },
+    {
+      "serial": "AY6M86300B4",
+      "label": "Gemini 2 · A",
+      "mount": "本机 USB 直连 · 安装位置待确认",
+      "preview_rotation_deg": 0,
+      "port": 8772,
+      "fps": 10,
+      "preview_rotation_source": "2026-10-21 当前机器连接配置；方向待核对",
+      "startup_delay_s": 2
+    },
+    {
+      "serial": "AY6M863006F",
+      "label": "Gemini 2 · B",
+      "mount": "本机 USB 直连 · 安装位置待确认",
+      "preview_rotation_deg": 0,
+      "port": 8773,
+      "fps": 10,
+      "preview_rotation_source": "2026-10-21 当前机器连接配置；方向待核对",
+      "startup_delay_s": 4
+    }
+  ],
+  "verified_at": null,
+  "evidence": "当前机器 USB 枚举；尚未验证安装关系及手眼标定",
+  "cup_perception": {
+    "enabled": false,
+    "python": ".perception-venv/bin/python",
+    "algorithm_root": "components/cup-perception-v2",
+    "detector_root": "components/cup-detector",
+    "camera_port": 8771,
+    "serial": "CP2L8630008L",
+    "port": 8774,
+    "disabled_reason": "旧v2后端保留，当前pipeline使用独立v6杯沿识别发布器"
+  }
+}

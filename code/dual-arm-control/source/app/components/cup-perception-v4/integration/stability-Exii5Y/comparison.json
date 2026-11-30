@@ -1,0 +1,308 @@
+{
+  "frames": 30,
+  "before_valid": 0,
+  "after_valid": 30,
+  "records": [
+    {
+      "frame": "frame-000",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 36,
+      "cup_ncc": 0.9565736055374146
+    },
+    {
+      "frame": "frame-001",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 40,
+      "cup_ncc": 0.9508436918258667
+    },
+    {
+      "frame": "frame-002",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 43,
+      "cup_ncc": 0.9596369862556458
+    },
+    {
+      "frame": "frame-003",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 43,
+      "cup_ncc": 0.9522391557693481
+    },
+    {
+      "frame": "frame-004",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 42,
+      "cup_ncc": 0.9478304386138916
+    },
+    {
+      "frame": "frame-005",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 44,
+      "cup_ncc": 0.9568204879760742
+    },
+    {
+      "frame": "frame-006",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 39,
+      "cup_ncc": 0.9588205814361572
+    },
+    {
+      "frame": "frame-007",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 40,
+      "cup_ncc": 0.962094247341156
+    },
+    {
+      "frame": "frame-008",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 39,
+      "cup_ncc": 0.9575760364532471
+    },
+    {
+      "frame": "frame-009",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 43,
+      "cup_ncc": 0.9474381804466248
+    },
+    {
+      "frame": "frame-010",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 41,
+      "cup_ncc": 0.9547082781791687
+    },
+    {
+      "frame": "frame-011",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 41,
+      "cup_ncc": 0.9594451785087585
+    },
+    {
+      "frame": "frame-012",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 35,
+      "cup_ncc": 0.9578267335891724
+    },
+    {
+      "frame": "frame-013",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 41,
+      "cup_ncc": 0.9561901688575745
+    },
+    {
+      "frame": "frame-014",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 41,
+      "cup_ncc": 0.9529247283935547
+    },
+    {
+      "frame": "frame-015",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 41,
+      "cup_ncc": 0.9404905438423157
+    },
+    {
+      "frame": "frame-016",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 49,
+      "cup_ncc": 0.9563717842102051
+    },
+    {
+      "frame": "frame-017",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 40,
+      "cup_ncc": 0.9593061804771423
+    },
+    {
+      "frame": "frame-018",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 41,
+      "cup_ncc": 0.9491289854049683
+    },
+    {
+      "frame": "frame-019",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 43,
+      "cup_ncc": 0.9561998248100281
+    },
+    {
+      "frame": "frame-020",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 43,
+      "cup_ncc": 0.9458162784576416
+    },
+    {
+      "frame": "frame-021",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 42,
+      "cup_ncc": 0.9580138325691223
+    },
+    {
+      "frame": "frame-022",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 42,
+      "cup_ncc": 0.9554489850997925
+    },
+    {
+      "frame": "frame-023",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 40,
+      "cup_ncc": 0.9608160853385925
+    },
+    {
+      "frame": "frame-024",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 36,
+      "cup_ncc": 0.954072892665863
+    },
+    {
+      "frame": "frame-025",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 45,
+      "cup_ncc": 0.9570899605751038
+    },
+    {
+      "frame": "frame-026",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 39,
+      "cup_ncc": 0.953151524066925
+    },
+    {
+      "frame": "frame-027",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "insufficient_feature_matches",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 41,
+      "cup_ncc": 0.9533713459968567
+    },
+    {
+      "frame": "frame-028",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 41,
+      "cup_ncc": 0.9583642482757568
+    },
+    {
+      "frame": "frame-029",
+      "before_valid": false,
+      "after_valid": true,
+      "before_context_reason": "weak_geometric_consensus",
+      "after_context_reason": null,
+      "after_cup_reason": null,
+      "context_inliers": 41,
+      "cup_ncc": 0.9564463496208191
+    }
+  ],
+  "note": "Current static scene replay only; not general detection accuracy"
+}

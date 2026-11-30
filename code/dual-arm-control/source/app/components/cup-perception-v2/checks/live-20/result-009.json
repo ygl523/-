@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "method": "reference_sift_ransac_appearance_verification",
+  "scope": "Same cup print, dispenser and approximately the same viewpoint; not a general cup detector",
+  "image_size_wh": [
+    640,
+    480
+  ],
+  "coordinate_frame": "color_image_pixels",
+  "objects": {
+    "dispenser": {
+      "detected": true,
+      "reason": null,
+      "unique_matches": 48,
+      "inliers": 46,
+      "inlier_fraction": 0.9583333333333334,
+      "appearance_ncc": 0.9952845192063627,
+      "geometric_residual_p95_px": 1.0752880235948055,
+      "polygon_px": [
+        [
+          2.0979186732466335,
+          0.15504019899095212
+        ],
+        [
+          173.93744330781976,
+          0.11271608212258949
+        ],
+        [
+          212.93895130052954,
+          153.95943790285745
+        ],
+        [
+          228.93165154341375,
+          184.92657789007762
+        ],
+        [
+          237.93309739449452,
+          224.8870434036306
+        ],
+        [
+          224.9508859668115,
+          247.8687834042961
+        ],
+        [
+          196.97824021574345,
+          252.87100839525644
+        ],
+        [
+          112.0558224090179,
+          245.89845535741807
+        ],
+        [
+          78.08336108598158,
+          228.92268268989355
+        ],
+        [
+          74.08340201452043,
+          213.93766191634052
+        ],
+        [
+          86.06556215672643,
+          186.95989997136437
+        ],
+        [
+          66.07585568774395,
+          152.99654325486367
+        ]
+      ],
+      "reference_to_image_affine": [
+        [
+          0.9990670036893786,
+          0.00024607044690908497,
+          0.09978466586787607
+        ],
+        [
+          -0.00024607044690908497,
+          0.9990670036893786,
+          0.15553233988477028
+        ]
+      ],
+      "scale": 0.9990670339929837,
+      "rotation_deg": -0.014111964196223667
+    },
+    "exposed_cup": {
+      "detected": true,
+      "reason": null,
+      "unique_matches": 11,
+      "inliers": 11,
+      "inlier_fraction": 1.0,
+      "appearance_ncc": 0.99453263570743,
+      "geometric_residual_p95_px": 0.40652482905900444,
+      "polygon_px": [
+        [
+          122.00925941223676,
+          245.99324594160194
+        ],
+        [
+          146.9387095491384,
+          249.00099608645385
+        ],
+        [
+          168.87895322116793,
+          248.01780896780394
+        ],
+        [
+          209.7695946631142,
+          243.05775220494715
+        ],
+        [
+          210.7598155914116,
+          254.02819375958228
+        ],
+        [
+          196.79057601329419,
+          265.9862984935521
+        ],
+        [
+          178.83423579511896,
+          274.9500812647243
+        ],
+        [
+          160.88620826107265,
+          270.9495524426123
+        ],
+        [
+          139.94833482491353,
+          263.9553410949433
+        ],
+        [
+          126.98977816679536,
+          254.97173576930987
+        ]
+      ],
+      "reference_to_image_affine": [
+        [
+          0.9972547379449476,
+          -0.0006394372406823626,
+          0.5014829441610177
+        ],
+        [
+          0.0006394372406823626,
+          0.9972547379449476,
+          0.5905690637816113
+        ]
+      ],
+      "scale": 0.9972549429477052,
+      "rotation_deg": 0.03673790531110853
+    }
+  },
+  "candidate_valid_2d": true,
+  "visible_lower_rim_uv": [
+    177.83889936889608,
+    271.95767761364885
+  ],
+  "camera_surface_xyz_m": null,
+  "robot_surface_xyz_m": null,
+  "grasp_pose": null,
+  "robot_motion_ready": false,
+  "reasons": [],
+  "cup_dispenser_consistency_px": 0.19001335541334874,
+  "lower_rim_appearance_ncc": 0.9954714739666125,
+  "anchor_semantics": "Approximate midpoint on visible lower cup rim, NOT the hidden cup-bottom center, grasp center, or TCP",
+  "annotation_uncertainty_px": 5.0,
+  "inference_ms": 55.74,
+  "source_frame_id": 49253,
+  "source_camera_serial": "CP2L863000KL",
+  "observed_at_unix": 1790048683.1076477,
+  "same_capture_pair": true,
+  "pair_skew_ms": 0,
+  "source_image_sha256": "0d1ae0b97efbc57c3168b7119de48818b355d2086aca1147df15de624877dcef",
+  "stable_2d": true,
+  "stability_samples": 3,
+  "stability_max_deviation_px": 0.11391655671661738,
+  "stability_reason": null,
+  "surface_measurement": {
+    "valid": false,
+    "reason": "depth_not_aligned_to_color_and_no_registration_available",
+    "camera_surface_xyz_m": null,
+    "robot_surface_xyz_m": null,
+    "grasp_pose": null,
+    "robot_motion_ready": false
+  }
+}

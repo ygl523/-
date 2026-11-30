@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-09-20",
+  "clone_depth": 1,
+  "repositories": [
+    {"name": "linker-sim-assets", "url": "https://github.com/linker-bot/linker-sim-assets.git", "commit": "321a1afc4db70ec5366eafc556f03626e6e848ba"},
+    {"name": "linkerbot-python-sdk", "url": "https://github.com/linker-bot/linkerbot-python-sdk.git", "commit": "1833783742224dc891c0b19c8324ba1a3a1e405b"},
+    {"name": "linkerhand-ros2-sdk", "url": "https://github.com/linker-bot/linkerhand-ros2-sdk.git", "commit": "65f34615b309060ef686e2e5d5632b9427e7cb80"}
+  ],
+  "virtualenv_bootstrap": {
+    "url": "https://bootstrap.pypa.io/virtualenv/3.12/virtualenv.pyz",
+    "sha256": "2dfdb6785b762b8a7a7a31d413c16516aa785552d05f61435b072fde1cb340cc"
+  }
+}

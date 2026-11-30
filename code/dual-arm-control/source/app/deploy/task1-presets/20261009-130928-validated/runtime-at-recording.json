@@ -1,0 +1,840 @@
+{
+  "recorded_at": "2026-10-09T13:09:51.038254+08:00",
+  "task1_pid": 612350,
+  "task1_worker_active": false,
+  "reference_grasp_z_m": -0.09110540476548412,
+  "arm": {
+    "pid": 336405,
+    "simulated": false,
+    "control_version": "task-control-v3-feedback-sync",
+    "control_mode": "task",
+    "wrist_trajectory_mode": "position_stream_neutral_velocity",
+    "synchronization": {
+      "available": true,
+      "mode": "feedback_common_progress",
+      "soft_error_deg": 1.0,
+      "pause_error_deg": 3.0000000000000004,
+      "active": false,
+      "latest": {
+        "rate": 1.0,
+        "progress": 1.0,
+        "limiting_joint": null,
+        "max_tracking_error_deg": 0.42523605702965794,
+        "peak_tracking_error_deg": 3.598740614063093,
+        "limited_time_s": 1.1900962359995901,
+        "elapsed_s": 1.4630694589995983,
+        "remaining_nominal_s": 0.0
+      }
+    },
+    "coordinate_frame": "motor_rad",
+    "allowed_sides": [
+      "left",
+      "right"
+    ],
+    "observe_sides": [
+      "left",
+      "right"
+    ],
+    "enable_policy": "all_joints",
+    "enable_group": [
+      "arm_left_L1_Joint",
+      "arm_left_L2_Joint",
+      "arm_left_L3_Joint",
+      "arm_left_L4_Joint",
+      "arm_left_L5_Joint",
+      "arm_left_L6_Joint",
+      "arm_left_L7_Joint",
+      "arm_right_R1_Joint",
+      "arm_right_R2_Joint",
+      "arm_right_R3_Joint",
+      "arm_right_R4_Joint",
+      "arm_right_R5_Joint",
+      "arm_right_R6_Joint",
+      "arm_right_R7_Joint"
+    ],
+    "all_enabled": true,
+    "arms": {
+      "left": {
+        "joint_names": [
+          "arm_left_L1_Joint",
+          "arm_left_L2_Joint",
+          "arm_left_L3_Joint",
+          "arm_left_L4_Joint",
+          "arm_left_L5_Joint",
+          "arm_left_L6_Joint",
+          "arm_left_L7_Joint"
+        ],
+        "positions": [
+          0.0012463594321161509,
+          0.04705006629228592,
+          -0.1161564439535141,
+          -0.062233224511146545,
+          0.15026621520519257,
+          -0.028801403830014394,
+          -0.027656977187762166
+        ],
+        "enabled": true,
+        "fresh": true
+      },
+      "right": {
+        "joint_names": [
+          "arm_right_R1_Joint",
+          "arm_right_R2_Joint",
+          "arm_right_R3_Joint",
+          "arm_right_R4_Joint",
+          "arm_right_R5_Joint",
+          "arm_right_R6_Joint",
+          "arm_right_R7_Joint"
+        ],
+        "positions": [
+          0.013374394737184048,
+          0.026868632063269615,
+          0.006583334878087044,
+          -0.011749867349863052,
+          -0.0938815176486969,
+          -0.1905470359349959,
+          -0.1333257038223845
+        ],
+        "enabled": true,
+        "fresh": true
+      }
+    },
+    "parameters": {
+      "speed_percent": 10,
+      "acceleration_percent": 10,
+      "arrival_tolerance_deg": 0.2,
+      "arrival_timeout_s": 0.0
+    },
+    "motion_limits": {
+      "target_range": "joint_limits",
+      "multiple_enabled": true,
+      "feedback_age_s": 0.5
+    },
+    "speed_control": {
+      "available": true,
+      "min_percent": 1,
+      "max_percent": 100,
+      "default_percent": 10,
+      "maximum_basis": "model/protocol"
+    },
+    "tracking_fault_recovery": {
+      "available": true,
+      "fault": null
+    },
+    "closed": false,
+    "error": null,
+    "deadline_unix": null,
+    "lease_active": false,
+    "sequence": 13,
+    "enabled": [
+      "arm_left_L1_Joint",
+      "arm_left_L2_Joint",
+      "arm_left_L3_Joint",
+      "arm_left_L4_Joint",
+      "arm_left_L5_Joint",
+      "arm_left_L6_Joint",
+      "arm_left_L7_Joint",
+      "arm_right_R1_Joint",
+      "arm_right_R2_Joint",
+      "arm_right_R3_Joint",
+      "arm_right_R4_Joint",
+      "arm_right_R5_Joint",
+      "arm_right_R6_Joint",
+      "arm_right_R7_Joint"
+    ],
+    "moving": false,
+    "motion": null,
+    "last_move_result": {
+      "reached": true,
+      "targets": {
+        "arm_left_L1_Joint": -0.0007430219557136297,
+        "arm_left_L2_Joint": 0.0469541922211647,
+        "arm_left_L3_Joint": -0.1161775067448616,
+        "arm_left_L4_Joint": -0.06270147114992142,
+        "arm_left_L5_Joint": 0.15027685463428497,
+        "arm_left_L6_Joint": -0.028801403830014394,
+        "arm_left_L7_Joint": -0.028038452735179575
+      },
+      "measured": {
+        "arm_left_L1_Joint": -0.0003595267771743238,
+        "arm_left_L2_Joint": 0.04697816073894501,
+        "arm_left_L3_Joint": -0.11599665135145187,
+        "arm_left_L4_Joint": -0.06335175037384033,
+        "arm_left_L5_Joint": 0.15022359788417816,
+        "arm_left_L6_Joint": -0.028419928282596985,
+        "arm_left_L7_Joint": -0.027275501640344757
+      },
+      "synchronization": {
+        "rate": 1.0,
+        "progress": 1.0,
+        "limiting_joint": null,
+        "max_tracking_error_deg": 0.42523605702965794,
+        "peak_tracking_error_deg": 3.598740614063093,
+        "limited_time_s": 1.1900962359995901,
+        "elapsed_s": 1.4630694589995983,
+        "remaining_nominal_s": 0.0
+      }
+    },
+    "stopped_reason": "操作员停止任务，保持全部已使能关节",
+    "timestamp_unix": 1791522591.0638552,
+    "joints": {
+      "arm_left_L1_Joint": {
+        "position": 0.0012463594321161509,
+        "position_timestamp_unix": 1791522590.9980743,
+        "timestamp_unix": 1791522590.9980743,
+        "enabled": true,
+        "enabled_timestamp_unix": 1791522590.998287,
+        "velocity": 0.023968450725078583,
+        "velocity_timestamp_unix": 1791522590.998756,
+        "torque": 0.14891155064105988,
+        "torque_timestamp_unix": 1791522590.9990528,
+        "temperature": 31.2158260345459,
+        "temperature_timestamp_unix": 1791522590.9995217,
+        "limits": [
+          -2.91,
+          2.91
+        ],
+        "max_speed_deg_s": 599.8868115019719,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": 0.0012463594321161509,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_left_L2_Joint": {
+        "position": 0.04705006629228592,
+        "position_timestamp_unix": 1791522590.999884,
+        "timestamp_unix": 1791522590.999884,
+        "enabled": true,
+        "enabled_timestamp_unix": 1791522591.000209,
+        "velocity": -0.07190535217523575,
+        "velocity_timestamp_unix": 1791522591.0006711,
+        "torque": 0.7946624159812927,
+        "torque_timestamp_unix": 1791522591.0010605,
+        "temperature": 31.56967544555664,
+        "temperature_timestamp_unix": 1791522591.0015235,
+        "limits": [
+          -0.07,
+          3.2
+        ],
+        "max_speed_deg_s": 599.8868115019719,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": 0.04705006629228592,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_left_L3_Joint": {
+        "position": -0.1161564439535141,
+        "position_timestamp_unix": 1791522591.001812,
+        "timestamp_unix": 1791522591.001812,
+        "enabled": true,
+        "enabled_timestamp_unix": 1791522591.0021172,
+        "velocity": 0.03195793554186821,
+        "velocity_timestamp_unix": 1791522591.0025933,
+        "torque": -0.3706495463848114,
+        "torque_timestamp_unix": 1791522591.002959,
+        "temperature": 32.94046401977539,
+        "temperature_timestamp_unix": 1791522591.0032809,
+        "limits": [
+          -2.69,
+          2.69
+        ],
+        "max_speed_deg_s": 521.3915935690491,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": -0.1161564439535141,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_left_L4_Joint": {
+        "position": -0.062233224511146545,
+        "position_timestamp_unix": 1791522591.0037618,
+        "timestamp_unix": 1791522591.0037618,
+        "enabled": true,
+        "enabled_timestamp_unix": 1791522591.0041285,
+        "velocity": -0.01065264455974102,
+        "velocity_timestamp_unix": 1791522591.0045216,
+        "torque": 0.09513377398252487,
+        "torque_timestamp_unix": 1791522591.004822,
+        "temperature": 35.384033203125,
+        "temperature_timestamp_unix": 1791522591.0053005,
+        "limits": [
+          -2.06,
+          2.05
+        ],
+        "max_speed_deg_s": 521.3915935690491,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": -0.06225452944636345,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_left_L5_Joint": {
+        "position": 0.15026621520519257,
+        "position_timestamp_unix": 1791522591.005685,
+        "timestamp_unix": 1791522591.005685,
+        "enabled": true,
+        "enabled_timestamp_unix": 1791522591.005956,
+        "velocity": -0.01065264455974102,
+        "velocity_timestamp_unix": 1791522591.0065138,
+        "torque": 0.013902440667152405,
+        "torque_timestamp_unix": 1791522591.0068035,
+        "temperature": 33.991397857666016,
+        "temperature_timestamp_unix": 1791522591.0071409,
+        "limits": [
+          -2.69,
+          2.69
+        ],
+        "max_speed_deg_s": 521.3915935690491,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": 0.15024489164352417,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_left_L6_Joint": {
+        "position": -0.028801403830014394,
+        "velocity": -0.0024420024420024333,
+        "torque": -0.6471306471306448,
+        "motor_status": 1,
+        "enabled": true,
+        "fault": 0,
+        "temperature": 31,
+        "timestamp_unix": 1791522591.0598848,
+        "enabled_timestamp_unix": 1791522591.0598848,
+        "limits": [
+          -1.59,
+          1.59
+        ],
+        "max_speed_deg_s": 419.9780638308934,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": -0.028038452735179575,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_left_L7_Joint": {
+        "position": -0.027656977187762166,
+        "velocity": -0.0024420024420024333,
+        "torque": -0.37851037851037717,
+        "motor_status": 1,
+        "enabled": true,
+        "fault": 0,
+        "temperature": 32,
+        "timestamp_unix": 1791522591.0601969,
+        "enabled_timestamp_unix": 1791522591.0601969,
+        "limits": [
+          -1.59,
+          1.59
+        ],
+        "max_speed_deg_s": 419.9780638308934,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": -0.027656977187762166,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_right_R1_Joint": {
+        "position": 0.013374394737184048,
+        "position_timestamp_unix": 1791522590.9887466,
+        "timestamp_unix": 1791522590.9887466,
+        "enabled": true,
+        "enabled_timestamp_unix": 1791522590.9891324,
+        "velocity": 0.0,
+        "velocity_timestamp_unix": 1791522590.9895065,
+        "torque": 0.9241477847099304,
+        "torque_timestamp_unix": 1791522590.9898543,
+        "temperature": 30.721452713012695,
+        "temperature_timestamp_unix": 1791522590.9902368,
+        "limits": [
+          -2.91,
+          2.91
+        ],
+        "max_speed_deg_s": 599.8868115019719,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": 0.013374394737184048,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_right_R2_Joint": {
+        "position": 0.026868632063269615,
+        "position_timestamp_unix": 1791522590.990625,
+        "timestamp_unix": 1791522590.990625,
+        "enabled": true,
+        "enabled_timestamp_unix": 1791522590.9910607,
+        "velocity": 0.047936901450157166,
+        "velocity_timestamp_unix": 1791522590.9913647,
+        "torque": -0.5525285601615906,
+        "torque_timestamp_unix": 1791522590.9917197,
+        "temperature": 31.575193405151367,
+        "temperature_timestamp_unix": 1791522590.9921317,
+        "limits": [
+          -3.2,
+          0.07
+        ],
+        "max_speed_deg_s": 599.8868115019719,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": 0.026916570961475372,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_right_R3_Joint": {
+        "position": 0.006583334878087044,
+        "position_timestamp_unix": 1791522590.9924915,
+        "timestamp_unix": 1791522590.9924915,
+        "enabled": true,
+        "enabled_timestamp_unix": 1791522590.9928632,
+        "velocity": -0.01065264455974102,
+        "velocity_timestamp_unix": 1791522590.993255,
+        "torque": 0.2378247231245041,
+        "torque_timestamp_unix": 1791522590.9936254,
+        "temperature": 33.48642349243164,
+        "temperature_timestamp_unix": 1791522590.9940565,
+        "limits": [
+          -2.69,
+          2.69
+        ],
+        "max_speed_deg_s": 521.3915935690491,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": 0.006562029477208853,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_right_R4_Joint": {
+        "position": -0.011749867349863052,
+        "position_timestamp_unix": 1791522590.994396,
+        "timestamp_unix": 1791522590.994396,
+        "enabled": true,
+        "enabled_timestamp_unix": 1791522590.994706,
+        "velocity": 0.03195793554186821,
+        "velocity_timestamp_unix": 1791522590.995137,
+        "torque": -0.2617901861667633,
+        "torque_timestamp_unix": 1791522590.9955976,
+        "temperature": 33.602474212646484,
+        "temperature_timestamp_unix": 1791522590.9960618,
+        "limits": [
+          -2.05,
+          2.05
+        ],
+        "max_speed_deg_s": 521.3915935690491,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": 1,
+        "target_rad": -0.011760519817471504,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_right_R5_Joint": {
+        "position": -0.0938815176486969,
+        "position_timestamp_unix": 1791522590.996304,
+        "timestamp_unix": 1791522590.996304,
+        "enabled": true,
+        "enabled_timestamp_unix": 1791522590.9967706,
+        "velocity": -0.02130528911948204,
+        "velocity_timestamp_unix": 1791522590.997096,
+        "torque": 0.18988528847694397,
+        "torque_timestamp_unix": 1791522590.997565,
+        "temperature": 35.637908935546875,
+        "temperature_timestamp_unix": 1791522590.997901,
+        "limits": [
+          -2.69,
+          2.69
+        ],
+        "max_speed_deg_s": 521.3915935690491,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": -0.0938708633184433,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_right_R6_Joint": {
+        "position": -0.1905470359349959,
+        "velocity": -0.0024420024420024333,
+        "torque": -0.20757020757020683,
+        "motor_status": 1,
+        "enabled": true,
+        "fault": 0,
+        "temperature": 34,
+        "timestamp_unix": 1791522591.062136,
+        "enabled_timestamp_unix": 1791522591.062136,
+        "limits": [
+          -1.59,
+          1.59
+        ],
+        "max_speed_deg_s": 419.9780638308934,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": 1,
+        "target_rad": -0.1905470359349959,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      },
+      "arm_right_R7_Joint": {
+        "position": -0.1333257038223845,
+        "velocity": 0.0024420024420024333,
+        "torque": 0.30525030525030417,
+        "motor_status": 1,
+        "enabled": true,
+        "fault": 0,
+        "temperature": 33,
+        "timestamp_unix": 1791522591.0625455,
+        "enabled_timestamp_unix": 1791522591.0625455,
+        "limits": [
+          -1.59,
+          1.59
+        ],
+        "max_speed_deg_s": 419.9780638308934,
+        "max_acceleration_deg_s2": 2864.7889756541163,
+        "model_sign": -1,
+        "target_rad": -0.1333257038223845,
+        "locked": false,
+        "lock_reason": null,
+        "fresh": true
+      }
+    },
+    "feedback_diagnostics": {
+      "tick_count": 227354,
+      "max_tick_gap_s": 0.14192898300007073,
+      "max_tick_duration_s": 0.12182286200004455,
+      "loop_gaps_over_200ms": 0,
+      "sample_rejections": 0,
+      "clock_steps_over_50ms": 0,
+      "channels": {
+        "can2": {
+          "frames": 2429119,
+          "last_receive_monotonic": 14429.974710597,
+          "max_delivery_gap_s": 0.13184386400007497,
+          "max_kernel_age_s": 0.004029512405395508,
+          "min_kernel_age_s": 1.0728836059570312e-05,
+          "future_frames": 0
+        },
+        "can3": {
+          "frames": 2433919,
+          "last_receive_monotonic": 14429.972367984,
+          "max_delivery_gap_s": 0.13179993300036585,
+          "max_kernel_age_s": 0.005898237228393555,
+          "min_kernel_age_s": 1.1920928955078125e-05,
+          "future_frames": 0
+        }
+      }
+    }
+  },
+  "hand": {
+    "mode": "hardware",
+    "side": "left",
+    "identity": {
+      "serial": "LHO6-04-347-L-Z-1-D",
+      "firmware": [
+        3,
+        0,
+        4
+      ],
+      "channel": "can1",
+      "can_id": 40
+    },
+    "profile": {
+      "name": "左手六通道驱动直达控制",
+      "channel_limits": [
+        {
+          "index": 0,
+          "name": "thumb_flex",
+          "label": "拇指屈伸",
+          "min_raw": 0,
+          "max_raw": 255
+        },
+        {
+          "index": 1,
+          "name": "thumb_abd",
+          "label": "拇指侧摆",
+          "min_raw": 0,
+          "max_raw": 255
+        },
+        {
+          "index": 2,
+          "name": "index",
+          "label": "食指",
+          "min_raw": 0,
+          "max_raw": 255
+        },
+        {
+          "index": 3,
+          "name": "middle",
+          "label": "中指",
+          "min_raw": 0,
+          "max_raw": 255
+        },
+        {
+          "index": 4,
+          "name": "ring",
+          "label": "无名指",
+          "min_raw": 0,
+          "max_raw": 255
+        },
+        {
+          "index": 5,
+          "name": "pinky",
+          "label": "小指",
+          "min_raw": 0,
+          "max_raw": 255
+        }
+      ],
+      "execution_mode": "direct",
+      "execution_modes": [
+        "direct"
+      ],
+      "direct_control": {
+        "available": true,
+        "min_speed_percent": 1,
+        "max_speed_percent": 100,
+        "default_speed_percent": 50,
+        "arrival_tolerance_raw": 1,
+        "completion_conditions": [
+          "target_reached",
+          "position_stable"
+        ],
+        "minimum_grasp_raw": 100
+      },
+      "feedback_max_age_s": 1.0,
+      "lease_timeout_s": null,
+      "target_execution": true,
+      "editable_channels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "preset_execution": true,
+      "preset_policy": "预设和自定义目标均由驱动直达执行，六通道 0–255 raw",
+      "stop_semantics": "停止发送新鲜位置保持；保持全部手部通道上电"
+    },
+    "deadline_unix": null,
+    "sample": {
+      "fault_raw": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "temperature_c": [
+        33,
+        38,
+        33,
+        33,
+        32,
+        32
+      ],
+      "position_raw": [
+        254,
+        127,
+        254,
+        254,
+        254,
+        254
+      ],
+      "sample_unix": 1791522591.0299509,
+      "health_sample_unix": 1791522591.0286317,
+      "position_sample_unix": 1791522591.0299509
+    },
+    "sequence": 3,
+    "timestamp_unix": 1791522591.06483,
+    "ready": true,
+    "blocked_reason": null,
+    "error": "用户停止；重新接管后才能继续",
+    "lease_active": false,
+    "baseline_raw": [
+      254,
+      127,
+      254,
+      254,
+      254,
+      254
+    ],
+    "busy": false,
+    "motion": null,
+    "direct_halt_required": false,
+    "hold_pending": null,
+    "hold_write_count": 0,
+    "driver_speed_write_count": 30,
+    "cooldown_s": 0,
+    "write_count": 30,
+    "last_result": {
+      "status": "stopped",
+      "reason": "用户停止；重新接管后才能继续",
+      "timestamp_unix": 1791522520.7559805,
+      "sample_at_stop": {
+        "fault_raw": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "temperature_c": [
+          35,
+          38,
+          35,
+          33,
+          31,
+          32
+        ],
+        "position_raw": [
+          254,
+          127,
+          254,
+          254,
+          254,
+          254
+        ],
+        "sample_unix": 1791522520.6920364,
+        "health_sample_unix": 1791522520.6907825,
+        "position_sample_unix": 1791522520.6920364
+      },
+      "motion_at_stop": null
+    },
+    "readonly_reconnections": 0,
+    "query_timeout_count": 10,
+    "last_query_timeout": {
+      "command": "0x35",
+      "time_unix": 1791522543.1384568
+    },
+    "system": {
+      "ok": true,
+      "cameras": [
+        {
+          "serial": "CP2L863000RG",
+          "label": "Gemini 335L",
+          "mount": "本机 USB 直连 · 安装位置待确认",
+          "port": 8771,
+          "fps": 10,
+          "preview_rotation_deg": 0,
+          "preview_rotation_source": "2026-10-08 本机原图",
+          "startup_delay_s": 0,
+          "backend": "OrbbecSDK",
+          "size": "640x480",
+          "requested_fps": 10,
+          "frames": 63469,
+          "average_fps": 9.99,
+          "last_frame_age_s": 0.075,
+          "error": null,
+          "capture_pid": 336420,
+          "depth_available": true,
+          "name": "Orbbec Gemini 335L",
+          "firmware": "1.4.60",
+          "color_png_available": false,
+          "depth_size": "640x480",
+          "color_timestamp_ms": 7082988,
+          "depth_timestamp_ms": 7082988,
+          "enabled": true,
+          "healthy": true,
+          "attempts": 1
+        },
+        {
+          "serial": "AY6R4630206",
+          "label": "Gemini 2 · A",
+          "mount": "本机 USB 直连 · 安装位置待确认",
+          "preview_rotation_deg": 0,
+          "port": 8772,
+          "fps": 10,
+          "preview_rotation_source": "2026-10-08 本机原图",
+          "startup_delay_s": 2,
+          "backend": "OrbbecSDK",
+          "size": "640x480",
+          "requested_fps": 10,
+          "frames": 63507,
+          "average_fps": 10.0,
+          "last_frame_age_s": 0.09,
+          "error": null,
+          "capture_pid": 336534,
+          "depth_available": true,
+          "name": "Orbbec Gemini 2",
+          "firmware": "1.4.92",
+          "color_png_available": false,
+          "depth_size": "640x400",
+          "color_timestamp_ms": 7147202,
+          "depth_timestamp_ms": 7147244,
+          "enabled": true,
+          "healthy": true,
+          "attempts": 1
+        },
+        {
+          "serial": "AY6M86300EC",
+          "label": "Gemini 2 · B",
+          "mount": "本机 USB 直连 · 安装位置待确认",
+          "preview_rotation_deg": 0,
+          "port": 8773,
+          "fps": 10,
+          "preview_rotation_source": "2026-10-08 本机原图",
+          "startup_delay_s": 4,
+          "backend": "OrbbecSDK",
+          "size": "640x480",
+          "requested_fps": 10,
+          "frames": 63488,
+          "average_fps": 10.0,
+          "last_frame_age_s": 0.003,
+          "error": null,
+          "capture_pid": 336745,
+          "depth_available": true,
+          "name": "Orbbec Gemini 2",
+          "firmware": "1.4.92",
+          "color_png_available": false,
+          "depth_size": "640x400",
+          "color_timestamp_ms": 7147285,
+          "depth_timestamp_ms": 7147327,
+          "enabled": true,
+          "healthy": true,
+          "attempts": 1
+        }
+      ],
+      "arm_feedback_required": false,
+      "camera_feedback_required": false,
+      "reason": null
+    }
+  },
+  "collector": {
+    "name": "20261009-123651",
+    "created_at": "2026-10-09T12:36:51.719703+08:00",
+    "target": 50,
+    "camera_url": "http://127.0.0.1:8771",
+    "count": 19,
+    "output": "/home/kxd/ccf-ws/datasets/gemini335l/20261009-123651",
+    "camera": {
+      "serial": "CP2L863000RG",
+      "backend": "OrbbecSDK",
+      "size": "640x480",
+      "requested_fps": 10,
+      "frames": 63479,
+      "average_fps": 9.99,
+      "last_frame_age_s": 0.097,
+      "error": null,
+      "capture_pid": 336420,
+      "depth_available": true,
+      "name": "Orbbec Gemini 335L",
+      "firmware": "1.4.60",
+      "color_png_available": false,
+      "depth_size": "640x480",
+      "color_timestamp_ms": 7083988,
+      "depth_timestamp_ms": 7083988
+    },
+    "sample_count": 19
+  }
+}

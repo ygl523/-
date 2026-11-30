@@ -1,0 +1,617 @@
+{
+  "id": "79da3186619c4663aa44014fe103d3e2",
+  "status": "completed",
+  "message": "任务一完成，已返回初始位并保持",
+  "step_index": 14,
+  "completed": [
+    "prepare_hand",
+    "arm_initial_default",
+    "arm_中间位01",
+    "arm_中间位02",
+    "arm_中间位03",
+    "arm_grasp",
+    "close_hand",
+    "arm_中间位04",
+    "arm_中间位05",
+    "arm_placement",
+    "release_hand",
+    "arm_中间位06",
+    "arm_中间位07",
+    "arm_中间位08",
+    "arm_initial_default_return"
+  ],
+  "events": [
+    {
+      "at": 1791522470.1264987,
+      "message": "抓取位解算完成，整轮路线已冻结"
+    },
+    {
+      "at": 1791522470.1271045,
+      "message": "执行：左手准备 · 254 / 254",
+      "step_id": "prepare_hand"
+    },
+    {
+      "at": 1791522470.487982,
+      "message": "到位：左手准备 · 254 / 254",
+      "step_id": "prepare_hand"
+    },
+    {
+      "at": 1791522470.4887657,
+      "message": "执行：默认初始位",
+      "step_id": "arm_initial_default"
+    },
+    {
+      "at": 1791522470.930097,
+      "message": "到位：默认初始位",
+      "step_id": "arm_initial_default"
+    },
+    {
+      "at": 1791522470.9309294,
+      "message": "执行：中间位01",
+      "step_id": "arm_中间位01"
+    },
+    {
+      "at": 1791522474.939899,
+      "message": "到位：中间位01",
+      "step_id": "arm_中间位01"
+    },
+    {
+      "at": 1791522474.9405081,
+      "message": "执行：中间位02",
+      "step_id": "arm_中间位02"
+    },
+    {
+      "at": 1791522479.7462096,
+      "message": "到位：中间位02",
+      "step_id": "arm_中间位02"
+    },
+    {
+      "at": 1791522479.7470217,
+      "message": "执行：中间位03",
+      "step_id": "arm_中间位03"
+    },
+    {
+      "at": 1791522485.0565464,
+      "message": "到位：中间位03",
+      "step_id": "arm_中间位03"
+    },
+    {
+      "at": 1791522485.0573657,
+      "message": "执行：感知XY与固定高度抓取位",
+      "step_id": "arm_grasp"
+    },
+    {
+      "at": 1791522487.9146483,
+      "message": "到位：感知XY与固定高度抓取位",
+      "step_id": "arm_grasp"
+    },
+    {
+      "at": 1791522487.9152992,
+      "message": "执行：夹取杯子 · 向内收紧至位置稳定",
+      "step_id": "close_hand"
+    },
+    {
+      "at": 1791522489.0856879,
+      "message": "夹取稳定，进入下一步：夹取杯子 · 向内收紧至位置稳定",
+      "step_id": "close_hand"
+    },
+    {
+      "at": 1791522489.0863872,
+      "message": "执行：中间位04",
+      "step_id": "arm_中间位04"
+    },
+    {
+      "at": 1791522492.7774038,
+      "message": "到位：中间位04",
+      "step_id": "arm_中间位04"
+    },
+    {
+      "at": 1791522492.7780962,
+      "message": "执行：中间位05",
+      "step_id": "arm_中间位05"
+    },
+    {
+      "at": 1791522494.5845618,
+      "message": "到位：中间位05",
+      "step_id": "arm_中间位05"
+    },
+    {
+      "at": 1791522494.5852838,
+      "message": "执行：放置位",
+      "step_id": "arm_placement"
+    },
+    {
+      "at": 1791522498.0604014,
+      "message": "到位：放置位",
+      "step_id": "arm_placement"
+    },
+    {
+      "at": 1791522498.0611281,
+      "message": "执行：放置松手 · 254 / 254",
+      "step_id": "release_hand"
+    },
+    {
+      "at": 1791522499.0925026,
+      "message": "到位：放置松手 · 254 / 254",
+      "step_id": "release_hand"
+    },
+    {
+      "at": 1791522499.0931602,
+      "message": "执行：中间位06",
+      "step_id": "arm_中间位06"
+    },
+    {
+      "at": 1791522503.9624307,
+      "message": "到位：中间位06",
+      "step_id": "arm_中间位06"
+    },
+    {
+      "at": 1791522503.9631171,
+      "message": "执行：中间位07",
+      "step_id": "arm_中间位07"
+    },
+    {
+      "at": 1791522511.5975938,
+      "message": "到位：中间位07",
+      "step_id": "arm_中间位07"
+    },
+    {
+      "at": 1791522511.5982704,
+      "message": "执行：中间位08",
+      "step_id": "arm_中间位08"
+    },
+    {
+      "at": 1791522518.9533236,
+      "message": "到位：中间位08",
+      "step_id": "arm_中间位08"
+    },
+    {
+      "at": 1791522518.9542437,
+      "message": "执行：默认初始位",
+      "step_id": "arm_initial_default_return"
+    },
+    {
+      "at": 1791522520.7495286,
+      "message": "到位：默认初始位",
+      "step_id": "arm_initial_default_return"
+    },
+    {
+      "at": 1791522520.7563176,
+      "message": "任务一完成，已返回初始位并保持"
+    }
+  ],
+  "started_at": 1791522470.1094522,
+  "plan": {
+    "grasp": {
+      "preparation_pose_id": "中间位03",
+      "preparation_pose_name": "中间位03",
+      "preparation_targets": {
+        "arm_left_L1_Joint": 0.04405401274561882,
+        "arm_left_L2_Joint": -0.05541505664587021,
+        "arm_left_L3_Joint": -0.7147709131240845,
+        "arm_left_L4_Joint": -2.0583040714263916,
+        "arm_left_L5_Joint": 0.04765993356704712,
+        "arm_left_L6_Joint": 0.2580682078278791,
+        "arm_left_L7_Joint": -0.41027695124742536
+      },
+      "joint_delta_deg": [
+        -19.508566845442534,
+        -0.8356556986289765,
+        21.75880003244895,
+        3.2105382915322056,
+        13.936489309291925,
+        16.726959682269953,
+        21.902010279366387
+      ],
+      "joint_max_delta_deg": [
+        30,
+        30,
+        25,
+        20,
+        30,
+        30,
+        30
+      ],
+      "targets": {
+        "arm_left_L1_Joint": -0.29643471105275715,
+        "arm_left_L2_Joint": -0.06999999999999931,
+        "arm_left_L3_Joint": -0.3350082112748013,
+        "arm_left_L4_Joint": -2.002269607477801,
+        "arm_left_L5_Joint": 0.2908975581831816,
+        "arm_left_L6_Joint": 0.5500087281318343,
+        "arm_left_L7_Joint": -0.028014759066838875
+      },
+      "cup_observation": {
+        "position_base_m": [
+          0.42288643504473467,
+          0.29992129297853615,
+          -0.034062822385787395
+        ],
+        "frame_id": 62262,
+        "camera_serial": "CP2L863000RG",
+        "observed_at_unix": 1791522469.2188005,
+        "bbox_xyxy_px": [
+          82.39053344726562,
+          207.42437744140625,
+          136.56875610351562,
+          238.83453369140625
+        ],
+        "center_uv": [
+          109.47964477539062,
+          223.12945556640625
+        ],
+        "confidence": 0.19746561348438263,
+        "depth_count": 793,
+        "position_method": "detection_roi_depth_cluster_median"
+      },
+      "pinch_target_base_m": [
+        0.46088643504473464,
+        0.31742129297853616,
+        -0.075
+      ],
+      "fixed_z_m": -0.075,
+      "reference_z_m": -0.09110540476548412,
+      "tcp_in_flange_m": [
+        0.03753,
+        -0.05751,
+        -0.12092
+      ],
+      "tcp_source": "operator_adjusted",
+      "flange_target_base_m": [
+        0.33075213572661627,
+        0.32105618275302117,
+        -0.12388287893529416
+      ],
+      "position_error_mm": 0.000872510179180629,
+      "orientation_error_deg": 0.001720543920256045,
+      "reference_shift_m": 0.04586126179035301,
+      "method": "physical_fk_pinch_alignment_ik",
+      "fixed_grasp_fallback": false
+    },
+    "steps": [
+      {
+        "id": "prepare_hand",
+        "name": "左手准备 · 254 / 254",
+        "stage": "approach",
+        "kind": "hand",
+        "target_raw": [
+          254,
+          128,
+          254,
+          254,
+          254,
+          254
+        ]
+      },
+      {
+        "id": "arm_initial_default",
+        "name": "默认初始位",
+        "stage": "approach",
+        "kind": "arm",
+        "pose_id": "initial_default",
+        "targets": {
+          "arm_left_L1_Joint": -0.0007430219557136297,
+          "arm_left_L2_Joint": 0.0469541922211647,
+          "arm_left_L3_Joint": -0.1161775067448616,
+          "arm_left_L4_Joint": -0.06270147114992142,
+          "arm_left_L5_Joint": 0.15027685463428497,
+          "arm_left_L6_Joint": -0.028801403830014394,
+          "arm_left_L7_Joint": -0.028038452735179575
+        },
+        "dynamic": false
+      },
+      {
+        "id": "arm_中间位01",
+        "name": "中间位01",
+        "stage": "approach",
+        "kind": "arm",
+        "pose_id": "中间位01",
+        "targets": {
+          "arm_left_L1_Joint": 1.0913314819335938,
+          "arm_left_L2_Joint": 0.15155251324176788,
+          "arm_left_L3_Joint": 0.04856564477086067,
+          "arm_left_L4_Joint": -1.304107427597046,
+          "arm_left_L5_Joint": 0.048842377960681915,
+          "arm_left_L6_Joint": 0.1081483176928355,
+          "arm_left_L7_Joint": -0.02040894178683139
+        },
+        "dynamic": false
+      },
+      {
+        "id": "arm_中间位02",
+        "name": "中间位02",
+        "stage": "approach",
+        "kind": "arm",
+        "pose_id": "中间位02",
+        "targets": {
+          "arm_left_L1_Joint": 0.7592006921768188,
+          "arm_left_L2_Joint": 0.15744875371456146,
+          "arm_left_L3_Joint": -0.026034824550151825,
+          "arm_left_L4_Joint": -1.732993483543396,
+          "arm_left_L5_Joint": -0.05309278145432472,
+          "arm_left_L6_Joint": -0.8680476081483182,
+          "arm_left_L7_Joint": -0.022316319523918438
+        },
+        "dynamic": false
+      },
+      {
+        "id": "arm_中间位03",
+        "name": "中间位03",
+        "stage": "approach",
+        "kind": "arm",
+        "pose_id": "中间位03",
+        "targets": {
+          "arm_left_L1_Joint": 0.04405401274561882,
+          "arm_left_L2_Joint": -0.05541505664587021,
+          "arm_left_L3_Joint": -0.7147709131240845,
+          "arm_left_L4_Joint": -2.0583040714263916,
+          "arm_left_L5_Joint": 0.04765993356704712,
+          "arm_left_L6_Joint": 0.2580682078278791,
+          "arm_left_L7_Joint": -0.41027695124742536
+        },
+        "dynamic": false
+      },
+      {
+        "id": "arm_grasp",
+        "name": "感知XY与固定高度抓取位",
+        "stage": "grasp",
+        "kind": "arm",
+        "pose_id": "grasp",
+        "targets": {
+          "arm_left_L1_Joint": -0.29643471105275715,
+          "arm_left_L2_Joint": -0.06999999999999931,
+          "arm_left_L3_Joint": -0.3350082112748013,
+          "arm_left_L4_Joint": -2.002269607477801,
+          "arm_left_L5_Joint": 0.2908975581831816,
+          "arm_left_L6_Joint": 0.5500087281318343,
+          "arm_left_L7_Joint": -0.028014759066838875
+        },
+        "dynamic": true,
+        "grasp_guard": {
+          "preparation_pose_id": "中间位03",
+          "preparation_pose_name": "中间位03",
+          "preparation_targets": {
+            "arm_left_L1_Joint": 0.04405401274561882,
+            "arm_left_L2_Joint": -0.05541505664587021,
+            "arm_left_L3_Joint": -0.7147709131240845,
+            "arm_left_L4_Joint": -2.0583040714263916,
+            "arm_left_L5_Joint": 0.04765993356704712,
+            "arm_left_L6_Joint": 0.2580682078278791,
+            "arm_left_L7_Joint": -0.41027695124742536
+          },
+          "joint_max_delta_deg": [
+            30,
+            30,
+            25,
+            20,
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      {
+        "id": "close_hand",
+        "name": "夹取杯子 · 向内收紧至位置稳定",
+        "stage": "grasp",
+        "kind": "hand",
+        "target_raw": [
+          100,
+          128,
+          100,
+          254,
+          254,
+          254
+        ],
+        "completion_condition": "position_stable",
+        "stable_s": 0.3
+      },
+      {
+        "id": "arm_中间位04",
+        "name": "中间位04",
+        "stage": "transfer",
+        "kind": "arm",
+        "pose_id": "中间位04",
+        "targets": {
+          "arm_left_L1_Joint": 0.17973940074443817,
+          "arm_left_L2_Joint": -0.03918841853737831,
+          "arm_left_L3_Joint": -0.42085379362106323,
+          "arm_left_L4_Joint": -1.6259558200836182,
+          "arm_left_L5_Joint": 0.188977912068367,
+          "arm_left_L6_Joint": -0.19321736476691775,
+          "arm_left_L7_Joint": -0.10929274433508773
+        },
+        "dynamic": false
+      },
+      {
+        "id": "arm_中间位05",
+        "name": "中间位05",
+        "stage": "transfer",
+        "kind": "arm",
+        "pose_id": "中间位05",
+        "targets": {
+          "arm_left_L1_Joint": 0.0998765304684639,
+          "arm_left_L2_Joint": -0.055271249264478683,
+          "arm_left_L3_Joint": 0.051047708839178085,
+          "arm_left_L4_Joint": -1.4538302421569824,
+          "arm_left_L5_Joint": 0.23380425572395325,
+          "arm_left_L6_Joint": -0.2660791943236447,
+          "arm_left_L7_Joint": -0.44728007934691405
+        },
+        "dynamic": false
+      },
+      {
+        "id": "arm_placement",
+        "name": "放置位",
+        "stage": "place",
+        "kind": "arm",
+        "pose_id": "placement",
+        "targets": {
+          "arm_left_L1_Joint": 0.012583435513079166,
+          "arm_left_L2_Joint": 0.015843145549297333,
+          "arm_left_L3_Joint": 0.3111000657081604,
+          "arm_left_L4_Joint": -0.6745041608810425,
+          "arm_left_L5_Joint": 0.15453791618347168,
+          "arm_left_L6_Joint": -0.9435797665369652,
+          "arm_left_L7_Joint": -0.007438773174639479
+        },
+        "dynamic": false
+      },
+      {
+        "id": "release_hand",
+        "name": "放置松手 · 254 / 254",
+        "stage": "place",
+        "kind": "hand",
+        "target_raw": [
+          254,
+          128,
+          254,
+          254,
+          254,
+          254
+        ]
+      },
+      {
+        "id": "arm_中间位06",
+        "name": "中间位06",
+        "stage": "return",
+        "kind": "arm",
+        "pose_id": "中间位06",
+        "targets": {
+          "arm_left_L1_Joint": 0.13328854739665985,
+          "arm_left_L2_Joint": -0.01332645770162344,
+          "arm_left_L3_Joint": -0.14013530313968658,
+          "arm_left_L4_Joint": -1.8998671770095825,
+          "arm_left_L5_Joint": 0.24822790920734406,
+          "arm_left_L6_Joint": 0.09517814908064359,
+          "arm_left_L7_Joint": -0.6582360570687413
+        },
+        "dynamic": false
+      },
+      {
+        "id": "arm_中间位07",
+        "name": "中间位07",
+        "stage": "return",
+        "kind": "arm",
+        "pose_id": "中间位07",
+        "targets": {
+          "arm_left_L1_Joint": 0.9113763570785522,
+          "arm_left_L2_Joint": 0.050765179097652435,
+          "arm_left_L3_Joint": -0.15297174453735352,
+          "arm_left_L4_Joint": -1.1755620241165161,
+          "arm_left_L5_Joint": -0.21827268600463867,
+          "arm_left_L6_Joint": -1.4921416037232014,
+          "arm_left_L7_Joint": -0.46025024795910596
+        },
+        "dynamic": false
+      },
+      {
+        "id": "arm_中间位08",
+        "name": "中间位08",
+        "stage": "return",
+        "kind": "arm",
+        "pose_id": "中间位08",
+        "targets": {
+          "arm_left_L1_Joint": 0.474934846162796,
+          "arm_left_L2_Joint": 0.13014867901802063,
+          "arm_left_L3_Joint": 0.09257172048091888,
+          "arm_left_L4_Joint": -0.3098641335964203,
+          "arm_left_L5_Joint": 0.2058410495519638,
+          "arm_left_L6_Joint": 0.0829709315632865,
+          "arm_left_L7_Joint": 0.05741206988632008
+        },
+        "dynamic": false
+      },
+      {
+        "id": "arm_initial_default_return",
+        "name": "默认初始位",
+        "stage": "return",
+        "kind": "arm",
+        "pose_id": "initial_default",
+        "targets": {
+          "arm_left_L1_Joint": -0.0007430219557136297,
+          "arm_left_L2_Joint": 0.0469541922211647,
+          "arm_left_L3_Joint": -0.1161775067448616,
+          "arm_left_L4_Joint": -0.06270147114992142,
+          "arm_left_L5_Joint": 0.15027685463428497,
+          "arm_left_L6_Joint": -0.028801403830014394,
+          "arm_left_L7_Joint": -0.028038452735179575
+        },
+        "dynamic": false
+      }
+    ],
+    "config": {
+      "schema_version": 1,
+      "tcp_in_flange_m": [
+        0.03753,
+        -0.05751,
+        -0.12092
+      ],
+      "tcp_source": "operator_adjusted",
+      "cup_offset_base_m": [
+        0.038,
+        0.0175,
+        -0.0135
+      ],
+      "orientation_offset_deg": [
+        30,
+        0,
+        0
+      ],
+      "arm_speed_percent": 10,
+      "arm_acceleration_percent": 10,
+      "hand_speed_percent": 50,
+      "perception_timeout_s": 5,
+      "arm_timeout_s": 60,
+      "hand_timeout_s": 15,
+      "max_grasp_shift_m": 0.2,
+      "prepare_raw": [
+        254,
+        128,
+        254,
+        254,
+        254,
+        254
+      ],
+      "grasp_raw": [
+        150,
+        128,
+        180,
+        254,
+        254,
+        254
+      ],
+      "release_raw": [
+        254,
+        128,
+        254,
+        254,
+        254,
+        254
+      ],
+      "grasp_close_raw": [
+        100,
+        128,
+        100,
+        254,
+        254,
+        254
+      ],
+      "grasp_stable_s": 0.3,
+      "grasp_joint_max_delta_deg": [
+        30,
+        30,
+        25,
+        20,
+        30,
+        30,
+        30
+      ],
+      "grasp_fixed_z_m": -0.075
+    },
+    "coordinate_frame": "motor_rad",
+    "base_frame": "base_base_link",
+    "created_at_unix": 1791522470.126448
+  },
+  "finished_at": 1791522520.7563152
+}

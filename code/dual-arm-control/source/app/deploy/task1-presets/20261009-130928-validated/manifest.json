@@ -1,0 +1,116 @@
+{
+  "recorded_at": "2026-10-09T13:09:51.038254+08:00",
+  "operator_confirmation": "现在保存的这组参数美滋滋，值得记录",
+  "git_head": "a73afc5bd40b54a8e8426b1971c9b4c7ce342fa4",
+  "working_tree_dirty": true,
+  "successful_run_id": "79da3186619c4663aa44014fe103d3e2",
+  "files": [
+    {
+      "source": "deploy/task1-control.json",
+      "snapshot": "files/deploy/task1-control.json",
+      "sha256": "b4635859defb02710236056fdc9e7d03c8cfa0ff7e91c3d4357d417608c21bef"
+    },
+    {
+      "source": "deploy/left-cup-task-waypoints.json",
+      "snapshot": "files/deploy/left-cup-task-waypoints.json",
+      "sha256": "11573de647a01e77e3286a8276ff86ad962c6a80ccc04b7032d68d4fcdf4f07b"
+    },
+    {
+      "source": "deploy/left-cup-grasp-reference.json",
+      "snapshot": "files/deploy/left-cup-grasp-reference.json",
+      "sha256": "7ec5576750ed74c20ba87bbf1c855c519adc1adeaa1081ebd720f88d5c5c8ebf"
+    },
+    {
+      "source": "deploy/left-arm-placement.json",
+      "snapshot": "files/deploy/left-arm-placement.json",
+      "sha256": "690058851cc70c62c108dc473ce2d6e81fc23b34c65cde6abf1cfa8e2291f1bf"
+    },
+    {
+      "source": "deploy/handeye-gemini335l-result.json",
+      "snapshot": "files/deploy/handeye-gemini335l-result.json",
+      "sha256": "8e4c9a92b95ff6983e32c3802276f9df1cda7ad29d4788c77c001926a897dd31"
+    },
+    {
+      "source": "deploy/handeye-gemini335l-result.yaml",
+      "snapshot": "files/deploy/handeye-gemini335l-result.yaml",
+      "sha256": "4555b9bcbca461a9458abf85ac197bdd19aa3e9ecb41cf0b2f6441134e055e5f"
+    },
+    {
+      "source": "deploy/handeye-gemini335l.json",
+      "snapshot": "files/deploy/handeye-gemini335l.json",
+      "sha256": "c2f83e3546ead95f76e6def9e91b116a0c234e87dd5dccc6c5f0c3a99977ebfe"
+    },
+    {
+      "source": "deploy/dashboard.json",
+      "snapshot": "files/deploy/dashboard.json",
+      "sha256": "60965a30702c1b946f02204654e5d5284dfbc82032ae3d52b6b398804d4720c8"
+    },
+    {
+      "source": "deploy/joint-telemetry.json",
+      "snapshot": "files/deploy/joint-telemetry.json",
+      "sha256": "a59ead6b2d3607b3720ec8fbc07b0471d20f34e7bf376dee27f9dc4580d2e435"
+    },
+    {
+      "source": "deploy/left-hand-debug.json",
+      "snapshot": "files/deploy/left-hand-debug.json",
+      "sha256": "81b35377be63df8a6ede0d7e8de056d91654c9b730d3000f2bc987f6c5f2eadc"
+    },
+    {
+      "source": "deploy/right-hand-debug.json",
+      "snapshot": "files/deploy/right-hand-debug.json",
+      "sha256": "93d69e80a1b33e3a3c5bb4ae805218a68530318cbc1048fdaf232dd5b6e065a4"
+    },
+    {
+      "source": "deploy/arm-coordinates.json",
+      "snapshot": "files/deploy/arm-coordinates.json",
+      "sha256": "ba5053aa338d465ab03f53a42093525478d90930e0143d17c9a6712583060781"
+    },
+    {
+      "source": "components/cup-perception-v7/runtime-config.json",
+      "snapshot": "files/components/cup-perception-v7/runtime-config.json",
+      "sha256": "178752fd5b238e85517281529ea9b014850aec67a3af1f4c2f4a655c06b018e7"
+    },
+    {
+      "source": "components/cup-perception-v7/threshold-calibration.json",
+      "snapshot": "files/components/cup-perception-v7/threshold-calibration.json",
+      "sha256": "7a04ab70143cb28f9af365ee115bed790615d2fdff724c7bdf453cd79536e024"
+    },
+    {
+      "source": "components/cup-perception-v7/UPSTREAM.json",
+      "snapshot": "files/components/cup-perception-v7/UPSTREAM.json",
+      "sha256": "069508ba1f9fe4c245eb5ffedb4ca33a9eb255f6b8386e350917d6b96d1ea9be"
+    },
+    {
+      "source": "repos/linker-sim-assets/src/linker_robot_assets/assets/workstations/p7_i1_o6_bimanual/workstation.urdf",
+      "snapshot": "models/workstation.urdf",
+      "sha256": "5aeb9b300341c9fb54d7bb691a2f382148374ba7ca15f31c6b5c0e23eefa4fb4"
+    },
+    {
+      "source": "repos/linkerbot-python-sdk/src/linkerbot/arm/kinetix/urdf/p7__left.urdf",
+      "snapshot": "models/p7__left.urdf",
+      "sha256": "233a0fd9e6ce53a5aca9001b77714598ae5d9d996b084546f5efc55230f7edce"
+    },
+    {
+      "source": "repos/linkerbot-python-sdk/src/linkerbot/arm/kinetix/urdf/p7__right.urdf",
+      "snapshot": "models/p7__right.urdf",
+      "sha256": "a6c2af46d36b427b5167b51698dc79b231882b2384b320e578595496d85c9ed6"
+    }
+  ],
+  "implementation_sha256": {
+    "scripts/task1_control.py": "f5233dddb1c07536551b08aeb73cb4b97a241ba3d7922898defce45fd7c10423",
+    "scripts/task1_engine.py": "1eabd8a348fa2672dbb2384e4961f63011060634b087470d9e2172493a75fabc",
+    "scripts/task1_planning.py": "cab949f106816d130b4fd841c386012295a176a076f44348bc8a6207fc9c00ca",
+    "scripts/arm_coordinates.py": "78d03e3270de93bbcf70b6dd316b4cd902ee8c7f5e44fd07c3b3626b8981f624",
+    "scripts/arm_synchronization.py": "f1b2b7a13eb425b7a5021c10910bc82ddff56a0aac963e5073aaf8a8e62a6d33",
+    "scripts/arm_control_engine.py": "bcf539558d246034028431d94f74d59209ea3f296bdc5319d8db6b9cc6dd5ae2",
+    "scripts/hand_control.py": "1600176389090c972253ff785efbc14dcea447d1282be11fef59ff5bea830b0b",
+    "scripts/hand_control_engine.py": "93399a881da79f103cf9dd6b70dc8a05e615f09e66cc5b710a004c62ac7fd57b",
+    "scripts/hand_control_limits.py": "6674a0a3287a885d562ab62c37e32902a7ee6222d3440080b4e28e84f6484501",
+    "scripts/cup_task_waypoints.py": "bf17644b7ba96065d00ff15bb2dfb16ce94c4be647aeb85c682d246c4655f84a",
+    "web/task1.js": "f3478cfc774b3c058e068d564a94e69e4f86d8d025fb4ae7d2d96b98576ff188"
+  },
+  "evidence_sha256": {
+    "successful-run.json": "f1d0f3bffaea93319f3014e9265396cd01ecb80925283abf13a3b43e035ba0e6",
+    "runtime-at-recording.json": "ff9be6fef20daec9f55da13146e3721168413c7dc950785208e1280c8c5a605b"
+  }
+}

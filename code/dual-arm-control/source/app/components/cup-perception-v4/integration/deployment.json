@@ -1,0 +1,13 @@
+{
+  "backup": "/home/user/cup-perception-v4-20260929-0VqDkF/integration/backups/before-v4-1pox4177",
+  "files": {
+    "perception.js": {
+      "original_sha256": "045508b0a590df75ef029122016d888185c94f704097db1c3b4ce6d1a4bfbfb3",
+      "deployed_sha256": "f9c674f41a6f1366ec5641fd6dc10434f2c9959d883711b5e6e666b5ba2f683e"
+    },
+    "index.html": {
+      "original_sha256": "d612409cb185a0c442217ebeb5c8e4a09aac0d6e84c0b30963fb45cced8350f9",
+      "deployed_sha256": "a0f23242248e39599174afe60692c8cc7ba6826c27ec56b9c5450582616012b2"
+    }
+  }
+}

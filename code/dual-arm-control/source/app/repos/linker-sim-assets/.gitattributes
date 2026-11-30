@@ -1,0 +1,14 @@
+# Imported model files are stored directly in this portfolio.
+*.STL -filter -diff -merge -text
+*.stl -filter -diff -merge -text
+*.obj -filter -diff -merge -text
+*.OBJ -filter -diff -merge -text
+*.dae -filter -diff -merge -text
+*.DAE -filter -diff -merge -text
+*.glb -filter -diff -merge -text
+*.GLB -filter -diff -merge -text
+*.gltf -filter -diff -merge -text
+*.fbx -filter -diff -merge -text
+*.FBX -filter -diff -merge -text
+*.ply -filter -diff -merge -text
+*.PLY -filter -diff -merge -text

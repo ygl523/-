@@ -1,0 +1,17 @@
+{
+  "serial": "CP2L863000KL",
+  "backend": "OrbbecSDK",
+  "size": "640x480",
+  "requested_fps": 10,
+  "frames": 49293,
+  "average_fps": 9.99,
+  "last_frame_age_s": 0.002,
+  "error": null,
+  "capture_pid": 7800,
+  "depth_available": true,
+  "name": "Orbbec Gemini 335L",
+  "firmware": "1.4.60",
+  "depth_size": "640x480",
+  "color_timestamp_ms": 60127833,
+  "depth_timestamp_ms": 60127833
+}

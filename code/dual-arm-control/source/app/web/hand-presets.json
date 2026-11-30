@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "model": "O6",
+  "mode": "preview_only",
+  "hardware_verified": false,
+  "camera_serial": "AY6M863005Z",
+  "finger_order": ["thumb_flex", "thumb_abd", "index", "middle", "ring", "pinky"],
+  "finger_labels": ["拇指弯曲", "拇指侧摆", "食指", "中指", "无名指", "小指"],
+  "source": "2026-09-24 归档的旧比赛 scripts/hand/gestures.yaml 与 hand_o6.py；只借鉴阶段结构，参数重新设计，尚未实机验证。",
+  "units": "原始位置 0–255，不是角度；屈伸通道大值偏张开。null 表示保持起点值。",
+  "limits": {"target_min": 135, "target_max": 245, "max_rate_raw_s": 20, "max_accel_raw_s2": 30, "min_transition_s": 1},
+  "demo_start_raw": [254, 255, 254, 254, 254, 254],
+  "demo_start_note": "示意起点，取自 2026-09-24 14:54 只读查询；不是实时反馈。",
+  "poses": [
+    {"id":"open","name":"舒展","group":"基础","raw":[245,null,245,245,245,245],"note":"五指接近张开，作为各套动作的结束姿势。"},
+    {"id":"ready","name":"浅弯预备","group":"基础","raw":[220,null,220,220,220,220],"note":"浅幅屈伸，先观察方向和指尖是否入镜。"},
+    {"id":"soft_close","name":"半合拢","group":"基础","raw":[180,null,180,180,180,180],"note":"五指同步收拢；名称不代表接触力小。"},
+    {"id":"loose_fist","name":"松拳","group":"展示","raw":[135,null,135,135,135,135],"note":"本版最大收拢幅度；先空手确认手指间隙。"},
+    {"id":"point","name":"食指指示","group":"展示","raw":[180,null,245,145,145,145],"note":"食指伸展，其余手指收拢。实际外形待观察。"},
+    {"id":"victory","name":"双指 V 形","group":"展示","raw":[180,null,245,245,145,145],"note":"食指、中指伸展；O6 无独立双指横向张开控制。"},
+    {"id":"tripod_prepare","name":"三指预备","group":"抓取预备","raw":[200,null,200,200,245,245],"note":"拇、食、中指浅弯，后两指让位；对掌位置尚未标定。"},
+    {"id":"cup_cradle","name":"杯形预备","group":"抓取预备","raw":[195,null,185,175,180,190],"note":"手指错层形成包络候选；先空手演练，不代表已夹稳杯子。"}
+  ],
+  "actions": [
+    {"id":"direction_check","name":"01 · 浅幅开合","note":"舒展 → 浅弯 → 舒展；优先核对屈伸方向。","steps":[{"pose":"open","hold_s":0.8},{"pose":"ready","hold_s":1},{"pose":"open","hold_s":0.8}]},
+    {"id":"finger_roll","name":"02 · 逐指点名","note":"拇、食、中、无名、小指依次浅弯再回位；侧摆保持。","steps":[{"pose":"open","hold_s":0.5},{"name":"拇指浅弯","raw":[220,null,245,245,245,245],"hold_s":0.8},{"pose":"open","hold_s":0.3},{"name":"食指浅弯","raw":[245,null,220,245,245,245],"hold_s":0.8},{"pose":"open","hold_s":0.3},{"name":"中指浅弯","raw":[245,null,245,220,245,245],"hold_s":0.8},{"pose":"open","hold_s":0.3},{"name":"无名指浅弯","raw":[245,null,245,245,220,245],"hold_s":0.8},{"pose":"open","hold_s":0.3},{"name":"小指浅弯","raw":[245,null,245,245,245,220],"hold_s":0.8},{"pose":"open","hold_s":0.8}]},
+    {"id":"gesture_show","name":"03 · 手势展示","note":"舒展 → 指示 → 舒展 → V 形 → 舒展 → 松拳 → 舒展。","steps":[{"pose":"open","hold_s":0.5},{"pose":"point","hold_s":1.5},{"pose":"open","hold_s":0.5},{"pose":"victory","hold_s":1.5},{"pose":"open","hold_s":0.5},{"pose":"loose_fist","hold_s":1.5},{"pose":"open","hold_s":0.8}]},
+    {"id":"cup_rehearsal","name":"04 · 空手抓放演练","note":"预备 → 杯形 → 半合 → 放开；没有接触判断或机械臂抬升。","steps":[{"pose":"open","hold_s":0.5},{"pose":"ready","hold_s":0.8},{"pose":"cup_cradle","hold_s":1},{"pose":"soft_close","hold_s":1},{"pose":"cup_cradle","hold_s":0.8},{"pose":"open","hold_s":0.8}]}
+  ]
+}

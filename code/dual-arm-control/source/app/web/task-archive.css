@@ -1,0 +1,14 @@
+#saved-tasks{scroll-margin-top:calc(var(--workspace-header-height,150px) + 24px)}
+.archive-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:16px;margin:20px 0}
+.archive-filters label,.archive-rename label{display:grid;gap:8px;color:var(--muted);font-size:13px}
+.archive-filters input,.archive-filters select,.archive-rename input{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:12px;font:inherit}
+.archive-list{display:grid;gap:16px}.archive-card{padding:20px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.archive-card.archive-selected{border-color:var(--accent,#63d9d1);box-shadow:inset 3px 0 var(--accent,#63d9d1)}
+.archive-card h3{margin:0;overflow-wrap:anywhere}.archive-card .panel-heading{margin-bottom:12px;gap:12px;flex-wrap:wrap}
+.archive-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.archive-actions,.archive-rename{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:16px}.archive-rename label{flex:1;min-width:180px}
+.archive-rename[hidden]{display:none}.archive-empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+#archive-message.archive-error{color:#ee8d92}
+@media(max-width:640px){.archive-filters{grid-template-columns:1fr}.archive-card{padding:14px}.archive-actions button{flex:1}.archive-meta{flex-direction:column;gap:6px}}
+body[data-page="tasks"].top-navigation #workstation-navigation{flex-wrap:nowrap;min-width:0;width:100%}
+body[data-page="tasks"] #workstation-navigation>.primary-modules,body[data-page="tasks"] #workstation-navigation>.secondary-modules{max-width:100%;min-width:0}

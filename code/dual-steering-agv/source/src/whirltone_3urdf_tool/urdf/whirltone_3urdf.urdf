@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="whirltone_3urdf">
+<link name="base_footprint">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <box size="0.001 0.001 0.001" />
+        </geometry>
+    </visual>
+</link>
+
+<joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 0.214" rpy="0 0 0" />
+    <parent link="base_footprint"/>
+    <child link="base_link" />
+</joint>
+
+<link name="laser_data_frame">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <box size="0.001 0.001 0.001" />     <!-- 单位：m -->
+        </geometry>
+    </visual>
+</link>
+
+<joint name="laser_data_frame_joint" type="fixed">
+    <origin xyz="0.37709 0.29176 0.0647" rpy="0 0 0.7854" />   <!-- 参考parent link -->
+    <parent link="base_link"/>
+    <child link="laser_data_frame" />
+</joint>
+
+<link name="laser_data_frame2">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <box size="0.001 0.001 0.001" />     <!-- 单位：m -->
+        </geometry>
+    </visual>
+</link>
+
+<joint name="laser_data_frame_joint2" type="fixed">
+    <origin xyz="-0.37709 -0.29176 0.0647" rpy="0 0 -2.3562" />
+    <parent link="base_link"/>
+    <child link="laser_data_frame2" />
+</joint>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-2.4286E-17 -1.8454E-05 -7.0543E-05"
+        rpy="0 0 0" />
+      <mass
+        value="20.798" />
+      <inertia
+        ixx="0.9383"
+        ixy="2.7243E-16"
+        ixz="-6.7203E-18"
+        iyy="2.0007"
+        iyz="2.7074E-08"
+        izz="2.9379" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="steering1_link">
+    <inertial>
+      <origin
+        xyz="-0.33325 -0.00012934 0.15349"
+        rpy="0 0 0" />
+      <mass
+        value="0.08496" />
+      <inertia
+        ixx="4.013E-05"
+        ixy="-3.6792E-08"
+        ixz="-3.1538E-06"
+        iyy="4.0921E-05"
+        iyz="-3.5209E-07"
+        izz="2.3466E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/steering1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/steering1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="steering1_joint"
+    type="fixed">
+    <origin
+      xyz="0.3325 -0.00025 -0.15166"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="steering1_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="steering2_link">
+    <inertial>
+      <origin
+        xyz="0.331753027524997 -0.000129341234038668 0.153322831188014"
+        rpy="0 0 0" />
+      <mass
+        value="0.08496" />
+      <inertia
+        ixx="4.013E-05"
+        ixy="-3.6792E-08"
+        ixz="-3.1538E-06"
+        iyy="4.0921E-05"
+        iyz="-3.5209E-07"
+        izz="2.3466E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/steering2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/steering2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="steering2_joint"
+    type="fixed">
+    <origin
+      xyz="-0.3325 -0.00025 -0.1515"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="steering2_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="laser1_link">
+    <inertial>
+      <origin
+        xyz="-0.00062538 6.9014E-05 -0.0060501"
+        rpy="0 0 0" />
+      <mass
+        value="0.65139" />
+      <inertia
+        ixx="0.00043"
+        ixy="1.0418E-07"
+        ixz="-2.2672E-06"
+        iyy="0.0004522"
+        iyz="-1.2857E-08"
+        izz="0.00031405" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/laser1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/laser1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="laser1_joint"
+    type="fixed">
+    <origin
+      xyz="0.37355 0.2882 0.0515"
+      rpy="0 0 0.7854" />
+    <parent
+      link="base_link" />
+    <child
+      link="laser1_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="laser2_link">
+    <inertial>
+      <origin
+        xyz="-0.00062538 6.9014E-05 -0.0060501"
+        rpy="0 0 0" />
+      <mass
+        value="0.65139" />
+      <inertia
+        ixx="0.00043"
+        ixy="1.0418E-07"
+        ixz="-2.2672E-06"
+        iyy="0.0004522"
+        iyz="-1.2857E-08"
+        izz="0.00031405" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/laser2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/laser2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="laser2_joint"
+    type="fixed">
+    <origin
+      xyz="-0.37355 -0.2882 0.0515"
+      rpy="0 0 -2.3562" />
+    <parent
+      link="base_link" />
+    <child
+      link="laser2_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="motor1_link">
+    <inertial>
+      <origin
+        xyz="-0.097902 -0.04721 -0.069266"
+        rpy="0 0 0" />
+      <mass
+        value="22.271" />
+      <inertia
+        ixx="1.05251513489583"
+        ixy="-0.140730897735441"
+        ixz="-0.00172599701939177"
+        iyy="2.20799319383354"
+        iyz="-0.000887773089061187"
+        izz="3.24898119316539" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/motor1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/motor1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="motor1_joint"
+    type="fixed">
+    <origin
+      xyz="0.3325 -0.00025 -0.031664"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="motor1_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="motor2_link">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="22.271" />
+      <inertia
+        ixx="1.05251513489583"
+        ixy="-0.140730897735441"
+        ixz="-0.00172599701939177"
+        iyy="2.20799319383354"
+        iyz="-0.000887773089061187"
+        izz="3.24898119316539" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/motor2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://whirltone_3urdf_tool/meshes/visual/motor2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="motor2_joint"
+    type="fixed">
+    <origin
+      xyz="-0.3325 -0.00025 -0.0315"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="motor2_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  
+  <!-- IMU frame: adjust xyz to match actual install position (meters) -->
+  <link name="imu_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.001 0.001" />     <!-- 单位：m -->
+      </geometry>
+    </visual>
+  </link>
+  
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="-0.05 0.31 0.009" rpy="0 0 0" />
+    <parent link="base_link"/>
+    <child link="imu_link" />
+  </joint>
+</robot>

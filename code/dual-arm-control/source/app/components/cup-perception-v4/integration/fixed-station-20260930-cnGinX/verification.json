@@ -1,0 +1,21 @@
+{
+  "online_frames": 35,
+  "unique_frames": 35,
+  "detected": 35,
+  "stable": 35,
+  "revision_verified": true,
+  "max_age_s": 1.1842625141143799,
+  "max_processing_ms": 219.6,
+  "tests_local": 35,
+  "tests_remote": 35,
+  "replay_frames": 24,
+  "replay_detected": 24,
+  "cameras_unchanged": true,
+  "control_processes_unchanged": true,
+  "original_project_changed_files": [
+    "reports/hand-control-left-read-failure.json",
+    "reports/joint-collector-health.json",
+    "reports/joint-state.json"
+  ],
+  "limitation": "Fixed view only; negatives are synthetic, no real empty-dispenser validation or 3D grasp pose."
+}

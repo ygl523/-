@@ -1,0 +1,219 @@
+{
+  "timestamp": 1790044962.077807,
+  "python_prefix": "/home/user/cup-dispenser-addon-20260922-tO7ga4/.venv",
+  "cameras": {
+    "8771": {
+      "health_before": {
+        "serial": "CP2L863000KL",
+        "backend": "OrbbecSDK",
+        "size": "640x480",
+        "requested_fps": 10,
+        "frames": 12073,
+        "average_fps": 9.98,
+        "last_frame_age_s": 0.038,
+        "error": null,
+        "capture_pid": 7800,
+        "depth_available": true,
+        "name": "Orbbec Gemini 335L",
+        "firmware": "1.4.60",
+        "depth_size": "640x480",
+        "color_timestamp_ms": 56403227,
+        "depth_timestamp_ms": 56403227
+      },
+      "prediction": {
+        "ok": true,
+        "detected": true,
+        "image_size_wh": [
+          640,
+          480
+        ],
+        "coordinate_frame": "source_image_pixels",
+        "inference_ms": 138.27,
+        "detections": [
+          {
+            "class": "cup_dispenser",
+            "class_id": 0,
+            "confidence": 0.9087963104248047,
+            "bbox_xyxy_px": [
+              63.004249572753906,
+              0.0,
+              241.12564086914062,
+              295.86175537109375
+            ]
+          }
+        ],
+        "robot_motion_ready": false,
+        "model_scope": "fixed-camera baseline with constant-ROI pseudo-labels"
+      },
+      "health_after": {
+        "serial": "CP2L863000KL",
+        "backend": "OrbbecSDK",
+        "size": "640x480",
+        "requested_fps": 10,
+        "frames": 12074,
+        "average_fps": 9.98,
+        "last_frame_age_s": 0.086,
+        "error": null,
+        "capture_pid": 7800,
+        "depth_available": true,
+        "name": "Orbbec Gemini 335L",
+        "firmware": "1.4.60",
+        "depth_size": "640x480",
+        "color_timestamp_ms": 56403327,
+        "depth_timestamp_ms": 56403327
+      },
+      "same_capture_pid": true
+    },
+    "8772": {
+      "health_before": {
+        "serial": "AY6M86300GH",
+        "backend": "OrbbecSDK",
+        "size": "640x480",
+        "requested_fps": 10,
+        "frames": 12088,
+        "average_fps": 9.99,
+        "last_frame_age_s": 0.029,
+        "error": null,
+        "capture_pid": 7799,
+        "depth_available": true,
+        "name": "Orbbec Gemini 2",
+        "firmware": "1.4.92",
+        "depth_size": "640x400",
+        "color_timestamp_ms": 53949384,
+        "depth_timestamp_ms": 53949383
+      },
+      "prediction": {
+        "ok": true,
+        "detected": true,
+        "image_size_wh": [
+          640,
+          480
+        ],
+        "coordinate_frame": "source_image_pixels",
+        "inference_ms": 141.41,
+        "detections": [
+          {
+            "class": "cup_dispenser",
+            "class_id": 0,
+            "confidence": 0.5145201086997986,
+            "bbox_xyxy_px": [
+              0.0,
+              0.0,
+              219.54855346679688,
+              330.3022766113281
+            ]
+          }
+        ],
+        "robot_motion_ready": false,
+        "model_scope": "fixed-camera baseline with constant-ROI pseudo-labels"
+      },
+      "health_after": {
+        "serial": "AY6M86300GH",
+        "backend": "OrbbecSDK",
+        "size": "640x480",
+        "requested_fps": 10,
+        "frames": 12089,
+        "average_fps": 9.99,
+        "last_frame_age_s": 0.076,
+        "error": null,
+        "capture_pid": 7799,
+        "depth_available": true,
+        "name": "Orbbec Gemini 2",
+        "firmware": "1.4.92",
+        "depth_size": "640x400",
+        "color_timestamp_ms": 53949484,
+        "depth_timestamp_ms": 53949483
+      },
+      "same_capture_pid": true
+    },
+    "8773": {
+      "health_before": {
+        "serial": "AY6M8630086",
+        "backend": "OrbbecSDK",
+        "size": "640x480",
+        "requested_fps": 10,
+        "frames": 12089,
+        "average_fps": 9.99,
+        "last_frame_age_s": 0.021,
+        "error": null,
+        "capture_pid": 7802,
+        "depth_available": true,
+        "name": "Orbbec Gemini 2",
+        "firmware": "1.4.92",
+        "depth_size": "640x400",
+        "color_timestamp_ms": 53949519,
+        "depth_timestamp_ms": 53949518
+      },
+      "prediction": {
+        "ok": true,
+        "detected": false,
+        "image_size_wh": [
+          640,
+          480
+        ],
+        "coordinate_frame": "source_image_pixels",
+        "inference_ms": 139.07,
+        "detections": [],
+        "robot_motion_ready": false,
+        "model_scope": "fixed-camera baseline with constant-ROI pseudo-labels"
+      },
+      "health_after": {
+        "serial": "AY6M8630086",
+        "backend": "OrbbecSDK",
+        "size": "640x480",
+        "requested_fps": 10,
+        "frames": 12090,
+        "average_fps": 9.99,
+        "last_frame_age_s": 0.07,
+        "error": null,
+        "capture_pid": 7802,
+        "depth_available": true,
+        "name": "Orbbec Gemini 2",
+        "firmware": "1.4.92",
+        "depth_size": "640x400",
+        "color_timestamp_ms": 53949619,
+        "depth_timestamp_ms": 53949618
+      },
+      "same_capture_pid": true
+    }
+  },
+  "reference": {
+    "ok": true,
+    "detected": true,
+    "image_size_wh": [
+      640,
+      480
+    ],
+    "coordinate_frame": "source_image_pixels",
+    "inference_ms": 150.55,
+    "detections": [
+      {
+        "class": "cup_dispenser",
+        "class_id": 0,
+        "confidence": 0.9662768840789795,
+        "bbox_xyxy_px": [
+          0.0,
+          0.0,
+          224.81773376464844,
+          316.8304443359375
+        ]
+      }
+    ],
+    "robot_motion_ready": false,
+    "model_scope": "fixed-camera baseline with constant-ROI pseudo-labels"
+  },
+  "blank": {
+    "ok": true,
+    "detected": false,
+    "image_size_wh": [
+      640,
+      480
+    ],
+    "coordinate_frame": "source_image_pixels",
+    "inference_ms": 153.04,
+    "detections": [],
+    "robot_motion_ready": false,
+    "model_scope": "fixed-camera baseline with constant-ROI pseudo-labels"
+  },
+  "bad_input_rejected": true
+}

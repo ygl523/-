@@ -1,0 +1,26 @@
+# Preparation only; no motion is authorized by this file.
+# CAN role mapping verified by read-only responses on 2026-09-20.
+# Read-query scripts can enable CAN communication, but never enable motors.
+# Recheck USB paths/identities before reuse; see deploy/joint-telemetry.json.
+[robot]
+model = "P7"
+hand_model = "O6"
+side = "right"
+arm_can = "can2"
+hand_can = "can0"
+left_arm_can = "can3"
+left_hand_can = "can1"
+can_bitrate = 1000000
+world_frame = "urdf"
+tcp_offset_m = []
+
+[camera]
+serial = "CP2L863000RG"
+# The SDK selects by serial; UVC node names can change after SDK use.
+backend = "OrbbecSDK"
+handeye_calibration = ""
+
+[onsite]
+operator_present = false
+physical_estop_checked = false
+left_arm_condition_confirmed = false

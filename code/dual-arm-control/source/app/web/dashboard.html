@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CCF · 机器人总系统</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/examples/jsm/":"/vendor/three/examples/jsm/","urdf-loader":"/vendor/curdf/URDFLoader.js"}}</script>
+</head>
+<body>
+<nav class="client-nav" aria-label="工作站导航"><a href="http://127.0.0.1:8765/index.html">学术竞赛工作站 · 首页</a><a href="http://127.0.0.1:8765/teaching.html">机器人示教</a><a href="http://127.0.0.1:8765/tasks.html">全部任务</a><a href="http://127.0.0.1:8765/launch.html?module=scene">空间与感知</a><a href="http://127.0.0.1:8765/launch.html?module=arms">双臂工作台</a><a href="http://127.0.0.1:8765/launch.html?module=hands">灵巧手工作台</a><a href="http://127.0.0.1:8765/launch.html?module=waypoints">路线配置</a><a href="http://127.0.0.1:8765/launch.html?module=handeye">手眼标定</a><a href="http://127.0.0.1:8765/launch.html?module=dataset">数据采集</a></nav>
+  <header>
+    <div><div class="eyebrow">ISAN-LAB / CCF REMOTE LAB</div><h1>机器人总系统 <span>01</span></h1></div>
+    <div class="header-status"><a class="pill" href="http://127.0.0.1:8765/launch.html?module=handeye" target="_blank" rel="noopener">右臂手眼标定 ↗</a><a class="pill" href="http://127.0.0.1:8765/launch.html?module=waypoints" target="_blank" rel="noopener">任务姿态采集 ↗</a><a class="pill" href="#cup-perception">实时识别 ↓</a><a class="pill" href="http://127.0.0.1:8765/launch.html?module=task2-perception" target="_blank" rel="noopener">任务二 · 杯子与目标点位 ↗</a><a class="pill" href="#hand-control">灵巧手实机控制 ↓</a><a class="pill" href="http://127.0.0.1:8765/launch.html?module=hands" target="_blank" rel="noopener">手部完整工作台 ↗</a><a class="pill" href="http://127.0.0.1:8765/launch.html?module=arms" target="_blank" rel="noopener">关节控制台 ↗</a><span class="pill readonly">双臂与双手任务控制</span><span id="connection" class="pill">连接中</span><time id="clock"></time></div>
+  </header>
+  <main>
+    <section id="scene-overview" class="robot-layout">
+      <div class="panel model-panel">
+        <div class="panel-heading"><div><h2>场景全要素 · 3D态势</h2><p id="model-info">载入官方 URDF 与网格…</p></div><div class="scene-actions"><button id="focus-scene" type="button">工作空间</button><button id="recenter" type="button">全景</button></div></div>
+        <div id="viewer">
+          <div id="viewer-notice" class="viewer-notice">模型加载中</div>
+          <div id="model-progress">正在准备三维场景…</div>
+          <div class="viewer-help">拖动旋转 · 滚轮缩放 · 右键平移<br>X 前 / Y 左 / Z 上 · 单位 m</div>
+        </div>
+        <div class="model-toolbar">
+          <label><input id="preview-mode" type="checkbox"> 本地关节预览 <span>仅改变画面，不控制机器人</span></label>
+          <button id="reset-preview" type="button" disabled>重置预览姿态</button>
+        </div>
+        <p class="footnote">335L：已标定光学坐标与视锥 · 杯子：检测框内实测深度点云（可能含背景） · 其他相机外参待标定。坐标原点为双肩中心；地面网格为模型参考。</p>
+      </div>
+      <aside class="panel joint-panel">
+        <div class="panel-heading"><h2>场景要素</h2><span id="scene-badge" class="pill">连接中</span></div>
+        <div id="scene-entities" class="scene-entities">正在读取场景…</div>
+        <p id="scene-meta" class="footnote"></p>
+        <div class="panel-heading"><h2>关节状态</h2><span id="joint-badge" class="pill warning">未接入</span></div>
+        <div id="joint-status" class="joint-status">等待状态接口…</div>
+        <div class="joint-meta"><span id="joint-coverage">0 / 26 反馈</span><span id="joint-age">更新时间 —</span></div>
+        <div id="joint-groups" class="joint-groups"></div>
+      </aside>
+    </section>
+
+    <section id="hand-control" class="panel" aria-label="灵巧手实机控制" style="margin:20px 0;padding:14px">
+      <div class="panel-heading"><h2>灵巧手实机控制</h2><a href="http://127.0.0.1:8765/launch.html?module=hands" target="_blank" rel="noopener">打开完整工作台 ↗</a></div>
+      <iframe src="http://127.0.0.1:8780/hand-poses.html?embed=1" title="灵巧手预设手势、六通道目标控制与实时反馈" style="width:100%;height:1280px;border:0;background:#0b121c;border-radius:12px"></iframe>
+      <p style="color:var(--muted);font-size:13px">控制区空白时，请检查 8780 连接。刷新页面保留当前任务控制权。现场危险情况请使用物理急停。</p>
+    </section>
+    <section id="cameras-section" class="camera-section" aria-label="三路相机">
+      <div class="section-heading"><h2>相机视野 <small id="camera-count">— / 3 在线</small></h2><p>三路本机 USB 相机 · 画面预览最高 5 fps</p></div>
+      <div id="cameras" class="camera-grid"></div>
+    </section>
+    <section id="cup-perception" class="panel perception-panel" aria-label="v9 杯子实时识别结果">
+      <div class="panel-heading"><div><h2>杯子实时识别 · v9</h2><p>Gemini 335L · 当前相机原始像素 · 每秒更新</p></div><span id="perception-badge" class="pill warning" role="status">等待识别</span></div>
+      <div class="perception-layout">
+        <div class="perception-view"><img id="perception-image" class="hidden" alt="杯筒与露出杯子的实时识别标注"><div id="perception-overlay" class="camera-overlay">正在连接识别服务…</div></div>
+        <div class="perception-details">
+          <dl class="perception-metrics">
+            <div><dt>当前识别版本</dt><dd id="perception-coarse">—</dd></div>
+            <div><dt>检测框 · 原图像素</dt><dd id="perception-dispenser">—</dd></div>
+            <div><dt>露出杯子置信度</dt><dd id="perception-cup">—</dd></div>
+            <div><dt>检测框中心 · 像素</dt><dd id="perception-point">—</dd></div>
+          </dl>
+          <p id="perception-reason" class="perception-reason">等待当前画面的识别结果。</p>
+          <div class="perception-legend"><span class="cup">绿框：唯一待取杯子</span><span class="rim">橙框：存在多个候选</span></div>
+          <p id="perception-meta" class="perception-meta">暂无新鲜识别帧</p>
+          <p class="perception-note">顶部3D图使用同帧 RGB-D 和335L标定外参展示杯子框内点云；二维框中心与点云中位点均不是抓取位姿。</p>
+        </div>
+      </div>
+    </section>
+    <footer><span id="system-info">读取远程环境…</span><span>本机采集 / 本机推理 / 浏览器3D渲染</span></footer>
+  </main>
+  <script type="module" src="/dashboard.js?v=20261008-scene1"></script>
+  <script type="module" src="/perception.js?v=20261008-cup-v6"></script>
+</body>
+</html>

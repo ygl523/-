@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "side": "right",
+  "coordinate_frame": "motor_rad",
+  "poses": {
+    "capture_1ee410f67222": {
+      "name": "初始位",
+      "targets": {
+        "arm_right_R1_Joint": -0.0023249397054314613,
+        "arm_right_R2_Joint": 0.014285196550190449,
+        "arm_right_R3_Joint": -0.042525362223386765,
+        "arm_right_R4_Joint": -0.0812266543507576,
+        "arm_right_R5_Joint": -0.09119728952646255,
+        "arm_right_R6_Joint": 0.004768444342717615,
+        "arm_right_R7_Joint": -0.09174486915388691
+      }
+    },
+    "capture_fef6b0adf20e": {
+      "name": "后撤位",
+      "targets": {
+        "arm_right_R1_Joint": -0.467193067073822,
+        "arm_right_R2_Joint": -0.03530552610754967,
+        "arm_right_R3_Joint": -0.04250405356287956,
+        "arm_right_R4_Joint": -0.132966548204422,
+        "arm_right_R5_Joint": -0.09119728952646255,
+        "arm_right_R6_Joint": -0.3255893797207605,
+        "arm_right_R7_Joint": -0.09174486915388691
+      }
+    },
+    "capture_8eb587b84069": {
+      "name": "抬手上桌中间位",
+      "targets": {
+        "arm_right_R1_Joint": -0.5206426978111267,
+        "arm_right_R2_Joint": -0.13398362696170807,
+        "arm_right_R3_Joint": -0.06206230819225311,
+        "arm_right_R4_Joint": -0.8278705477714539,
+        "arm_right_R5_Joint": -0.10453440248966217,
+        "arm_right_R6_Joint": -1.285763332570383,
+        "arm_right_R7_Joint": -0.02117189288166621
+      }
+    },
+    "capture_d29264c4b44d": {
+      "name": "抬手上桌位",
+      "targets": {
+        "arm_right_R1_Joint": -0.5753387212753296,
+        "arm_right_R2_Joint": -0.09611348807811737,
+        "arm_right_R3_Joint": 0.02521480992436409,
+        "arm_right_R4_Joint": -1.8025343418121338,
+        "arm_right_R5_Joint": 0.007318366784602404,
+        "arm_right_R6_Joint": -0.219539177538719,
+        "arm_right_R7_Joint": 0.41866941329060836
+      }
+    },
+    "capture_46d2a1ca15a4": {
+      "name": "等待抓取位",
+      "targets": {
+        "arm_right_R1_Joint": -0.10244116187095642,
+        "arm_right_R2_Joint": -0.054911717772483826,
+        "arm_right_R3_Joint": -0.2799834609031677,
+        "arm_right_R4_Joint": -1.8088406324386597,
+        "arm_right_R5_Joint": -0.84208083152771,
+        "arm_right_R6_Joint": -0.2748531319142451,
+        "arm_right_R7_Joint": 0.4610131990539408
+      }
+    },
+    "capture_8211ed0ccbe3": {
+      "name": "未封口抓取位",
+      "targets": {
+        "arm_right_R1_Joint": 0.3250121772289276,
+        "arm_right_R2_Joint": 0.03293265029788017,
+        "arm_right_R3_Joint": -0.2564941644668579,
+        "arm_right_R4_Joint": -1.2219223976135254,
+        "arm_right_R5_Joint": -1.2236905097961426,
+        "arm_right_R6_Joint": -0.8703364614328226,
+        "arm_right_R7_Joint": 0.8600366216525526
+      }
+    },
+    "capture_8f16d9fab978": {
+      "name": "高位",
+      "targets": {
+        "arm_right_R1_Joint": 1.5344603061676025,
+        "arm_right_R2_Joint": -0.016682041808962822,
+        "arm_right_R3_Joint": -1.1033796072006226,
+        "arm_right_R4_Joint": -0.6046760678291321,
+        "arm_right_R5_Joint": -0.2688405513763428,
+        "arm_right_R6_Joint": 0.15659571221484647,
+        "arm_right_R7_Joint": 0.7085908293278393
+      }
+    },
+    "capture_2d64a8c7bd1d": {
+      "name": "封口机放置位",
+      "targets": {
+        "arm_right_R1_Joint": 1.0895577669143677,
+        "arm_right_R2_Joint": 0.023872576653957367,
+        "arm_right_R3_Joint": -0.2989555597305298,
+        "arm_right_R4_Joint": -0.5292236804962158,
+        "arm_right_R5_Joint": -1.1384161710739136,
+        "arm_right_R6_Joint": -0.5304417486839093,
+        "arm_right_R7_Joint": 0.3904402227817201
+      }
+    },
+    "capture_805b5af9043d": {
+      "name": "等待封口位",
+      "targets": {
+        "arm_right_R1_Joint": 0.7973584532737732,
+        "arm_right_R2_Joint": -0.2760685980319977,
+        "arm_right_R3_Joint": -0.3551165461540222,
+        "arm_right_R4_Joint": -1.1792796850204468,
+        "arm_right_R5_Joint": -0.4796563684940338,
+        "arm_right_R6_Joint": 0.14019226367589788,
+        "arm_right_R7_Joint": 0.5037384603646906
+      }
+    },
+    "capture_a3a9fb357197": {
+      "name": "封口后抓取位",
+      "targets": {
+        "arm_right_R1_Joint": 1.0865857601165771,
+        "arm_right_R2_Joint": 0.0010066749528050423,
+        "arm_right_R3_Joint": -0.7912888526916504,
+        "arm_right_R4_Joint": -0.5517646670341492,
+        "arm_right_R5_Joint": -0.535710871219635,
+        "arm_right_R6_Joint": -0.11081864652475737,
+        "arm_right_R7_Joint": 0.43392843518730473
+      }
+    },
+    "capture_46cc63d16083": {
+      "name": "封口抓后抬起位",
+      "targets": {
+        "arm_right_R1_Joint": 1.2689616680145264,
+        "arm_right_R2_Joint": -0.1757606565952301,
+        "arm_right_R3_Joint": -0.8727072477340698,
+        "arm_right_R4_Joint": -0.990067720413208,
+        "arm_right_R5_Joint": -0.3922729790210724,
+        "arm_right_R6_Joint": 0.3320744640268565,
+        "arm_right_R7_Joint": 0.6788357366292814
+      }
+    },
+    "capture_10d87bd20666": {
+      "name": "放置准备位",
+      "targets": {
+        "arm_right_R1_Joint": 0.9827064275741577,
+        "arm_right_R2_Joint": -0.7774166464805603,
+        "arm_right_R3_Joint": -0.9919955730438232,
+        "arm_right_R4_Joint": -1.6665745973587036,
+        "arm_right_R5_Joint": -0.2581242322921753,
+        "arm_right_R6_Joint": 0.23785000381475463,
+        "arm_right_R7_Joint": 0.6754024567025247
+      }
+    },
+    "capture_598e82eed107": {
+      "name": "成品放置位",
+      "targets": {
+        "arm_right_R1_Joint": 0.6128492951393127,
+        "arm_right_R2_Joint": -0.5430771112442017,
+        "arm_right_R3_Joint": -0.9608792066574097,
+        "arm_right_R4_Joint": -1.3571363687515259,
+        "arm_right_R5_Joint": -0.6604639887809753,
+        "arm_right_R6_Joint": -0.16269932097352502,
+        "arm_right_R7_Joint": 0.35572594796673584
+      }
+    },
+    "capture_c574dc6d22ec": {
+      "name": "撤离准备高位",
+      "targets": {
+        "arm_right_R1_Joint": 1.0900851488113403,
+        "arm_right_R2_Joint": -0.8365229368209839,
+        "arm_right_R3_Joint": -1.397435188293457,
+        "arm_right_R4_Joint": -1.7300111055374146,
+        "arm_right_R5_Joint": -0.2865561246871948,
+        "arm_right_R6_Joint": 0.05931944762340713,
+        "arm_right_R7_Joint": 0.4045548180361642
+      }
+    },
+    "capture_675826aeb933": {
+      "name": "撤离手掌旋转位",
+      "targets": {
+        "arm_right_R1_Joint": -0.4085901975631714,
+        "arm_right_R2_Joint": -0.2756851315498352,
+        "arm_right_R3_Joint": 0.3106737434864044,
+        "arm_right_R4_Joint": -1.918946385383606,
+        "arm_right_R5_Joint": -0.012463594786822796,
+        "arm_right_R6_Joint": -0.02574959945067512,
+        "arm_right_R7_Joint": 0.38166628519111967
+      }
+    },
+    "capture_0eedba9191ce": {
+      "name": "撤离位",
+      "targets": {
+        "arm_right_R1_Joint": -0.6305140852928162,
+        "arm_right_R2_Joint": -0.2473064661026001,
+        "arm_right_R3_Joint": 0.27935492992401123,
+        "arm_right_R4_Joint": -0.9705520272254944,
+        "arm_right_R5_Joint": 0.04702077433466911,
+        "arm_right_R6_Joint": -1.1377508201724265,
+        "arm_right_R7_Joint": 0.5052643625543602
+      }
+    },
+    "capture_7bafdd7419f5": {
+      "name": "抓取后过渡位",
+      "targets": {
+        "arm_right_R1_Joint": 1.4957271814346313,
+        "arm_right_R2_Joint": -0.8355641961097717,
+        "arm_right_R3_Joint": -1.3463984727859497,
+        "arm_right_R4_Joint": -1.7757211923599243,
+        "arm_right_R5_Joint": 0.03139358013868332,
+        "arm_right_R6_Joint": -0.14057373922331529,
+        "arm_right_R7_Joint": 0.7219424734874487
+      }
+    }
+  },
+  "initial_pose": "capture_1ee410f67222",
+  "keypoints": {
+    "pickup": {
+      "reference_pose": "capture_8211ed0ccbe3",
+      "source": "cup",
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "z_m": null,
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": "prepare",
+      "after_hand": "grasp",
+      "apply_adjustment_in_reference": false
+    },
+    "sealer": {
+      "reference_pose": "capture_2d64a8c7bd1d",
+      "source": "fixed",
+      "offset_m": [
+        -0.012,
+        0.003,
+        0
+      ],
+      "z_m": null,
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": null,
+      "after_hand": "release",
+      "apply_adjustment_in_reference": true
+    },
+    "sealed_pickup": {
+      "reference_pose": "capture_a3a9fb357197",
+      "source": "cup_coverd",
+      "offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "z_m": null,
+      "orientation_offset_deg": [
+        5,
+        10,
+        10
+      ],
+      "before_hand": "action_1791603319484",
+      "after_hand": "action_1791602793850",
+      "apply_adjustment_in_reference": false
+    },
+    "final": {
+      "reference_pose": "capture_598e82eed107",
+      "source": "target",
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "z_m": null,
+      "orientation_offset_deg": [
+        0,
+        0,
+        0
+      ],
+      "before_hand": null,
+      "after_hand": "release",
+      "apply_adjustment_in_reference": false
+    }
+  },
+  "routes": {
+    "approach": [
+      {
+        "pose_id": "capture_fef6b0adf20e",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      },
+      {
+        "pose_id": "capture_8eb587b84069",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      },
+      {
+        "pose_id": "capture_d29264c4b44d",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      },
+      {
+        "pose_id": "capture_46d2a1ca15a4",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      }
+    ],
+    "to_sealer": [
+      {
+        "pose_id": "capture_7bafdd7419f5",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      },
+      {
+        "pose_id": "capture_8f16d9fab978",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      }
+    ],
+    "after_sealing": [
+      {
+        "pose_id": "capture_805b5af9043d",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      }
+    ],
+    "to_final": [
+      {
+        "pose_id": "capture_46cc63d16083",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      },
+      {
+        "pose_id": "capture_10d87bd20666",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      }
+    ],
+    "return": [
+      {
+        "pose_id": "capture_c574dc6d22ec",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      },
+      {
+        "pose_id": "capture_675826aeb933",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      },
+      {
+        "pose_id": "capture_0eedba9191ce",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      },
+      {
+        "pose_id": "capture_fef6b0adf20e",
+        "before_hand": null,
+        "after_hand": null,
+        "wait_s": 0
+      }
+    ]
+  },
+  "hand_actions": {
+    "prepare": {
+      "name": "抓取前准备",
+      "raw": [
+        254,
+        18,
+        254,
+        254,
+        254,
+        254
+      ],
+      "completion": "target_reached"
+    },
+    "grasp": {
+      "name": "夹取到位",
+      "raw": [
+        180,
+        18,
+        180,
+        180,
+        180,
+        180
+      ],
+      "completion": "target_reached"
+    },
+    "release": {
+      "name": "放置后松手",
+      "raw": [
+        254,
+        18,
+        254,
+        254,
+        254,
+        254
+      ],
+      "completion": "target_reached"
+    },
+    "action_1791602793850": {
+      "name": "封口机上抓取",
+      "raw": [
+        175,
+        18,
+        200,
+        200,
+        200,
+        200
+      ],
+      "completion": "target_reached"
+    },
+    "action_1791603319484": {
+      "name": "封口机上准备抓取",
+      "raw": [
+        200,
+        18,
+        254,
+        254,
+        254,
+        254
+      ],
+      "completion": "target_reached"
+    }
+  },
+  "tcp_in_flange_m": [
+    0.016641128626251694,
+    0.06524470801574138,
+    -0.12153660981559186
+  ],
+  "joint_max_delta_deg": [
+    30,
+    30,
+    25,
+    20,
+    30,
+    30,
+    30
+  ],
+  "max_shift_m": 0.15,
+  "arm_speed_percent": 10,
+  "arm_acceleration_percent": 10,
+  "hand_speed_percent": 50,
+  "arm_timeout_s": 40,
+  "hand_timeout_s": 10,
+  "perception_timeout_s": 10,
+  "sealing_wait_s": 10,
+  "grasp_stable_s": 0.3
+}

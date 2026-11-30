@@ -1,0 +1,1 @@
+{"base_frame": "base_base_link", "calibrated": false, "run_id": "eb627cd175044c6898c08ca5af5c7782", "source_frame_id": 17215, "source_camera_serial": "CP2L8630008L", "observed_at_unix": 1796010139.3911712, "objects": [], "reason": "相机序列号与标定不一致"}

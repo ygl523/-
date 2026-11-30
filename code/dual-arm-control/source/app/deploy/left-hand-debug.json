@@ -1,0 +1,15 @@
+{
+  "channel": "can1",
+  "usb_interface": "3-2.1.2:1.0",
+  "serial": "LHO6-04.1-281-L-Z-1-E",
+  "firmware": [
+    3,
+    1,
+    1
+  ],
+  "can_id": 40,
+  "deadline": null,
+  "camera_serial": null,
+  "evidence": "Operator supplied device profile",
+  "side": "left"
+}

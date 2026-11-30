@@ -1,0 +1,1 @@
+linkerbot ALL=(root) NOPASSWD: /usr/local/sbin/ccf-local-can up, /usr/local/sbin/ccf-local-can down
