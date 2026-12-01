@@ -28,6 +28,7 @@
 | [差速无人车](code/differential-drive/) | 完成 Gazebo 仿真、Cartographer 建图和 Nav2 实车导航，负责串口通信、轮式里程计和串级 PID 控制。 |
 | [扫地机器人](code/floor-cleaning-robot/) | ROS 2 机器人模型与 Gazebo / RViz 仿真，包含键盘控制、演示地图和路径驱动脚本。 |
 | [自动收盘机器人](code/automatic-dish-collection/) | 已收录仿真演示视频，源码待补充。 |
+
 ## 工作经历
 
 - **灵心巧手（北京）科技股份有限公司 · 生态建设部**｜技术支持，2026.06 至今。参与具身智能赛事赛题设计和验证，提供 SDK、URDF 及实机调试支持，并参与技术评审。
